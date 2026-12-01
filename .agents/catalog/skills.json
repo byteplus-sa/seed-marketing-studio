@@ -93,7 +93,7 @@
     },
     "brief-intake": {
       "kind": "leaf",
-      "description": "Shape a creative brief around the intended audience reaction, central visual idea, and practical constraints. Derive applicable directing choices with reasons; offer two distinct treatments during exploration or a compact proposal when direction is settled. Confirm only decisions that need a lock. When the brief cites real brand video ads or other footage for visual or motion inspiration, record that reference and hand off local media acquisition plus native host-agent inspection or template-factory \u2014 do not treat scripts or article text as the reference. Use for a new project or a scoped brief revision. Never generates media.",
+      "description": "Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.",
       "readme_summary": "Shape intent-led briefs; hand off footage for native-first, capability-checked analysis while preserving confirmed decisions.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -291,7 +291,7 @@
     },
     "reference-edit-rebuild": {
       "kind": "leaf",
-      "description": "Plan a reference video edit rebuilt with the user's own characters, products or clothing. Measures the reference into an edit decision list (shot order, cut times, beat grid, motion inventory, text), maps up to five assets to slots, and splits the rebuild into two layers: a footage layer (varied generated shots of the character for people-led formats, animated asset layers for product and motion-graphics formats) and a deterministic HyperFrames type-and-effects layer. Keeps the cut grid in the assembly, sets a version count, reports available costs, and tracks per-segment refinements. Use for \"make this edit with my product\", aura-farming, fashion and product-launch formats. Planning only. Not for style recipes (template-factory), recasting one clip (seedance-motion-recast), one-element swaps (seedance-object-swap) or single shot prompts (seedance-prompt).",
+      "description": "Plan a reference video edit rebuilt with the user's own characters, products or clothing. Measures the reference into an edit decision list (shot order, cut times, beat grid, motion inventory, text), maps up to five assets to slots, and splits the rebuild into two layers: a footage layer (varied generated shots of the character for people-led formats, animated asset layers for product and motion-graphics formats) and a deterministic HyperFrames type-and-effects layer. Keeps the cut grid in the assembly, sets a version count, reports available costs, and tracks per-segment refinements. Use for \"make this edit with my product\", aura-farming, fashion and product-launch formats. Planning only. Not for direct-reference adaptations (template-factory), recasting one clip (seedance-motion-recast), one-element swaps (seedance-object-swap) or single shot prompts (seedance-prompt).",
       "readme_summary": "Plans a reference edit rebuilt with your own characters, products or clothing: measured edit list, beat grid and motion inventory, varied generated shots for people-led formats or animated asset layers for product formats, a code-built type-and-effects layer, optional cost forecasts and per-segment refinement.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -687,12 +687,12 @@
     },
     "template-factory": {
       "kind": "orchestrator",
-      "description": "Reverse-engineer ad references with native-first analysis and permitted tool fallbacks. Use for reusable motion recipes or quick structure clones mapped to product facts. Orchestrates only authorized production.",
-      "readme_summary": "Native-first ad reference analysis and quick structure clones mapped to sourced product facts, preserving campaign rights and review gates.",
+      "description": "Orchestrate authorized marketing-video adaptations with direct source reference by default and storyboards on explicit request. Keep inspiration and structure-only clones on the inspection path.",
+      "readme_summary": "Adapt authorized source footage directly by default or use an explicit storyboard; verify inputs before assets, preserve source evidence and review the requested result.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
-      "overlay_notes": "Selective native-analysis port from byteplus-sa/ark-director PR #47 at 391d5c67718c9c8b0606368ee4ad552fea79678b. Preserve quick structure clone, campaign pins, supported facts, exact CTA, disclosure and native-review decisions, and capability-checked draft promotion. Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
+      "overlay_notes": "Selective native-analysis port from byteplus-sa/ark-director PR #47 at 391d5c67718c9c8b0606368ee4ad552fea79678b. Preserve quick structure clone, campaign pins, supported facts, exact CTA, disclosure and native-review decisions, and capability-checked draft promotion. Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in. Reference-mode adaptation from seed-cinema-studio PR #23, dba0a699dde263c908c402ce489de27893936855; retire the template-only schema pipeline while preserving destination authorization and evidence policy."
     },
     "blocking-map": {
       "kind": "leaf",

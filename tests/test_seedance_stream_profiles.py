@@ -22,7 +22,10 @@ class StreamProfileContractTests(unittest.TestCase):
         self.assertNotIn("Seedance 2.5 finals are 10-bit HEVC", text)
 
     def test_factory_does_not_choose_decode_from_family_name(self):
-        text = (ROOT / "template-factory/references/long-pins-and-multi-clip.md").read_text()
+        factory = (ROOT / "template-factory/SKILL.md").read_text()
+        self.assertIn("measured-stream", factory)
+        self.assertIn("do not infer", factory)
+        text = (ROOT / "color-grade-palettes/SKILL.md").read_text()
         self.assertIn("actual stream metadata", text)
         self.assertIn("unknown", text)
 

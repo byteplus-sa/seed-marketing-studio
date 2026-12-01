@@ -206,7 +206,8 @@ Keep this leaf independent. These are prose handoffs for the caller:
 - `seedance-product-demo-ads` owns stepwise mechanisms and problem-solution
   proof; this skill may include a supported use moment without becoming a tutorial.
 - `seedance-motion-design` owns text/UI-led explanations.
-- `template-factory` owns measured reference analysis. Require actual inspected
+- `template-factory` owns authorized reference-led adaptations, not automatic
+  conditioning of inspiration footage. Require actual inspected
   footage for reference-derived timing, not campaign names or articles.
 - `seedance-shot-design` and directorial-axis specialists supply general
   coverage vocabulary; `seedance-prompt` is the caller's final grammar authority.

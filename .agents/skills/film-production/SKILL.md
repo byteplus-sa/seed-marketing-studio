@@ -74,7 +74,7 @@ between modalities.
 | Production need | Primary skill |
 | --- | --- |
 | Brief intake, directorial defaults, audio route, look intent | `brief-intake` |
-| Brand-ad / reference-video inspiration | `template-factory` for native-first reverse-engineering or its quick structure-clone mode; native/local inspection with permitted MCP fallbacks for lighter analysis. Preserve product facts, campaign pins, rights and disclosure decisions |
+| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify rights and the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
 | Character identity asset | `seedream-character-sheet` |
 | Character sheet cleanup | `seedream-character-sheet-cleanup` |
 | Authorized face or voice asset (`asset://` Virtual Portrait) | `seedance-virtual-portrait` |

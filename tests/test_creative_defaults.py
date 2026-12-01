@@ -308,7 +308,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seedance-kinetic-ads/SKILL.md",
             "seedance-music-video/SKILL.md",
             "seedance-music-video/references/music-video-recipes.md",
-            "template-factory/references/slot-mapping.md",
+            "template-factory/SKILL.md",
         )
         for path in (
             *(SKILLS / relative for relative in paths),
@@ -443,7 +443,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seedance-vfx-prompt/SKILL.md",
             "seedance-motion-design/SKILL.md",
             "seedance-animation-styles/SKILL.md",
-            "template-factory/references/long-pins-and-multi-clip.md",
+            "template-factory/SKILL.md",
         )
         prohibited = (
             "shots shorter than about 0.8 s are merged or dropped",

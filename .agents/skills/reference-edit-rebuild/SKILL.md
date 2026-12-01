@@ -10,7 +10,7 @@ description: >-
   HyperFrames type-and-effects layer. Keeps the cut grid in the assembly, sets
   a version count, reports available costs, and tracks per-segment refinements. Use for
   "make this edit with my product", aura-farming, fashion and product-launch
-  formats. Planning only. Not for style recipes (template-factory), recasting
+  formats. Planning only. Not for direct-reference adaptations (template-factory), recasting
   one clip (seedance-motion-recast), one-element swaps (seedance-object-swap)
   or single shot prompts (seedance-prompt).
 ---
@@ -45,7 +45,7 @@ generator. Composition hints below are prose for the caller.
 | Need | Use |
 | --- | --- |
 | Same edit structure and motion design, new subjects, per-segment control and targeted fixes | this skill |
-| Reusable style or motion recipe from a pin, new content | `template-factory` |
+| Authorized source-video adaptation, direct reference or explicit storyboard | `template-factory` |
 | One clip, keep performance and camera, rebuild cast and world | `seedance-motion-recast` |
 | One clip, replace one named element, keep source pixels | `seedance-object-swap` |
 | One clip, same cast in a new medium | `seedance-restyle` |
@@ -130,7 +130,8 @@ A **Rebuild Plan** returned to the caller:
 1. **Rights first.** Rebuild the reference itself only when the user owns it or
    holds permission, including its music, footage, characters and logos. With
    unknown rights, extract grammar only: de-identify, drop its taglines,
-   typography and trade dress, and hand off to `template-factory`.
+   typography and trade dress, and return inspection-only direction without
+   binding source footage or frames.
 2. **The cut grid lives in the assembly.** Seedance stretches or shifts dense
    timelines, so cut times are enforced when the takes are trimmed and
    assembled, not promised in a prompt. Never claim a generated clip hits a
