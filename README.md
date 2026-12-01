@@ -71,7 +71,7 @@ implicit. Slash-command discovery depends on the host agent.
 | Seedance motion-design prompt layer only | `seedance-motion-design` |
 | CGI product worlds, material transitions and surreal commercials | `seedance-cgi-advertising` |
 | Viral effects and trend edits | `seedance-effects-studio`, `seedance-frame-break`, `reference-edit-rebuild` |
-| Recreating a reference ad's grammar with your brand | `template-factory` |
+| Adapting authorized footage, or an explicitly requested structure-only clone | `template-factory`; inspiration alone never authorizes source conditioning |
 | Product, outfit, talent or location swaps in existing footage | `seedance-object-swap`, `seedance-vfx-pipeline` |
 | Talent, cast or style variants of an approved take | `seedance-motion-recast`, `seedance-restyle` |
 | Spokesperson and avatar videos | `seedance-ai-avatar`, `seedance-avatar-news`, `omnihuman-prompt-20` |
@@ -274,7 +274,7 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 |---|---|
 | **brief-intake** | Shape intent-led briefs; hand off footage for native-first, capability-checked analysis while preserving confirmed decisions. |
 | **film-production** | Orchestrates multi-scene, multi-modality production one stage at a time while keeping one HyperFrames Studio project synchronized for review and handoff. |
-| **template-factory** | Native-first ad reference analysis and quick structure clones mapped to sourced product facts, preserving campaign rights and review gates. |
+| **template-factory** | Adapt authorized source footage directly by default or use an explicit storyboard; verify inputs before assets, preserve source evidence and review the requested result. |
 | **prompt-review** | Review prompts for strict mode, explicit review requests or required rules; routine default production skips full checklists. Sub-agent review requires an explicit request. |
 | **ad-variant-matrix** | Plan approved-ad variants with optional cost forecasts and variant-count guards; both modes retain compliance and applicable acting evidence, strict adds broader craft review, and all operations register. |
 | **ad-localize** | Adapt an approved ad to another market at the depth chosen per element: captions/text, voice, talent, cultural adaptation or full transcreation, with native review gates. |

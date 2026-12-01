@@ -6,9 +6,9 @@ ROOT = Path(__file__).resolve().parents[1] / ".agents/skills"
 
 
 class MarketingContractTests(unittest.TestCase):
-    def test_slot_mapping_preserves_selected_native_master_silence_and_mixed_owners(self):
-        text = (ROOT / "template-factory/references/slot-mapping.md").read_text()
-        for phrase in ("wordless", "purposeful silence", "exact master", "opt-in", "Mixed"):
+    def test_factory_preserves_selected_native_master_silence_and_mixed_owners(self):
+        text = " ".join((ROOT / "template-factory/SKILL.md").read_text().lower().split())
+        for phrase in ("wordless", "purposeful silence", "exact master", "opt-in", "mixed"):
             self.assertIn(phrase, text)
         self.assertNotIn("Native only for on-camera dialogue", text)
 
@@ -57,16 +57,16 @@ class MarketingContractTests(unittest.TestCase):
 
     def test_optional_conditioning_never_promotes_board_or_flag_alone(self):
         text = (ROOT / "template-factory/SKILL.md").read_text()
-        self.assertIn("Optional conditioning", text)
+        self.assertIn("Reference Eligibility", text)
         self.assertIn("control_only", text)
         self.assertIn("current hashes", text)
         self.assertIn("planning-only", text)
 
     def test_factory_rejects_board_origin_after_redraw_regeneration_or_approval(self):
         text = " ".join((ROOT / "template-factory/SKILL.md").read_text().lower().split())
-        optional = text.split("**optional conditioning:**", 1)[1].split("7. **video**", 1)[0]
+        optional = text.split("## reference eligibility", 1)[1].split("## ", 1)[0]
         for phrase in (
-            "board-origin derivatives",
+            "board-origin derivatives remain ineligible",
             "crops, redraws and regeneration from panel prompts",
             "remain planning-only",
             "approval or a new render does not change their origin",
@@ -77,22 +77,20 @@ class MarketingContractTests(unittest.TestCase):
 
     def test_factory_independent_conditioning_retains_evidence_and_prompt_only_scope(self):
         text = " ".join((ROOT / "template-factory/SKILL.md").read_text().lower().split())
-        optional = text.split("**optional conditioning:**", 1)[1].split("7. **video**", 1)[0]
-        representation = text.split("## intentional conditioning representation", 1)[1]
-        for section in (optional, representation):
-            for phrase in ("independently authored non-board production stills", "independent animated blockouts"):
-                with self.subTest(section=section, phrase=phrase):
-                    self.assertIn(phrase, section)
+        optional = text.split("## reference eligibility", 1)[1].split("## ", 1)[0]
+        for phrase in ("independently authored non-board production stills", "independent animated blockouts"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, optional)
         for phrase in ("mode-authorized approval", "current hashes", "source lineage", "rights", "consent", "exact-role support", "artifact-specific qa"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, optional)
         self.assertIn("prompt-only work creates no assets", optional)
-        self.assertIn("board-origin derivatives remain ineligible", representation)
-        self.assertIn("flipping the flag alone never grants approval", representation)
+        self.assertIn("board-origin derivatives remain ineligible", optional)
+        self.assertIn("flipping the flag alone never grants approval", optional)
 
     def test_factory_board_eval_rejects_derivative_laundering_without_forbidding_independent_inputs(self):
         data = json.loads((ROOT / "template-factory/evals/evals.json").read_text())
-        case = next(case for case in data["evals"] if case["id"] == 8)
+        case = next(case for case in data["evals"] if case["id"] == "board-origin")
         output = case["expected_output"].lower()
         assertions = " ".join(case["assertions"]).lower()
         self.assertIn("board-origin derivatives remain planning-only", output)

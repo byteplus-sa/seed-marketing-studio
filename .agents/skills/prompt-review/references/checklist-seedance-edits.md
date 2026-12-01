@@ -169,14 +169,27 @@ V1. **Source and audio scope.** `@Video 1` is the selected source with its hash.
     Existing audio is allowed with verified input support. Do not require
     muting, extraction, `generate_audio: false` or muxing for a visual edit.
     Exact-audio preservation is verified separately from native generation.
-    A source video showing a person retains the contract's authorized
-    `asset://` binding requirement, independently of audio scope.
+    Template Factory direct uploads follow the shared contract's
+    [scoped policy](../../../contracts/video-to-video-inputs.md#template-factory-direct-uploads),
+    including videos showing real people. Require an authorized `asset://`
+    source binding only for an explicitly selected asset workflow, independently
+    of audio scope; no automatic ACR registration or liveness onboarding.
 
-V2. **Virtual Portrait identities (`v2v.virtual_portrait_identity`).** Every
-    person or character identity reference is a Virtual Portrait `asset://`
-    binding registered from an approved invented design, with recorded asset
-    IDs and source hash. A raw face or character image URL is MAJOR. A real,
-    identifiable person as a target is CRITICAL and blocks the request.
+V2. **Virtual Portrait identities (`v2v.virtual_portrait_identity`).** For
+    explicitly selected Virtual Portrait workflows, each identity reference is
+    an `asset://` binding registered from an approved invented design, with
+    recorded asset IDs and source hash. In that workflow, a raw face or character
+    image URL is MAJOR; a real, identifiable person in an AIGC Virtual Portrait
+    group is CRITICAL. For Template Factory direct uploads, a direct image/video
+    reference, including real people, is not a defect merely because it lacks
+    ACR registration or liveness verification. Do not add this asset-only rule
+    to the route's required-rule list; if already required, resolve applicability
+    before submission. Record it as `not_applicable` with this scoped reason,
+    not a fabricated registration pass. Still verify consent, rights, current
+    account entitlement, provider safety and the full input combination.
+    Unsupported or unknown permissions
+    keep submission pending; future ModelArk rollout is not current support.
+    Rejection stops the affected route, never authorizes bypass or automatic ACR.
 
 V3. **Source rights.** A recorded user rights decision covers the footage and
     the people in it. A missing record is CRITICAL. Do not suggest wording that

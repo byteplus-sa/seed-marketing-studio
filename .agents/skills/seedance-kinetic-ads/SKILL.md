@@ -282,7 +282,8 @@ These are optional prose handoffs for the caller, not skill dependencies:
 - `seedance-cgi-advertising` provides a deeper product-world metaphor when
   needed; this skill retains the sequence and treatment boundary.
 - `seedance-motion-design` owns text, UI and graphic-led messaging.
-- `template-factory` owns measured reference reverse-engineering.
+- `template-factory` owns authorized reference-led adaptations; inspiration-only
+  footage stays on the inspection path and is not automatically bound.
 - `film-production` owns multi-scene execution and Studio state; the existing
   audio, exact-graphic and ad-check capabilities handle their respective layers.
 
