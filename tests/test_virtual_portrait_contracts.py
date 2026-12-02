@@ -45,6 +45,13 @@ class VirtualPortraitContractTests(unittest.TestCase):
                     "virtual portrait registration does not require cleanup", text
                 )
 
+    def test_single_portrait_avatar_prompt_uses_only_selected_inputs(self):
+        template = ROOT / ".agents/skills/seedance-ai-avatar/references/seedance-talking-head.md"
+        locked_take = template.read_text().split("## A. Locked take", 1)[1].split("```", 2)[1]
+        self.assertIn("@Image 1", locked_take)
+        self.assertNotIn("panels", locked_take.lower())
+        self.assertNotIn("@Audio 1", locked_take)
+
     def test_sheet_panels_are_views_of_one_subject_not_separate_people(self):
         text = normalized_text(
             ".agents/skills/seedance-virtual-portrait/references/registration-and-ledger.md"

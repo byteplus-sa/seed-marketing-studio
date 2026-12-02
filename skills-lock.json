@@ -43,7 +43,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/ad-variant-matrix/SKILL.md",
-      "computedHash": "44c65c5b39f8e441d4f381dd101be9680a9bb033b32d34fdb87a771be800e1b5",
+      "computedHash": "d12a0b32d8467ebc712f4a2335e04be060001b2a5c6ed4ebaa079b72ab4d6482",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "audio-dubbing": {
@@ -233,14 +233,14 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-acting-console/SKILL.md",
-      "computedHash": "4ddfc1023e6a875d393af0b80cb2b4ea61b8b203358c2838cfc119b123c59607",
+      "computedHash": "b68ddf6e6a05daef8962af0088bf9f4716eb2725e822821e991bc70de119b993",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "seedance-ai-avatar": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-ai-avatar/SKILL.md",
-      "computedHash": "e5022fd4af91aa894319b1672878c714f502a8689683124e8f847b959f5602bc"
+      "computedHash": "dec68171439a6d94df5807035a32b5c0410b6f78c55681915c31c844a1e99b6b"
     },
     "seedance-animation-styles": {
       "source": "./local",
@@ -252,7 +252,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-avatar-news/SKILL.md",
-      "computedHash": "3e705c05f374bda312ee3dc86b1cfbb2ffb7c192b5ce297e8fa3c6bc11991584"
+      "computedHash": "46e67472a7b289c21402a73642be7b3b396c788300dce9eda34b115a640c55f4"
     },
     "seedance-camera-presets": {
       "source": "./local",
@@ -288,7 +288,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-kinetic-ads/SKILL.md",
-      "computedHash": "edefda25ae5792298a967b4b4000ec8c65c468f7cf1c0f2c7017438464d02e60"
+      "computedHash": "16edecf2967535592c9c894b4a42b68f9e0b04348872ebfef9de72fb49fee7d7"
     },
     "seedance-lens-presets": {
       "source": "./local",
@@ -393,13 +393,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-sheet/SKILL.md",
-      "computedHash": "50a9f4e55c2a399684145f43fe16115341e7ef31a4347e864780357d177e0093"
+      "computedHash": "5e71b3aa3c70a9246c5d51a894124d567d8b33b910493fa8cbd445084a790939"
     },
     "seedream-character-sheet-cleanup": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-sheet-cleanup/SKILL.md",
-      "computedHash": "f7d023d2d99b4622017adea76308062030b990be584f26d6c196ffcaf3595e9d"
+      "computedHash": "d270ba4ba6fe0e304f1b65b3dd5a70056b54746622c8d9d2ee9bb4a155c7cc9b"
     },
     "seedream-edit": {
       "source": "./local",
@@ -505,7 +505,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-product-demo-ads/SKILL.md",
-      "computedHash": "956d46f12f0b2d1bd1bd10fe33d9da94a3a33ef0a0ff2549d16f6fdeb8309a26"
+      "computedHash": "4fda32a0323334fe9e768a2d3ae4e1abf80f4bd217f41ea73c0092e3a165511f"
     },
     "seedance-drama-ads": {
       "source": "./local",

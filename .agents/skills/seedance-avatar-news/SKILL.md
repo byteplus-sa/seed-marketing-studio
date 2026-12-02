@@ -20,7 +20,7 @@ One supported layout: B-roll on top, the presenter below, and word captions on t
 seam. Only the presenter is generated; product footage is real and official,
 and every caption, badge and label is added in the edit, never generated.
 
-Use the selected character sheet, voice track and reviewed talking-head take as the presenter assets for each option.
+Use the selected presenter portrait or character sheet for each option. Include a reference voice track when requested, and use the reviewed talking-head take in the edit.
 
 ## Hard rules
 

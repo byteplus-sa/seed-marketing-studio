@@ -95,7 +95,11 @@ library_pins:
 - **Pins stay current** (`library.pin_current`): before each use, a consumer
   re-computes the pin and compares it with `project.md`
   (`brand_kit.py pin --expect <sha256>` for brands). A mismatch stops the
-  step.
+  step. Check the shared entries used by the request against its ordered
+  inputs and the campaign manifest. If a request uses no shared entries,
+  record a passing check citing those inputs and their direct sources.
+  A direct presenter reference uses its ordinary source hash and selection.
+  A missing or stale pin for a shared brand or talent entry fails the check.
 - Re-pinning is a deliberate, recorded campaign change: update `project.md`,
   then revalidate dependent prompts, deterministic renders and reviews that
   used the old values. Never re-pin silently to clear a mismatch.

@@ -197,7 +197,7 @@ List identity anchors such as silhouette, proportions, component count,
 surface finish, colour and functional state. Only supplied evidence can
 establish unseen sides. For a full orbit from a single front view, request
 additional views or constrain framing; do not promise exact reconstruction.
-Preserve authorized human likeness and voice scope through the caller.
+Use the selected performer reference in its supported role. Carry any stated use limits and the requested voice scope into the handoff.
 
 Reserve added logos, titles, captions, prices and CTA layouts for deterministic
 post layers. Printed product markings still require inspection; a reference

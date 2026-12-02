@@ -132,11 +132,11 @@ and visible markings. Request unseen views or constrain the camera rather
 than promising exact geometry from a single photograph.
 Planning boards are not identity references.
 
-Respect authorization for product imagery, footage, human likeness, voice and
-music. A supplied photo or public review is not blanket permission to reuse.
+Use the selected operator photo or footage in its supported role. Honor stated
+use limits and the scope for product imagery, voice and music.
 Synthetic operators may demonstrate actions but cannot claim real purchases,
 test results or personal histories. No fabricated "verified buyer" framing.
-Provider privacy rejection is not permission to disguise a person's identity.
+If an input is rejected, follow [provider rejection guidance](../../contracts/video-to-video-inputs.md#provider-rejections).
 
 Keep added overlays, CTA, logos, captions, prices and UI exact in deterministic
 post. Inspect printed product labels against the reference throughout handling;

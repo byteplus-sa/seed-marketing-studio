@@ -17,7 +17,7 @@ video.
 - Use the selected portrait, video frame or character sheet in a supported image role.
   A direct photo can be used for a single take. Build a sheet when multiple views or wardrobe continuity matter.
   See [likeness and inputs](references/likeness-and-inputs.md).
-- If the provider rejects an input, report its error and stop that submission.
+- If the provider rejects an input, report the error and follow [provider rejection guidance](../../contracts/video-to-video-inputs.md#provider-rejections).
 - For a particular voice, use the selected reference in the supported audio role.
   Bind it for timbre, accent and pacing only. The script supplies the words.
 - **One paid submission per take**, registered and resumed under the
@@ -76,18 +76,16 @@ Apply the selected review mode, save the request JSON,
 submit once, and poll the provider task.
 
 ### 5. Take QA
-- Compare a contact sheet against the selected sheet: face, hairline,
-  wardrobe, accessories, props.
-- Run `speech_to_text` on the take audio and diff it against the script. No
-  words from the voice clip may appear. Keep the word timings for captions.
+- Compare frames from the take with the selected portrait or character sheet for face, hairline, wardrobe and accessories. Check scene props against the brief.
+- Run `speech_to_text` on the take audio and compare it with the script.
+  With a voice reference, check for any unscripted words from the clip. Keep the word timings for captions.
   Repeat the transcript and lip-sync checks on the promoted final: its audio is
   not byte-identical to the draft's.
 - Check lip-sync on close frames and on plosives, and that the last word ends
   before the clip does.
 - Listen for music or a second voice: native audio can add them despite a
   room-tone-only line.
-- Voice resemblance: do a rough pitch comparison and explicitly ask for a
-  human listen.
+- When a particular voice was requested, compare its rough pitch with the selected voice clip and ask for a human listen.
 
 At most one retake, and only for a clear defect. Tell the user why before retaking.
 
@@ -95,7 +93,7 @@ At most one retake, and only for a clear defect. Tell the user why before retaki
 
 | Symptom | Fix |
 |---|---|
-| `PrivacyInformation` on submit | Report the provider error. Do not alter or swap inputs to get past it. |
+| `PrivacyInformation` on submit | Report the error and stop. Follow [provider rejection guidance](../../contracts/video-to-video-inputs.md#provider-rejections) for the reported cause. |
 | Sheet panels leak in (grey bg, full-body pose) | "Use only face, hairstyle, skin tone, build and outfit; do not use the grey background, panel layout or standing pose" |
 | Mic or accessory missing | Name it in both scene and subject text and QA it. It cannot come from the sheet. |
 | Words from the voice clip spoken | Strengthen the timbre-only binding and keep the clip ≤15s |
