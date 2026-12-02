@@ -183,11 +183,29 @@ samples of the same scene specification and complete hash-bound prompt/output
 review. Explicit requested count wins; one composited scene per sample, not a
 grid. Do not add retries or alternatives without scope.
 
+Derive a separate `element_id` from the original, valid, nonempty `shot_id`:
+`element_id = shot_id.replace("_", "-") + "-swap-scene"`.
+For `s01_sh010`, use `s01-sh010-swap-scene`; do not rename the shot.
+Require the derived ID to match `[a-z0-9]+(?:-[a-z0-9]+)*`; do not silently
+sanitize other characters or accept missing/invalid shot IDs.
+Reuse this exact ID in all element paths, manifest/decision asset IDs and
+lock commands. Record the original shot ID, project-relative shot-manifest
+path, mode and derived element ID in immutable `lineage_v<NN>.md`.
+These are lineage notes, not new runtime/schema fields.
+
+**Check collisions before any write.** Normalization can map different shot
+IDs to one element ID. If its directory already exists, compare the original
+shot ID, shot-manifest path and mode in its immutable lineage before reuse,
+then apply the full freshness checks below. Missing or conflicting association
+is unresolved: stop and explicitly resolve a distinct unused kebab-case ID.
+Record that choice in new lineage and reuse it exactly; never overwrite the
+existing element, rewrite historical lineage or silently add a numeric suffix.
+
 1. **Check and reuse.** Announce the necessary still stage within existing scope.
    Resolve both complete capability gates and current inputs, then reuse a
    matching selected scene under [reuse](#reuse-and-invalidation) when available.
 2. **Prepare the still.** Keep a shot-scoped element under
-   `elements/<shot-id>-swap-scene/element.md`; candidates remain in that folder,
+   `elements/<element-id>/element.md`; candidates remain in that folder,
    with `ref_<NN>_swap-scene_t<NN>_v<NN>.png` and immutable `prompt_<stem>.md`.
    Record `source: generated`, non-board lineage and scene-appearance-only
    intent. List each candidate filename in `variants` and save its actual
@@ -221,7 +239,7 @@ grid. Do not add retries or alternatives without scope.
    In `approve_for_me`, record a truthful hash-bound agent decision after QA;
    in `ask_for_approval`, recommend and wait for the user's actual choice.
    Use existing production-review/decision schemas and
-   `studio_project.py lock-element <project> <shot-id>-swap-scene --decision <file>`
+   `studio_project.py lock-element <project> <element-id> --decision <file>`
    for Studio; retain the validated selection writer for pre-Studio canvases.
    Never manually assign approval or put unselected candidates in Studio.
 5. **Rebind the video after selection.** Rebuild ordered references and the

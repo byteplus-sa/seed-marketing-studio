@@ -37,9 +37,9 @@
     {
       "skill": "seed-genjutsu",
       "before_lines": 1556,
-      "after_lines": 145,
+      "after_lines": 167,
       "before_bytes": 73959,
-      "entry_bytes": 9802,
+      "entry_bytes": 11294,
       "references": [
         ".agents/skills/seed-genjutsu/references/audio-and-lipsync.md",
         ".agents/skills/seed-genjutsu/references/compact-legacy.md",
@@ -55,10 +55,13 @@
         ".agents/skills/seed-genjutsu/references/multi-subject-mapping.md",
         ".agents/skills/seed-genjutsu/references/object-swap.md",
         ".agents/skills/seed-genjutsu/references/recast-and-variants.md",
+        ".agents/skills/seed-genjutsu/references/recast-example.md",
         ".agents/skills/seed-genjutsu/references/recast-grammar.md",
+        ".agents/skills/seed-genjutsu/references/restyle-example.md",
         ".agents/skills/seed-genjutsu/references/restyle-grammar.md",
         ".agents/skills/seed-genjutsu/references/restyle-qa.md",
         ".agents/skills/seed-genjutsu/references/restyle.md",
+        ".agents/skills/seed-genjutsu/references/scene-image.md",
         ".agents/skills/seed-genjutsu/references/seedance-25-edit.md",
         ".agents/skills/seed-genjutsu/references/shot-chaining.md",
         ".agents/skills/seed-genjutsu/references/source-analysis.md",
@@ -66,10 +69,12 @@
         ".agents/skills/seed-genjutsu/references/style-presets.md",
         ".agents/skills/seed-genjutsu/references/submission.md",
         ".agents/skills/seed-genjutsu/references/swap-contract.md",
+        ".agents/skills/seed-genjutsu/references/swap-example.md",
         ".agents/skills/seed-genjutsu/references/swap-qa.md",
         ".agents/skills/seed-genjutsu/references/swap-templates.md",
         ".agents/skills/seed-genjutsu/references/understand-prompts.md",
-        ".agents/skills/seed-genjutsu/references/vfx-edit.md"
+        ".agents/skills/seed-genjutsu/references/vfx-edit.md",
+        ".agents/skills/seed-genjutsu/references/visual-reference.md"
       ],
       "retained_section_count": 15,
       "extracted_section_count": 28,
@@ -81,7 +86,7 @@
           ".agents/skills/seed-genjutsu/references/vfx-edit.md",
           ".agents/skills/seed-genjutsu/references/seedance-25-edit.md"
         ],
-        "loaded_bytes": 30612,
+        "loaded_bytes": 32104,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       },
       "historical_components": [
@@ -227,5 +232,5 @@
       }
     }
   ],
-  "measurement_revision": "2026-09-08 creative-quality update; original before counts retained, current paths remeasured as file bytes, not agent tokens; 2026-11-13 approved Seedream remediation remeasured changed bundles only, historical before counts retained; 2026-11-13 Marketing A-E remeasured changed Marketing entries and declared loading paths only, historical counts and notes retained; 2026-11-14 single Seedance prompt consolidation remeasured changed current entries and loading paths only; original baseline fields preserved; 2026-12-02 transformation consolidation retains both historical VFX components and remeasures the unified entrypoint and declared loading path"
+  "measurement_revision": "2026-09-08 creative-quality update; original before counts retained, current paths remeasured as file bytes, not agent tokens; 2026-11-13 approved Seedream remediation remeasured changed bundles only, historical before counts retained; 2026-11-13 Marketing A-E remeasured changed Marketing entries and declared loading paths only, historical counts and notes retained; 2026-11-14 single Seedance prompt consolidation remeasured changed current entries and loading paths only; original baseline fields preserved; 2026-12-02 transformation consolidation retains both historical VFX components and remeasures the unified entrypoint and declared loading path; 2026-12-02 approved Marketing F4 and lazy examples refresh the seed-genjutsu current entry/path byte measurements and reference list only; historical baseline counts, section counts, components and unrelated entries unchanged"
 }

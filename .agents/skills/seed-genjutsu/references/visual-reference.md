@@ -200,9 +200,26 @@ Adapt [the existing lifecycle](scene-image.md#production-and-selection) only
 for registration, persistence, QA, selection and reuse mechanics. Its
 character recipe/order does not apply here:
 
+Derive a separate `element_id` from the original, valid, nonempty `shot_id`:
+`element_id = shot_id.replace("_", "-") + "-visual-reference"`.
+For `s01_sh010`, use `s01-sh010-visual-reference`; do not rename the shot.
+Require `[a-z0-9]+(?:-[a-z0-9]+)*`; do not silently sanitize other characters
+or accept missing/invalid shot IDs. Reuse this exact ID in all element paths,
+manifest/decision asset IDs and lock commands. Record the original shot ID,
+project-relative shot-manifest path, mode and derived element ID in immutable
+lineage notes, not new runtime/schema fields.
+
+**Check collisions before any write**, including normalized shot IDs and
+restyle versus motion-recast sharing the suffix. Compare an existing
+directory's original shot ID, shot-manifest path and mode in immutable lineage,
+then the full reuse key. Missing or conflicting association is unresolved:
+stop and explicitly resolve a distinct unused kebab-case ID, record it in new
+lineage and use it exactly. Never overwrite the existing element, rewrite
+historical lineage or silently add a numeric suffix.
+
 1. Reconcile current source, brief and refs; precheck both complete combinations.
    Reuse a matching selected visual reference only after freshness checks.
-2. Use `elements/<shot-id>-visual-reference/element.md` with
+2. Use `elements/<element-id>/element.md` with
    `ref_<NN>_visual-reference_t<NN>_v<NN>.png`, immutable prompt and
    `lineage_v<NN>.md`. Store mode, frame lineage, approved brief, mappings,
    supplied selections/roles and request/profile identity in the snapshot.
@@ -223,7 +240,8 @@ character recipe/order does not apply here:
    Missing perception, failed or unavailable output and unselected candidates
    keep the video pending. Provider success sets `review`, not approval.
 5. Use existing production-review/decision schemas and validated Studio
-   `studio_project.py lock-element` or pre-Studio selection writer.
+   `studio_project.py lock-element <project> <element-id> --decision <file>`
+   or pre-Studio selection writer.
    `approve_for_me` records actual inspected agent evidence;
    `ask_for_approval` waits for the user's selected candidate. Bind immutable
    lineage, source/frame/ref files, exact prompts/requests and upstream decisions

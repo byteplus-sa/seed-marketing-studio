@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import unittest
@@ -93,8 +94,43 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
             with self.subTest(mode=mode):
                 self.assertIn(f"(references/{mode}.md)", text)
                 self.assertTrue((BUNDLE / f"references/{mode}.md").is_file())
-        self.assertEqual(len(list((BUNDLE / "references").glob("*.md"))), 31)
+        self.assertEqual(len(list((BUNDLE / "references").glob("*.md"))), 34)
         self.assertTrue((BUNDLE / "references/scene-image.md").is_file())
+
+    def test_worked_examples_are_byte_preserved_behind_optional_same_directory_links(self):
+        examples = (
+            ("restyle-grammar.md", "restyle-example.md",
+             "Hypothetical example: product demo to claymation",
+             "2a0b08c97ab528cd0680635ad3ce1a6705de6d004f26c63c11892bb0e6d75a39"),
+            ("recast-grammar.md", "recast-example.md",
+             "Worked example: two dancers, new cast, new location",
+             "f1522ff11462f4247feff12915b40fbc1d6ba6143ef4d07e43ff0a6e6a6db89b"),
+            ("swap-templates.md", "swap-example.md",
+             "Worked example: hand-held can to product",
+             "e7d8126dde4a56cfc1e3694a74ddeef486bb26a9c7c29d451f349d8b9afbbece"),
+        )
+        for source, target, heading, digest in examples:
+            with self.subTest(source=source):
+                source_path = BUNDLE / "references" / source
+                target_path = source_path.with_name(target)
+                payload = target_path.read_bytes()
+                self.assertEqual(hashlib.sha256(payload).hexdigest(), digest)
+                self.assertTrue(payload.startswith(f"## {heading}\n\n".encode()))
+                text = source_path.read_text()
+                anchor = re.sub(r"[^a-z0-9 -]", "", heading.lower()).replace(" ", "-")
+                self.assertIn(f"(#{anchor})", text)
+                body = text.split(f"## {heading}\n\n", 1)[1]
+                self.assertEqual(
+                    body,
+                    f"Optional: read the [worked example]({target}) only when a complete\n"
+                    "example is needed; it is not required for ordinary prompt assembly.\n",
+                )
+                callers = [
+                    path for path in BUNDLE.rglob("*.md")
+                    if f"]({target})" in path.read_text()
+                    or f"](references/{target})" in path.read_text()
+                ]
+                self.assertEqual(callers, [source_path])
 
     def test_analysis_and_prompt_only_do_not_acquire_execution_side_effects(self):
         text = " ".join((BUNDLE / "SKILL.md").read_text().lower().split())
