@@ -65,6 +65,9 @@ LANGUAGE_DATA = {
     SKILLS / "audio-dubbing" / "references" / "extended-dubbing.md",
     SKILLS / "seedream-prompt" / "references" / "image-generation.md",
     SKILLS / "seedream-prompt" / "references" / "quick-reference.md",
+    SKILLS / "seed-tts-3" / "SKILL.md",
+    SKILLS / "seed-tts-3" / "references" / "languages.md",
+    SKILLS / "seed-tts-3" / "references" / "expressive-speech.md",
 }
 TEXT_SUFFIXES = {".md", ".json", ".yaml", ".yml", ".py", ".html", ".css", ".txt"}
 
