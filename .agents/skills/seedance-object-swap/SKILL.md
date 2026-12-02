@@ -7,8 +7,8 @@ description: >-
   performance, camera path, cuts, lighting and event order. Covers the
   five-part swap contract (identification, object count, Timeline Inheritance,
   residual-original guard, preservation), contact and occlusion windows,
-  Virtual Portrait asset:// references for character swaps, source-audio
-  preservation, and swap QA. Use for product placement,
+  selected identity views for character swaps, unchanged source
+  or native audio, and swap QA. Use for product placement,
   competitor-to-own SKU swaps, wardrobe changes, single-character replacement
   or location swaps on a kept take. Not for rebuilding the whole cast or world
   around the source motion (seedance-motion-recast), whole-frame style changes
@@ -44,7 +44,7 @@ that pattern.
 
 | Class | Target reference | Typical scope |
 | --- | --- | --- |
-| Character | Virtual Portrait `asset://` views | One person replaced; others kept |
+| Character | Selected character views | One person replaced; others kept |
 | Outfit | Garment packshot, flat-lay or mannequin view | One garment on one person |
 | Product | Official or authorized packshot | One product, including grip and labels |
 | Prop or object | Prop sheet view | One object, including its path and contacts |
@@ -56,12 +56,9 @@ Input:
 
 - A source clip inspected per the
   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md):
-  duration, frame rate, ratio, audio streams, cuts, SHA-256 and a recorded
-  rights decision.
-- The selected source with its existing soundtrack and verified input support.
-- One approved target element with hashes. A character target is a Virtual
-  Portrait asset; a real brand or labeled product uses the official or
-  authorized asset per
+  duration, frame rate, ratio, audio streams, cuts, SHA-256.
+- The source with its audio preserved under the same contract.
+- One approved target element with hashes. Use the selected character view or product reference per
   [element identification](../../contracts/element-identification.md).
 - An optional `subject_map.json` with `status: ready`.
 - Audio intent; native audio suffices unchanged, other routes need explicit scope.
@@ -75,14 +72,9 @@ parameters, the audio route, and the test-ladder rung.
 1. **State the five-part contract**: identification, object count, Timeline
    Inheritance, residual-original guard and preservation. Read
    [swap contract](references/swap-contract.md).
-2. **Character targets are Virtual Portraits.** Bind character identities only
-   as `asset://` Virtual Portrait assets registered from approved invented
-   designs. A real, identifiable person as
-   the target is out of scope; offer a Virtual Portrait character.
-3. **Preserve audio scope**, per the
-   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md#audio-scope).
-   Native audio is sufficient unchanged; no mandatory mute, extraction or mux.
-4. **Reference budget:** use supported counts and separate views for ordinary object references. For an identity, retain the approved sheet unchanged at registration and bind its active asset URI.
+2. **Bind the character view** to the selected image role and keep the source performance.
+3. **Preserve audio scope** per the [video-to-video contract](../../contracts/video-to-video-inputs.md#audio-scope). Native audio is sufficient unchanged.
+4. **Reference budget.** Use supported counts and retain the selected identity sheet or product views.
 5. **No baked text.** A label printed on a product is part of the product;
    captions, taglines, CTAs and end cards are added in post.
 6. **Test ladder**: follow the workspace draft policy with currently supported
@@ -97,8 +89,7 @@ parameters, the audio route, and the test-ladder rung.
 
 Seedance 2.5 edit, through `seedance_create_task`:
 
-- `videos`: the selected source as `@Video 1`, first in order; an `asset://` video
-  when the source shows a person (see the
+- `videos`: the source as `@Video 1`, first in order (see the
   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)).
 - `images`: target views as `reference_image`, in binding order.
 - `omni_reference_task_type`: `edit`. Seedance 2.5 does not accept
@@ -122,13 +113,11 @@ media rather than treating a frame-count recipe as a guarantee.
 ## Procedure
 
 1. **Route check.** One element class changes; everything else is kept.
-2. **Source intake.** Inspect, record rights, and preserve the selected source
-   and its soundtrack
-   ([video-to-video inputs](../../contracts/video-to-video-inputs.md)).
+2. **Source intake.** Inspect and retain the source with its
+   audio ([video-to-video inputs](../../contracts/video-to-video-inputs.md)).
 3. **Facts.** Copy descriptors, counts and contact windows from the subject map,
    or inspect the source and record them. Uncertain facts stay open questions.
-4. **Target.** Confirm the approved element and hash. For a character, register
-   or reuse the Virtual Portrait and record its asset IDs.
+4. **Target.** Confirm the approved element and hash.
 5. **Prompt.** Fill the class template in
    [swap templates](references/swap-templates.md).
 6. **Package.** Return bindings, facts, prompt, parameters, audio route and rung
@@ -145,7 +134,7 @@ sibling skills.
 
 The caller owns production authorization, request preflight, hash-bound prompt
 review, the task registry and submission. This leaf never submits, polls or
-deletes tasks. Missing rights, unregistered character assets or open
+deletes tasks. Unselected target views or open
 contact-window questions remain open items in the package.
 
 A provider rejection follows the rejection rule in the
@@ -157,10 +146,10 @@ retry.
 ## Checklist
 
 - [ ] One element class changes; recast and restyle requests routed elsewhere
-- [ ] Source inspected and hashed; rights decision recorded
-- [ ] Original source preserved; any timing adaptation has current capability
-      evidence, user approval and a separate derivative record
-- [ ] Selected source bound as `@Video 1`; audio intent and support verified
+- [ ] Source inspected and hashed
+- [ ] Original timeline preserved; adaptations have current evidence, user
+      approval and separate derivative records
+- [ ] Source bound as `@Video 1`; audio preserved with capability-verified handling
 - [ ] Original identified by observable descriptors and first appearance;
       hands named by anatomy and frame side ("her right hand, frame-left")
 - [ ] Object count stated for the whole video and per cut when it changes
@@ -168,7 +157,7 @@ retry.
 - [ ] Residual-original guard phrased positively
 - [ ] Contact and occlusion windows listed with approximate times
 - [ ] Preservation list names faces, accessories, hands, camera and lighting
-- [ ] Character target bound as a Virtual Portrait `asset://` reference
+- [ ] Selected character target bound to the intended image role
 - [ ] Target reference states what to ignore in the image
 - [ ] Reference count fits the verified edit schema; an approved identity sheet remains intact.
 - [ ] Audio scope recorded

@@ -178,10 +178,7 @@ motion, camera, cuts and timing.
 1. Casting comes from `casting_notes`, written by the user. Never pick an
    identity from assumptions about the market's people, skin tone, body type
    or dress; ask when the notes are empty.
-2. Identities are only authorized, `Active` Virtual Portraits or approved
-   `library/talent` entries, pinned and accepted for this campaign per the
-   shared library contract. A real person needs a valid authorization on the
-   account; otherwise offer an invented Virtual Portrait.
+2. Bind selected direct references in supported roles. For a roster entry, use the version pinned and accepted for this campaign.
 3. One character: `seedance-object-swap` (character class). Whole cast:
    `seedance-motion-recast` with a disposition for every visible subject.
    Both take the text-free selected source with audio scope preserved.

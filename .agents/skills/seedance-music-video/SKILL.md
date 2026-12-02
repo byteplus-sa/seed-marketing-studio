@@ -364,8 +364,7 @@ not a fixed generation block size.
 One song section, one primary event, one visible end state per generation.
 Chain approved sections through supported frame/reference modes with a shared
 reference bundle, or assemble in post. Choose a continuous take when requested
-or justified by performance continuity. Verify extension and identity-asset
-requirements before proposing that route; retain rights and consent records.
+or justified by performance continuity. Verify the supported extension and reference roles before proposing that route.
 
 When the user asks for a lyric video, keep the imagery simple, text-free and
 legible, with a stated calm zone (for example the lower third or a dim sky)
@@ -440,8 +439,6 @@ conflicts with the brief, source locks, readability or verified capability.
   current song, recording, lyrics and intended campaign use; do not infer rights
   from a file being supplied or from a previous production. Reuse valid recorded
   authorization within scope. Do not write artist-name or copycat prompts.
-- Voice-cloning a real, named artist's voice requires written consent from the
-  artist or estate.
 - Keep `watermark: false` where the tool supports it; enable the AIGC watermark only when the
   user explicitly requests it.
 - Preserve a supplied authorized master. Generate a new original track only
@@ -452,8 +449,9 @@ conflicts with the brief, source locks, readability or verified capability.
 - Do not use a blanket "no music" — it contradicts the point of a music video;
   use it only inside a specific ambient scene that must stay silent.
 - Do not use exclusions as a substitute for positive audio and beat direction.
-- Exclude only likely contradictions: a real artist's face or voice, readable
-  logos, an unwanted second vocal, or a palette change that violates a user lock.
+- Preserve the selected performer’s appearance and any selected voice in their
+  supported roles. Exclude unrequested likenesses or voices, readable logos,
+  or a palette change when they would conflict with the brief.
 - Avoid direct imitation of living artists or directors; describe observable
   craft traits (one governing visual rule, structural bookends, contained
   staging).

@@ -24,8 +24,7 @@ Do this once per hero, before any row prompt:
    the hash no longer matches.
 2. Inspect it per the
    [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md):
-   duration, frame rate, ratio, audio streams, cuts and a recorded rights
-   decision. Swap rows bind the selected source as `@Video 1`, preserving audio
+   duration, frame rate, ratio, audio streams and cuts. Swap rows bind the selected source as `@Video 1`, preserving audio
    intent and verifying current input support.
 3. Run `source-subject-map` once on the hero. Every swap row cites the same
    subject, object and cut IDs; an unresolved ambiguity blocks every swap row.
@@ -78,7 +77,7 @@ axis. Review that preservation rather than requiring a new performance plan.
 
 | Axis | Target reference | Notes |
 | --- | --- | --- |
-| `talent` | Virtual Portrait or authorized `asset://` views | Prepare with `seedance-virtual-portrait`; never a raw photo of a real person |
+| `talent` | Selected images, video or an existing library asset | Use the supported role for the selected identity |
 | `product` | Official or authorized packshot of the new product | Labels must match the product card; check the label side at every contact |
 | `outfit` | Garment packshot, flat lay or mannequin view | One garment on one person |
 | `location` | Location sheet or plate | Environment behind kept subjects |

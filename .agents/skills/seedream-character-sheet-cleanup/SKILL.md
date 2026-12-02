@@ -9,9 +9,9 @@ Inspect a Seedance-bound character sheet against the requested reference policy.
 Use this cleanup only when an extra readable face violates that policy or the
 user explicitly requests the edit.
 
-Virtual Portrait registration does not require cleanup. Upload the approved
-three-panel character sheet unchanged through `seedance-virtual-portrait`;
-multiple panels showing the same character are not a cleanup trigger.
+Virtual Portrait registration does not require cleanup. When registration of
+an invented character is explicitly selected, use its approved three-panel
+character sheet unchanged. Multiple views of the same character are expected.
 
 The purpose is simple: a character sheet with multiple readable faces can
 confuse Seedance during downstream video generation. If the front full-body

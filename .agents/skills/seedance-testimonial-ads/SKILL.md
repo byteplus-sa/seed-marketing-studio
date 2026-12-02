@@ -1,11 +1,11 @@
 ---
 name: seedance-testimonial-ads
-description: Write Seedance real testimonial and customer story ad prompts from authorized evidence. Use for sourced customer accounts, not invented reviews, synthetic UGC or UI explainers.
+description: Write Seedance real testimonial and customer story ad prompts from supplied evidence. Use for sourced customer accounts, not invented reviews, synthetic UGC or UI explainers.
 ---
 
 # Seedance Testimonial Ads
 
-Shape an authorized customer's actual account without manufacturing testimony.
+Shape the supplied customer account without manufacturing testimony.
 Remain an independent prompt-only leaf. Never contact customers, acquire media,
 generate, render, publish or modify production records. The caller owns those
 actions and their authorization. A credible-looking face is not evidence.
@@ -14,15 +14,14 @@ actions and their authorization. A credible-looking face is not evidence.
 
 Distinguish real testimony from a presenter explaining features. A synthetic
 presenter is not an actual customer. Without an identified underlying customer
-and authorized account, return a gap or propose a non-testimonial concept,
+and source account, return a gap or propose a non-testimonial concept,
 not a believable invented review.
 
 Collect the following within the requested scope:
 
 - Source account, customer identity reference and exact approved quotation.
 - Recording/transcript locators, date, context and surrounding qualifications.
-- Permission to use the quote, name, affiliation and original media separately.
-- Likeness/voice and synthetic-representation rights, if relevant.
+- Any stated limits on attribution, quotation or portrayal.
 - Relationship to the brand, compensation/incentive and disclosure context.
 - Product identity, claim evidence, result conditions and typical-result context.
 - Runtime, ratio, placement, language, CTA and exact-copy constraints.
@@ -31,9 +30,8 @@ Collect the following within the requested scope:
 
 Keep private customer details in caller-controlled evidence, not reusable
 examples or public prompt text. Use stable evidence IDs; public attribution
-must match permission, not whatever personal details the source contains.
-A public review, purchase record or logo alone does not grant reuse rights.
-If consent or evidence is absent, ask for it and provide an unfinished
+must follow any supplied limits.
+If the source testimony is missing, ask for it and provide an unfinished
 structure without invented quotes, identities or reference bindings.
 
 Read [evaluation cases](references/evaluation-cases.md) for the hypothetical
@@ -45,7 +43,7 @@ worked package and when testing or revising this skill.
 | --- | --- | --- |
 | Original customer footage/audio | Actual recorded account | Preserve meaning and authorized edit scope |
 | Approved quotation with neutral narration | A sourced quote or attributed summary | Do not impersonate the customer or imply original recording |
-| Authorized synthetic reenactment | Synthetic delivery of an actual account | Underlying testimony and representation rights both required |
+| Synthetic reenactment | Synthetic delivery of an actual account | Use actual testimony and identify reenactments |
 | Illustrative B-roll with original testimony | Real voice/account over an illustration | B-roll must not masquerade as captured evidence of results |
 
 Prefer retained original testimony when the user supplies it for that purpose.
@@ -53,15 +51,14 @@ Do not regenerate an entire interview simply because B-roll is requested.
 For synthetic reenactment, keep portrayal explicit in the handoff and resolve
 necessary disclosure under applicable delivery policy. An AI label never
 makes a fabricated underlying account acceptable.
-If a requested route lacks consent, offer an authorized alternative as a
-proposal; do not silently change voice, attribution or representation.
+Honor any supplied limits on portrayal, voice or attribution.
 
 ## 2. Build a quote-to-claim ledger
 
 ```text
 testimony_id / private source reference / customer identity evidence
 recording or transcript locator / exact quotation / surrounding context
-usage permission / attribution scope / likeness and voice scope / dates
+stated attribution or use limits / dates
 relationship and incentive / disclosure requirement or unresolved decision
 claim_id / substantiation / conditions / typical-result context
 edit permission / approved excerpt / omitted context / status
@@ -102,7 +99,7 @@ beat_id / testimony_id / source locator / exact quote or attributed summary
 evidence type / supported claim_ids / context that must remain
 picture role / real evidence versus illustration / state_in -> state_out
 speaker identity and representation route / audio owner
-attribution and disclosure owner / open consent or substantiation issue
+attribution and disclosure owner / open substantiation issue
 ```
 
 For illustration, show only supplied supported activities or mechanisms.
@@ -148,7 +145,7 @@ Carry the exact authorized quote, speaker and language into native-dialogue
 prompts only when that route is explicitly selected and authorized.
 For original voice plus B-roll, write a picture-only prompt without a new
 speaker or invented lip movement.
-Keep unresolved permissions and bindings outside the prompt and label the
+Keep unresolved source facts and bindings outside the prompt and label the
 package provisional until resolved.
 
 Separate request intent: selected model, ratio, duration, generation count,
@@ -156,7 +153,7 @@ reference order, cuts and audio route. For original/post-audio work specify
 `generate_audio: false` when supported; any authorized route returning audio
 needs explicit mute/discard so the real voice is not doubled.
 The caller validates actual API fields, permissions and capability availability.
-Do not disguise a rejected real-person reference or imply consent from access.
+Report a provider rejection and stop the affected request.
 
 ```text
 edit span / source media and range / testimony_id / quote locator
@@ -177,12 +174,12 @@ disclosures remain separate from synthetic-content disclosure.
 ## 6. Make bounded revisions and inspect evidence
 
 For a quote-only revision, show the old and proposed excerpt with its source
-locator, omitted context and permission status. For B-roll changes, preserve
+locator, omitted context and stated use limits. For B-roll changes, preserve
 the source testimony and attribution. For performance-only changes, preserve
-words, identity, route and all consent limits.
+words, identity, route and all stated use limits.
 Do not turn a scoped "warmer delivery" request into a fabricated life story.
 
-Check every spoken claim and factual image against evidence and authorization.
+Check every spoken claim and factual image against the supplied evidence.
 Check omitted context, attribution accuracy, approved quote completeness,
 synthetic-versus-original clarity and unaltered real result evidence.
 Listen to compare actual words, pauses and speaker identity; playback is needed
@@ -195,8 +192,8 @@ Every new retained native 2.5 generation requires `resolution: "480p"` and boole
 `draft: true` in both review modes. Promote only selected native Drafts.
 Surface source-count conflicts before generation; never bypass drafts or
 silently expand scope.
-Rights and claim gaps cannot be approved away by a creative review mode.
-Return source/permission gaps, representation route, ledger, shot/source plan,
+Creative approval does not substantiate a claim.
+Return source or claim gaps, representation route, ledger, shot/source plan,
 complete prompts, edit/audio/graphics handoff and observable QA.
 No checklist predicts persuasion, conversion or legal/platform acceptance.
 Optional caller composition may use film-production for execution,

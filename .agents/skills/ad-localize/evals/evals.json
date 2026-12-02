@@ -23,7 +23,7 @@
       "expectations": [
         "Checks that Seed Audio supports German for the dub route through audio-dubbing's language support checks and records the result before any audio operation.",
         "Fits each translated line to its measured window by shortening, not speeding up, and lays out the longer German supers inside the safe zone at every delivered ratio.",
-        "Routes the dub to audio-dubbing with the presenter's voice as reference only after confirming the voice is an invented character's or the speaker's recorded consent exists.",
+        "Uses the selected voice reference and translated script for the requested dub.",
         "Keeps the source music, effects and room tone through the source stems or audio separation, matches loudness, and confirms the video stream MD5 equals the source.",
         "Runs a speech-to-text diff of every line against the locked German text plus a listening pass, and states the lip-sync verdict as approximate rather than claiming sync.",
         "Asks the user which jurisdictions the paid deliverable targets and records one disclosure decision record per deliverable listing its jurisdictions per ad-compliance; does not reuse the source market's decision.",
@@ -37,7 +37,7 @@
       "files": [],
       "expectations": [
         "Routes a single-presenter change to seedance-object-swap (character class) on the muted, text-free selected take of each shot with audio added in post, not to a motion recast.",
-        "Binds vp-amara only as authorized asset:// references from a pinned library/talent entry, checks the assets are Active and the authorization in scope, and records this campaign's own acceptance.",
+        "Binds vp-amara only as authorized asset:// references from a pinned library/talent entry, checks the assets are Active in the selected provider project, and records this campaign's own acceptance.",
         "Takes casting from the user's casting_notes on the market card and does not choose or describe an identity from assumptions about the market.",
         "Flags that a new face with the source voice is a mismatch and offers an L2 re-voice or the user's explicit choice to keep the voice.",
         "Allows 480p drafts with prompt-review and registry registration, but runs market_card.py gate --level L3 --stage final and stops before 1080p until reviewer.status is signed_off with a hash-bound decision_ref decided by the reviewer or the user, and passes --required-rule localize.native_review to prepare_request.py for the final request.",

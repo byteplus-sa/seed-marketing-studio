@@ -149,9 +149,7 @@ results. Generated scenes illustrate a premise, never provide measured proof.
 Do not invent customer histories or verified-buyer badges for interview scenes.
 A synthetic performer is an actor or presenter, not an actual customer.
 
-Respect rights for likeness, voice, brand references, source footage and music.
-Parody styling alone does not grant rights to a real person's identity or a
-specific program's assets. Do not disguise privacy-rejected references.
+Honor any stated use limits on supplied footage, music and brand assets. Report provider rejections.
 Source-ad timing claims need inspected footage, not recollection or a transcript.
 
 Keep all added overlays, CTA, logos, captions, mock lower-thirds and UI exact

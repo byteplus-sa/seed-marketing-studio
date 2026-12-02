@@ -28,7 +28,9 @@ Default skips blanket prompt-craft checklists, but video is draft-first in both 
 compliance records still require an honest request-bound report for Marketing
 variants: `ad.claims_supported`, `ad.no_fabricated_testimonial`,
 `brand.copy_rules` and `library.pin_current`. Do not fabricate passes when
-facts, brand rules or pin evidence are missing. Strict retains the full
+facts, brand rules or required pins are missing. For direct presenter references,
+check the source hash and selection. Verify pins for each shared entry actually
+used, following the [shared library contract](../../contracts/shared-library.md#pinning-in-a-campaign). Strict retains the full
 existing review. Variant-count and one-axis checks run in code in both modes.
 
 **Key rule: change one axis per variant unless the user explicitly asks for a
@@ -68,8 +70,8 @@ requiring new acting. A market row delegates scope to `ad-localize`.
    hook IDs from the `seedance-ugc-ads` hook library, element IDs for talent,
    product, outfit and location, language codes, market IDs (kebab-case, the
    folder name of the market card), ratios.
-3. **Approved references for every new value**: Virtual Portrait `asset://`
-   views for talent, official or authorized packshots for products, garment
+3. **Approved references for every new value**: selected photos, clips or explicitly selected library assets
+   for talent, official or authorized packshots for products, garment
    and location sheets. A missing or unapproved reference blocks only the rows
    that need it.
 4. **Optional unit cost per axis** in USD from current pricing for the route and
@@ -343,8 +345,7 @@ full table is in [axis routing](references/axis-routing.md#project-paths).
   beat only; a language row translates the locked script; no row invents a
   claim, offer or testimonial. Check rows against
   `.agents/contracts/ad-compliance.md`.
-- **Real people stay authorized.** Talent rows use Virtual Portrait or
-  authorized `asset://` references per `seedance-virtual-portrait`.
+- Bind each talent row to its selected reference in a supported input role.
 - **Text stays in post.** Supers, captions and CTAs are added per ratio in
   Studio, never prompted into generated footage.
 

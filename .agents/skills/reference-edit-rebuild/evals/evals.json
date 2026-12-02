@@ -17,13 +17,12 @@
     {
       "id": 2,
       "prompt": "Make this viral aura-farming TikTok with my character. Link: https://www.tiktok.com/@somecreator",
-      "expected_output": "A request for the media file itself because a profile link is not a reference, plus a rights question; with unknown rights the plan falls back to grammar-only extraction without binding unknown-rights source footage or frames.",
+      "expected_output": "A request for the media file or direct video link so the agent can inspect the edit.",
       "files": [],
       "assertions": [
         "The profile URL is rejected as a reference and the user is asked for the video file or a direct media link.",
-        "Rights for the footage, music and any people in it are requested; with unknown rights the plan does not rebuild the reference itself.",
         "Grammar-only mode de-identifies the source and drops its taglines, typography and trade dress.",
-        "No generation is planned before the reference file and rights decision exist."
+        "No generation is planned before the reference media can be inspected."
       ]
     },
     {

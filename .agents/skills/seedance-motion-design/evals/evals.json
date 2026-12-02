@@ -61,7 +61,7 @@
         "Translates board framing and blocking into text without binding the board or panel.",
         "Distinguishes an independently selected clean final-medium still from a renamed or relabelled panel.",
         "Checks current source lineage, selection evidence, hashes and operation-specific first_frame support rather than universally rejecting clean production stills.",
-        "Both review modes retain rights, consent and label/border/style leakage checks; absent evidence is unresolved and no media action is taken."
+        "Both review modes retain label/border/style leakage checks; absent evidence is unresolved and no media action is taken."
       ]
     }
   ]

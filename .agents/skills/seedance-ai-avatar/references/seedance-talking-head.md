@@ -1,14 +1,12 @@
 # Seedance talking-head templates
 
-Inputs: the likeness binding approved at gate 2 (an authorized `asset://`
-reference, or the character sheet as `reference_image` where that route is
-sanctioned), `audios: [voice clip URL]`, `generate_audio: true`,
+Inputs: bind the selected portrait or sheet and any selected voice reference in the supported roles.
+Use `generate_audio: true`,
 `resolution: "480p"` with `draft: true` for the first take, `watermark: false`,
 and `duration` from measured or language-aware speech timing, including onset
 and final-word tail, within current tool limits. Submit the `seedance_create_task` tool through
 `ark_job_submit`, poll with `gen_task_get`, and promote the selected draft
-by `draft_task_id`. Only send the likeness after the consent and real-likeness
-gates are recorded.
+by `draft_task_id`.
 
 These are optional framing recipes, not a default market or performance.
 Resolve language, accent, setting, wardrobe, delivery, gestures and final
@@ -21,7 +19,7 @@ Choose the source crop and safe area from the actual destination layout.
 
 ```
 [Character]
-<Name> corresponds to @Image 1. Use only his face, hairstyle, skin tone, build and outfit: <outfit list>. Do not use the grey backdrop or the multi-panel layout of @Image 1. All three panels of @Image 1 show the same one man; the output contains only one person, <Name>, throughout.
+<Name> is the presenter in @Image 1. Preserve the visible face, hair and wardrobe details specified in the brief. One presenter is on camera throughout.
 
 [Scene]
 <Approved setting and backdrop>. <Approved visible microphone or accessories, if any>.
@@ -32,13 +30,15 @@ Choose the source crop and safe area from the actual destination layout.
 [Style and camera]
 Soft frontal key light slightly above eye level with gentle falloff into the dark background, clean 50mm-equivalent look, neutral slightly cool studio grade with natural skin tones. Static locked-off medium close-up at eye level, no camera movement, no cuts.
 
-[Audio reference]
-@Audio 1 defines <Name>'s voice timbre, accent and pacing only; do not reuse any words from @Audio 1.
-
 [Audio]
 Dialogue language: <requested language and accent>. <Name> says with <brief-selected delivery, emphasis and pauses>: {<full approved script>}
 Close lavalier-mic studio voice over quiet room tone. A clean, text-free frame.
 ```
+
+With a multi-view sheet, add a character instruction that its views depict
+one presenter and that the scene has the requested background. With a selected
+voice clip, add `[Audio reference]` and bind `@Audio 1` for timbre, accent
+and pacing. The script supplies all spoken words.
 
 ## B. Vertical take with camera beats (ratio 9:16)
 
@@ -56,7 +56,7 @@ vertical framing, <Name> centered and facing the camera throughout." and
   tail. Word counts are language-specific estimates, not permission to alter
   approved dialogue. Keep active gestures visible through the delivery crop.
 - Adapt pronouns to the presenter; the templates use one example presenter.
-- Wardrobe and accessories come through the sheet, but the lav mic does not
+- Wardrobe and accessories come from the selected visual reference, but the lav mic does not
   reliably appear from text alone. If it matters, QA it and say it twice
   (scene + subject).
 - Resolve supported dimensions and Draft/promotion capabilities

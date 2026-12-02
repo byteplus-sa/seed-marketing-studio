@@ -58,7 +58,7 @@ mentioned in prose are relative to this skill directory unless a link says other
 - [Submission](references/submission.md) — Step 3 — Submit via MCP; Step 4 — Poll for completion.
 - [Delivery And Manifest](references/delivery-and-manifest.md) — Step 5 — Download and save the asset; Step 6 — Write the shot.md manifest; Step 7 — Verify the prepared standalone prompt file; Step 8 — Report results.
 - [Shot Chaining](references/shot-chaining.md) — Shot chaining workflow.
-- [Recast And Variants](references/recast-and-variants.md) — route selection (VFX edit, Object Swap, Motion Transfer, Restyle), source-audio preservation, shared subject map, batch variant rows, parallel execution, cost preview, real-person gates, and recast QA. Read before prompt writing for any swap, recast, or multi-variant request.
+- [Recast And Variants](references/recast-and-variants.md) — route selection (VFX edit, Object Swap, Motion Transfer, Restyle), source-audio preservation, shared subject map, batch variant rows, parallel execution, cost preview, source input roles, and recast QA. Read before prompt writing for any swap, recast, or multi-variant request.
 
 ## Orchestration boundary
 
@@ -115,9 +115,6 @@ The workspace's recurring pattern for a text-only before/after VFX demo:
 1. BEFORE — Seedance 2.5 T2V draft, `resolution: "480p"`, `draft: true`, `16:9`, natural duration (4–30s), no
    references, written with a shot plan (one action and its intent per shot, a
    lens intent, a stated camera move and a named light source). Save + manifest.
-   If the AFTER edit will keep a person, the BEFORE's people must be bound as
-   `asset://` assets or the edit in step 3 is rejected as a privacy input; a
-   person-free BEFORE (a place, a product, a vehicle) avoids that.
 2. `media_upload` the BEFORE clip; record its `object_key` in the project
    `ref_cache.json` with content SHA-256 and storage scope. Re-presign unchanged
    objects on demand; re-upload only for changed content or a missing object.
@@ -202,12 +199,7 @@ Before submitting, verify:
    a character sheet, location sheet, or prop sheet image. Never bind a
    storyboard, board panel or sketch grid: its panel numbers and drawn look
    leak into the video and output-copyright rejections rise.
-3. **People in the source** — sample the source frames and list every visible
-   person. Edit and extend reject a source showing a realistic person,
-   generated or real, with `PrivacyInformation` before any cost unless each
-   person is bound as an `asset://` Virtual Portrait or authorized asset. With
-   no assets, stop and offer asset registration, a person-free source, or a new
-   generation staged from element references instead of an edit.
+3. **Source role** — use the selected clip in the supported video role.
 4. **Prompt is complete** — use the selected model/operation checklist.
    Apply 2.5 edit-goal grammar to 2.5 edits and legacy heading rules only to
    the legacy path. Include observable face-fidelity criteria when relevant.
@@ -229,7 +221,7 @@ Before submitting, verify:
 
 | Error | Cause | Action |
 |---|---|---|
-| `InputVideoSensitiveContentDetected.PrivacyInformation` | The source video shows a realistic person not bound as an `asset://` asset | Keep the error as evidence; bind the people as Virtual Portrait or authorized assets, or switch to a person-free source or a new generation; never crop, blur or disguise the people |
+| `InputVideoSensitiveContentDetected.PrivacyInformation` | Provider rejected the video input | Record the exact error and stop the affected route. |
 | Content safety rejection | Provider rejected the request or output | Preserve code/reason and request/task evidence; review actual content and rights, then make a legitimate reviewed revision or seek provider support |
 | `OutputVideoSensitiveContentDetected.PolicyViolation` | Provider-reported policy rejection; cause may be unknown | Record the exact evidence without presuming a false positive; use support/appeal or a legitimate content correction, not wording intended to evade the filter |
 | `resource download failed` (`InvalidParameter` on the video reference) | Presigned reference URL expired or a transient fetch failure | Call `media_presign` with the recorded `object_key` for a fresh URL and resubmit |
@@ -268,8 +260,6 @@ Before declaring a VFX shot complete, verify:
       legacy natural-language headings/checklist only for the supported 2.0 branch.
       The complete review is bound to the exact prepared request hash.
 - [ ] **Supported model/mode/resolution** — face/detail fidelity included in QA
-- [ ] **People bound** — every person in the source is an `asset://` binding, or
-      the shot used a person-free source
 - [ ] **Final audio re-checked** — a promoted final's audio is not byte-identical
       to the draft's
 - [ ] **Chaining inputs** — requested last-frame output and the next shot

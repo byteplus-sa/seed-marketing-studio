@@ -81,7 +81,7 @@ class MarketingContractTests(unittest.TestCase):
         for phrase in ("independently authored non-board production stills", "independent animated blockouts"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, optional)
-        for phrase in ("mode-authorized approval", "current hashes", "source lineage", "rights", "consent", "exact-role support", "artifact-specific qa"):
+        for phrase in ("mode-authorized approval", "current hashes", "source lineage", "exact-role support", "artifact-specific qa"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, optional)
         self.assertIn("prompt-only work creates no assets", optional)

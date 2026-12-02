@@ -44,9 +44,7 @@ evidence stays unresolved. General creative structure remains flexible.
 8. **Control-only handling.** Translate planning maps and boards to text and omit
    them. Labels do not establish input eligibility or authorization.
 
-9. **Face restriction.** No direct uploads of real human faces. Uses recent model
-   outputs, preset digital characters, or authorized `asset://` portrait
-   assets (CRITICAL when a raw real-person photo is bound).
+9. **Image inputs.** Use the form and roles supported by the selected operation. Stop and report a provider rejection.
 
 9a. **No storyboard binding (`references.no_board_binding`).** Board panels and
    grids are never bound; their staging is written in the shot lines (CRITICAL
@@ -281,7 +279,7 @@ Source skill: `seedance-vfx-prompt`
 
 ### Quality and constraints
 
-26. **NON-IP.** No recognizable real persons, no copyrighted characters, no brand logos.
+26. **NON-IP.** Preserve explicit IP and branding restrictions in the brief.
 
 27. **Face protection.** "Real human skin with pores, stubble, and catchlights — never
     waxy, smoothed, or warped."

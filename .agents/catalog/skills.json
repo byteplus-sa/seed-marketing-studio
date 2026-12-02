@@ -336,8 +336,8 @@
     },
     "seedance-ai-avatar": {
       "kind": "orchestrator",
-      "description": "Build a reusable AI avatar (digital twin) of a consenting real presenter and generate lip-synced Seedance 2.5 talking-head takes of them saying new lines. Covers the consent and real-likeness policy gates with provenance, verified photo collection, a Seedream identity character sheet, voice-timbre clip isolation from the presenter's own video (VOD voice separation), locked 1:1 and 9:16 camera-beat talking-head prompt templates, and take QA (identity, transcript diff, lip-sync, voice resemblance). Never disguises or reroutes inputs after a provider privacy rejection. Use when the user wants an AI avatar, digital twin, or voice clone of a creator, host, founder, or spokesperson speaking a new script in Seedance. Pair with seedance-avatar-news for the full news-short edit.",
-      "readme_summary": "Authorized real-presenter AI avatar: consent gate, Seedream character sheet, isolated voice clip, sheet-only lip-synced Seedance talking-head takes and QA.",
+      "description": "Create a reusable presenter avatar and lip-synced Seedance talking-head takes. Use a selected portrait or character sheet and optional voice reference to deliver a new script.",
+      "readme_summary": "Builds a presenter avatar from selected portraits, a character sheet and voice reference, with lip-sync and take review.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -445,7 +445,7 @@
     "seedance-motion-recast": {
       "kind": "leaf",
       "description": "Write Seedance motion-transfer prompts to rebuild cast and world around the motion of an existing clip. Use for performance-preserving recast. Use object swap for one changed element or restyle for the same cast in another medium.",
-      "readme_summary": "Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, Virtual Portrait identities, source-audio preservation and a 480p probe ladder.",
+      "readme_summary": "Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, selected identity references, source-audio preservation and a 480p probe ladder.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -466,8 +466,8 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in.",
-      "description": "Write Seedance 2.5 Object Swap prompts that replace one named element in existing footage (a character, outfit, product, prop or object, or the location behind the subjects) and preserve everything else as filmed: performance, camera path, cuts, lighting and event order. Covers the five-part swap contract (identification, object count, Timeline Inheritance, residual-original guard, preservation), contact and occlusion windows, Virtual Portrait asset:// references for character swaps, source-audio preservation, and swap QA. Use for product placement, competitor-to-own SKU swaps, wardrobe changes, single-character replacement or location swaps on a kept take. Not for rebuilding the whole cast or world around the source motion (seedance-motion-recast), whole-frame style changes (seedance-restyle), new T2V/I2V shots, or task submission.",
-      "readme_summary": "Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, Virtual Portrait characters, source-audio preservation and swap QA."
+      "description": "Write Seedance 2.5 Object Swap prompts that replace one named element in existing footage (a character, outfit, product, prop or object, or the location behind the subjects) and preserve everything else as filmed: performance, camera path, cuts, lighting and event order. Covers the five-part swap contract (identification, object count, Timeline Inheritance, residual-original guard, preservation), contact and occlusion windows, selected identity views for character swaps, unchanged source or native audio, and swap QA. Use for product placement, competitor-to-own SKU swaps, wardrobe changes, single-character replacement or location swaps on a kept take. Not for rebuilding the whole cast or world around the source motion (seedance-motion-recast), whole-frame style changes (seedance-restyle), new T2V/I2V shots, or task submission.",
+      "readme_summary": "Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, selected character references, source-audio preservation and swap QA."
     },
     "seedance-pacing-presets": {
       "kind": "leaf",
@@ -511,8 +511,8 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in.",
-      "description": "Write Seedance 2.5 Restyle prompts that redraw an entire existing clip in a new visual style (2D cel anime, watercolor, claymation, needle felt, toy miniature, stylized 3D, pixel art, woodblock, film noir and 20+ more, or a custom style reference image) while keeping its performance, subject positions, motion, camera path, cuts and timing. Covers the style catalog, the style-only reference role, medium-matched Virtual Portrait identity anchors, an environment-image recipe that restyles the background while keeping the same place, edit and reference routes, source-audio preservation, a 480p test ladder, and restyle QA. Use to turn live action into animation, change the medium of an animated clip, or match a house style. Not for replacing the cast or world (seedance-motion-recast), swapping one element (seedance-object-swap), grading or relighting the original look (seedance-vfx-prompt), or task submission.",
-      "readme_summary": "Write Seedance 2.5 Restyle prompts that redraw a whole clip in one of 24 visual styles or a custom style reference while keeping its content, motion, camera and cuts, with medium-matched Virtual Portrait anchors, an environment-image recipe that keeps the same place and restyles the background too, source-audio preservation and a 480p probe ladder."
+      "description": "Write Seedance 2.5 Restyle prompts that redraw an entire existing clip in a new visual style (2D cel anime, watercolor, claymation, needle felt, toy miniature, stylized 3D, pixel art, woodblock, film noir and 20+ more, or a custom style reference image) while keeping its performance, subject positions, motion, camera path, cuts and timing. Covers the style catalog, the style-only reference role, medium-matched identity anchors, an environment-image recipe that restyles the background while keeping the same place, edit and reference routes, source-audio preservation, a 480p test ladder, and restyle QA. Use to turn live action into animation, change the medium of an animated clip, or match a house style. Not for replacing the cast or world (seedance-motion-recast), swapping one element (seedance-object-swap), grading or relighting the original look (seedance-vfx-prompt), or task submission.",
+      "readme_summary": "Write Seedance 2.5 Restyle prompts that redraw a whole clip in one of 24 visual styles or a custom style reference while keeping its content, motion, camera and cuts, with medium-matched identity references, an environment-image recipe that keeps the same place and restyles the background too, source-audio preservation and a 480p probe ladder."
     },
     "seedance-shot-design": {
       "kind": "leaf",
@@ -543,8 +543,8 @@
     },
     "seedance-virtual-portrait": {
       "kind": "leaf",
-      "description": "Prepare authorized human face, likeness and voice references for Seedance Advanced Creation Rights. Reuse existing authorized assets without repeated onboarding, register invented characters as Virtual Portraits, bind asset:// references, and resolve Seedance privacy and guardrail flags on real-person inputs legally through the registered asset route. Covers images, video and audio; preserves documented account exceptions and authorization scope. Does not submit generation or bypass content moderation.",
-      "readme_summary": "Prepares authorized face and voice references for Seedance Advanced Creation Rights, reuses completed onboarding and active assets without repeating verification, binds asset:// references, and resolves Seedance privacy and guardrail flags on real-person inputs through the registered asset route.",
+      "description": "Prepare portrait references for Seedance. Use a supplied image or video, an existing managed asset, or a reusable Virtual Portrait for an invented character. Diagnose reference and provider errors.",
+      "readme_summary": "Prepares direct portrait inputs and reusable ModelArk character assets, and diagnoses provider reference errors.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -687,7 +687,7 @@
     },
     "template-factory": {
       "kind": "orchestrator",
-      "description": "Orchestrate authorized marketing-video adaptations with direct source reference by default and storyboards on explicit request. Keep inspiration and structure-only clones on the inspection path.",
+      "description": "Orchestrate requested marketing-video adaptations with direct source reference by default and storyboards on explicit request. Keep inspiration and structure-only clones on the inspection path.",
       "readme_summary": "Adapt authorized source footage directly by default or use an explicit storyboard; verify inputs before assets, preserve source evidence and review the requested result.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -750,8 +750,8 @@
     },
     "seedance-testimonial-ads": {
       "kind": "leaf",
-      "description": "Write Seedance real testimonial and customer story ad prompts from authorized evidence. Use for sourced customer accounts, not invented reviews, synthetic UGC or UI explainers.",
-      "readme_summary": "Adapt authorized customer testimony into ads while preserving quotations, consent, qualifiers and the distinction between evidence and illustration.",
+      "description": "Write Seedance real testimonial and customer story ad prompts from supplied evidence. Use for sourced customer accounts, not invented reviews, synthetic UGC or UI explainers.",
+      "readme_summary": "Adapt supplied customer testimony into ads while preserving exact quotations, qualifiers and the distinction between evidence and illustration.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

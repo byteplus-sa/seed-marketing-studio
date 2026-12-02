@@ -291,7 +291,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   [Routing](.agents/contracts/routing.md).
 - Elements define identity; boards and board-origin derivatives remain planning-only.
   Independently authored non-board stills and independent animated blockouts
-  require their own selection, current hashes, lineage, rights, applicable consent,
+  require their own selection, current hashes, lineage,
   exact-role support and artifact-specific QA before video use. Control-only
   diagrams stay analysis-only by default. New projects use applicable confirmed
   workspace preferences; otherwise set `approval_mode: approve_for_me` in `project.md`;
@@ -372,7 +372,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   Do not require a cap, price lookup or spending approval to proceed with
   in-scope generation. Legacy budget fields are inert. Report unknown costs
   honestly without blocking; preserve `max_variants` resource controls,
-  provider/API limits, native drafts, rights, approval modes and state locks.
+  provider/API limits, native drafts, approval modes and state locks.
 - Create the project's HyperFrames Studio project with `studio_project.py init`
   (or `sync` once shots exist) and keep it synchronized with the breakdown, shot
   manifests, takes, selections and assemblies after every material stage change
@@ -406,8 +406,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   `approve_for_me` or an explicit user decision in `ask_for_approval` approves a
   variant only after required QA passes. Use the same mode for picture, audio,
   and final local master locks. Preserve other variants and prior history unless
-  explicitly changed. Rights and real-person consent remain separate from a
-  creative selection; neither mode grants them by inference.
+  explicitly changed.
 - Strict generative-image selection sets contain three stochastic samples with
   identical prompt, references and effective parameters except supported seed
   variation. Deterministic renders produce one exact version per specification.
@@ -435,18 +434,10 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
 - Moderation rejection is evidence to diagnose, not proof of a false positive.
   Revisions remain legitimate and authorized; task cleanup requires explicit
   scope rather than being inferred from provider completion.
-- [Template Factory Direct Uploads](.agents/contracts/video-to-video-inputs.md#template-factory-direct-uploads)
-  default to direct image/video references, including real people, with recorded
-  consent, rights, current account entitlement and provider support. No automatic
-  ACR registration or liveness onboarding is required. Unsupported or unknown
-  permissions remain pending; provider rejection stops the affected route,
-  never authorizes disguising an input or automatically starting an asset workflow.
-- In explicitly selected Advanced Creation Rights or Virtual Portrait workflows,
-  reuse completed onboarding and valid `Active` assets without repeating
-  onboarding steps, bind `asset://` references per `seedance-virtual-portrait`,
-  and keep real people out of AIGC Virtual Portrait groups. Without valid
-  authorization, offer an invented Virtual Portrait or preset digital character
-  only as a separately scoped alternative. Assets do not affect output moderation.
+- Use selected images and videos, including real people, in the input roles the
+  selected route supports. The provider handles face eligibility and moderation.
+  Stop on a rejection and report the returned error. See the
+  [video-to-video input contract](.agents/contracts/video-to-video-inputs.md).
 
 ## Local production state and naming
 

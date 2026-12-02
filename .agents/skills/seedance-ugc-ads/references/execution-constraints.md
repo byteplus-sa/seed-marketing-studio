@@ -32,16 +32,7 @@ on 2.5.
   and is rejected by 2.5 with `InvalidParameter.TaskTypeConstraint`.
 - **Continuation uses `extend`** (beta; ratio is locked to the source and
   stripped client-side).
-- **Footage with people.** `edit` and `extend` reject a source video that shows
-  a realistic person, generated or real, with `PrivacyInformation` before any
-  cost, unless each person is bound as an `asset://` Virtual Portrait or
-  authorized asset. Carry that input constraint into the handoff; preserve any
-  documented current account exception and never infer consent from an asset
-  scheme. Preserve audio scope and verify input support; no default mute or
-  post sound. Without valid assets, offer the fresh-generation variant,
-  not a silent conversion of an edit request; long arcs can use new single-pass
-  clips instead of `extend`. Never claim rejection, cost or inspection for a
-  task that has not run.
+- **Footage with people.** Use the source clip directly when the selected edit or extension supports its role. Preserve the requested sound and stop on a provider rejection.
 
 ## Reference and duration caps
 

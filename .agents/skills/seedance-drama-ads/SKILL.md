@@ -50,7 +50,7 @@ Read supplied material and identify:
 - Existing story canon and any supplied character, plot or ending choices.
 - Product role, reveal deadline, brand constraints and exact approved copy.
 - Runtime, ratio, placement, generation count, native-cut/continuous-take locks.
-- Cast/likeness/voice rights, environment, language and sound route.
+- Cast references, environment, language and sound route.
 - Permitted fiction, forbidden implications and any actual reference footage.
 - Revision scope, review_mode, approval_mode and existing selections.
 
@@ -105,7 +105,7 @@ runtime and ratio / ad count / source count / exact post CTA and destination
 Prefer the smallest cast that makes the relationship readable; preserve
 requested ensembles. Give each role a want, knowledge and observable response,
 not just demographic labels. Proposed fictional casting is not an approved
-identity reference, real-person consent or a testimonial.
+identity reference or a testimonial.
 
 ## Optional hook, twist and reveal
 
@@ -142,7 +142,7 @@ story. Engine definitions and verdict ledgers below apply only when selected.
 When using this engine, test its causal links through behavior rather than
 merely filling five fields. A failed attempt changes the next action under
 this framework; do not apply that requirement to other story forms.
-Technical identity and rights ledgers stay in the handoff; their essential
+Technical identity notes stay in the handoff; their essential
 visible constraints remain in the prompt.
 
 Use these bespoke dramatic definitions consistently, not the textbook meanings:
@@ -269,7 +269,7 @@ For exact product appearance propose authorized imagery/compositing rather
 than claiming references guarantee fidelity. Use actual placement templates;
 unknown safe zones remain unverified.
 
-Protect likeness, voice, footage, music and brand rights. A fictional character
+Honor stated use limits and preserve the selected cast and source footage. A fictional character
 is not a real customer and cannot supply actual-use evidence. Do not disguise
 privacy-rejected references. Paid-delivery disclosure is the user's separate
 decision under applicable policy, not an invented label or automatic approval.

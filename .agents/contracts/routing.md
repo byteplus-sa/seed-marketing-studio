@@ -23,7 +23,7 @@ authorizes generation; older automatic fallback recipes do not apply.
 | Interactive editing, assembly and final render of a production | HyperFrames Studio; `studio_project.py render` is the only authority for final files and writes the hash-bound render record; post work made elsewhere is placed in Studio and rendered. Skills stay local; no `hyperframes skills` installs; `publish`, `cloud`, `lambda`, `cloudrun` and other account commands only on explicit request |
 | Ad-hoc media comparison, also an optional look at a Studio project's elements, audio or candidate takes (never a gate) | `showcase-html --quick`; `media-review` only for an explicitly requested OS player or unavailable browser |
 | Mermaid system/process diagram | `design-doc-mermaid` when available; cinematic blocking requests use `blocking-map` |
-| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify rights and the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
+| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
 | Reference soundtrack analysis | Native audio input or capable local audio model first; available audio-understanding tools such as `ark-mcp` `seed_audio_understand`, or documented human listening, when needed. MCP or local ASR/separation may assist; neither is mandatory or a substitute for soundscape perception. Honor explicit offline constraints; record tool provenance and leave only unsupported claims unresolved |
 
 Deterministic HTML/CSS/SVG is a production route, not a provider fallback. In
@@ -85,8 +85,7 @@ profile in [Seedance execution profiles](seedance-execution-profiles.md).
 Historical 2.0/2.5/Premium tables are compatibility evidence, not current
 family limits. Imported regular 2.5 ordinary 4K is not 4K native promotion.
 A capability gap remains unresolved; other models/transports are unselected
-alternatives, never automatic switches. A face is a QA/rights concern, not a
-model switch. Chaining does not override unsupported mixed-reference roles.
+alternatives, never automatic switches. Check face fidelity during QA. Chaining does not override unsupported mixed-reference roles.
 
 Credential names are BYTEPLUS_MODELARK_API_KEY and BYTEPLUS_SEED_AUDIO_API_KEY. A transport may document compatibility aliases. Resolve secrets, region, and base URL at runtime; never serialize credentials into requests, fixtures, snapshots, or logs.
 
@@ -114,5 +113,5 @@ One or two camera moves is a simplicity heuristic, not a cap on requested or
 delegated choreography. Clarify genuine simultaneous contradictions, not mere
 differences between scoped treatments. Source-preserving edits and conform
 change only authorized `may_change` axes, including any palette changes.
-Delegation supplies no rights, consent, generation approval or verified
+Delegation supplies no generation approval or verified
 capabilities.

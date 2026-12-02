@@ -15,7 +15,7 @@ sibling skills, render, approve production results or publish.
 Resolve these from the brief and selected references:
 
 - Garment identity, visible views, construction, colour and styling locks.
-- Wearer identity and authorized likeness scope, or an explicitly invented cast.
+- Selected wearer reference or invented cast.
 - Intended reaction, supported product facts, audience and one requested action.
 - Runtime, ratio, placement, recognition deadline and exact approved copy.
 - Source generation count, native cuts versus continuous take, and post latitude.
@@ -89,8 +89,7 @@ garment ease consistent with the approved wearer reference.
 Do not complete an unseen back, lining or closure by plausible invention.
 Constrain the turn to evidenced views or request additional evidence. A
 different colourway or styling state is a separate proposal, not continuity.
-Preserve consenting real-person likeness without inferring consent from a photo.
-Authorization and provider identity handling remain caller-owned boundaries.
+Preserve the selected person’s appearance across the requested views.
 
 ## 3. Choreograph Cloth Through the Body
 
@@ -189,7 +188,7 @@ silently expand scope. Prompt-only work generates nothing.
 Paid-ad disclosure remains the user's recorded decision, not an automatic label.
 Prompt-only drafting does not require production locks or fabricated approvals.
 
-Acceptance checks cover stable garment topology and fit, consenting likeness,
+Acceptance checks cover stable garment topology and fit, identity continuity,
 body/cloth causality, visible construction, supported claims and readable finish.
 Playback is required for continuity; stills cannot prove cloth motion. Report
 missing evidence as untested. Never invent testimonials or efficacy evidence,

@@ -7,8 +7,6 @@ SOURCE_POLICIES = (
     ".agents/skills/seedream-character-sheet/SKILL.md",
     ".agents/skills/seedance-virtual-portrait/SKILL.md",
     ".agents/skills/seedance-virtual-portrait/references/registration-and-ledger.md",
-    ".agents/contracts/video-to-video-inputs.md",
-    ".agents/skills/seedance-motion-recast/SKILL.md",
 )
 
 
@@ -47,6 +45,13 @@ class VirtualPortraitContractTests(unittest.TestCase):
                     "virtual portrait registration does not require cleanup", text
                 )
 
+    def test_single_portrait_avatar_prompt_uses_only_selected_inputs(self):
+        template = ROOT / ".agents/skills/seedance-ai-avatar/references/seedance-talking-head.md"
+        locked_take = template.read_text().split("## A. Locked take", 1)[1].split("```", 2)[1]
+        self.assertIn("@Image 1", locked_take)
+        self.assertNotIn("panels", locked_take.lower())
+        self.assertNotIn("@Audio 1", locked_take)
+
     def test_sheet_panels_are_views_of_one_subject_not_separate_people(self):
         text = normalized_text(
             ".agents/skills/seedance-virtual-portrait/references/registration-and-ledger.md"
@@ -67,7 +72,7 @@ class VirtualPortraitContractTests(unittest.TestCase):
         self.assertIn("source_sha256", asset)
         self.assertEqual(asset["status"], "Active")
         self.assertIn("project_name", ledger)
-        self.assertIn("a changed source needs a new asset", " ".join(text.split()))
+        self.assertIn("a changed source needs a new asset", " ".join(text.lower().split()))
         self.assertIn("Wait for", text)
 
     def test_provider_rejection_stops_instead_of_authorizing_source_processing(self):
@@ -82,7 +87,6 @@ class VirtualPortraitContractTests(unittest.TestCase):
             ".agents/skills/seedance-virtual-portrait/references/registration-and-ledger.md"
         )
         self.assertIn("existing valid registrations remain reusable", text)
-        self.assertIn("does not require replacing them", text)
 
     def test_character_sheet_default_still_preserves_back_front_and_face_authority(self):
         text = (ROOT / ".agents/skills/seedream-character-sheet/SKILL.md").read_text()

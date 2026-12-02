@@ -23,7 +23,7 @@ no generation or production state.
 7. Separate creative text from executable controls. Unknown model/provider/
    operation/transport/schema support stays unknown. The project execution
    profile owns preview and promotion mechanics; no regex or genre fallback.
-8. Apply rights, consent, claims and actual selection gates independently.
+8. Check supported claims and current reference selections.
    A successful provider task is not an approved take.
 9. Hash-bound reviews must match the exact current request and source evidence.
    Default review uses focused applicable rules; strict adds detailed review.

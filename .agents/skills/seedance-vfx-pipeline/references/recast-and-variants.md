@@ -11,7 +11,7 @@ batch variant orchestration on top of them.
 - [Batch variant mode](#batch-variant-mode)
 - [Parallel execution](#parallel-execution)
 - [Cost preview](#cost-preview)
-- [Real-person gates](#real-person-gates)
+- [Reference inputs](#reference-inputs)
 - [Recast and variant QA](#recast-and-variant-qa)
 
 ## Route selection
@@ -44,7 +44,7 @@ Resolve the selected model, operation and transport through the project
 [execution profile](../../../contracts/seedance-execution-profiles.md).
 The following table retains the historical 2.5 route vocabulary, not a family guarantee.
 Object Swap, Motion Transfer and Restyle bind the selected source as `@Video 1` (`videos[].role = "reference_video"`),
-element sheets and Virtual Portrait `asset://` views as
+selected element sheets and portrait references as
 `images[].role = "reference_image"`, with audio intent and support verified per the
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 Native generated audio is sufficient unchanged. Neither muting nor extraction
@@ -62,8 +62,7 @@ differ.
 | `images` | Optional; Object Swap uses 1–5 target references | 1–8 subject references plus location; warn above | 1–5 references; split the shot above that | 1–5 style images and anchors | Style images and anchors |
 | `resolution` | Profile-supported full-source preview, then selected final | Same | Same | Same | Same |
 
-The Motion Transfer default route rebuilds appearance from a Virtual Portrait
-character and a text-described location (see `seedance-motion-recast`). For other
+The Motion Transfer default route rebuilds appearance from a selected character reference and a text-described location (see `seedance-motion-recast`). For other
 cases (multiple subjects, a location image, a moving camera), reliability is
 unresolved until current evidence supports the route. A route probe is optional,
 requires explicit extra generation scope, and never replaces full-source QA:
@@ -150,8 +149,7 @@ Each row runs the same gated sequence. A row may start once its inputs are
 stable; it does not wait for unrelated rows.
 
 1. **Elements.** Lock the row's talent, product and location references per
-   the element-identification contract: Seedream sheets for invented identity,
-   registered as Virtual Portrait assets, and an authorized download for real
+   the element-identification contract: selected character references, and an authorized download for real
    brands and products. Separate images per
    view; no collages. Reuse an element another row already approved instead of
    regenerating it.
@@ -236,26 +234,10 @@ scope still needs a scope decision under the project approval mode.
   cost per task in `task_ids.json` and the row's `shot.md` when available, and
   report actual totals against the preview.
 
-## Real-person gates
+## Reference inputs
 
-Apply the [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md),
-the element-identification contract
-([element identification](../../../contracts/element-identification.md)) and
-the production policy ([production policy](../../../contracts/production-policy.md)).
+Use the selected source video and replacement image in the supported roles. Describe people by observable features in the subject map and honor any limits the user supplied. Voice cloning has separate requirements. See the [video-to-video input contract](../../../contracts/video-to-video-inputs.md).
 
-- **Source footage.** A recorded user rights decision covers the footage and the
-  people visible in it, with its scope. The subject map describes people by
-  observable descriptors only; never name or infer who they are.
-- **Person in the source video.** A selected source that shows a person is bound
-  as an `asset://` video registered in the private asset library; image assets
-  of the person do not clear the provider's video check.
-- **Replacement talent.** Every new character is a Virtual Portrait asset
-  registered from an approved invented design. Liveness verification is not
-  used. A real, identifiable person as the target is out of scope.
-- **Voice.** Reusing or cloning a real person's voice needs recorded voice
-  consent, separate from footage rights.
-- **Rights are not selection.** Neither `approve_for_me` nor a creative choice
-  supplies a rights decision. A missing record blocks that row.
 - **Privacy rejections.** A `PrivacyInformation` or other sensitive-content
   rejection is evidence to diagnose. Record the code, task and inputs, stop the
   affected row and report. Follow the contract's rejection rule; do not blur,

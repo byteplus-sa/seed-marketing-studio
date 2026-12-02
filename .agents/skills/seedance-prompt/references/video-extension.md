@@ -13,8 +13,7 @@ Video extension creates content beyond the boundary of a source video.
 
 Preserve the selected source, its exact fractional span and audio tail, and the
 requested added interval. Do not trim, retime or replace it to fit an assumed
-limit. Verify direction, task-type syntax, ratio/duration controls, references
-and applicable portrait authorization against the exact model, operation and
+limit. Verify direction, task-type syntax, ratio/duration controls and reference roles against the exact model, operation and
 destination. Historical `omni_reference_task_type: extend` and `extend_video`
 values are not interchangeable family defaults. A missing binding remains
 unresolved; chaining from a last frame is only an unselected, authorized

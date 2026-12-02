@@ -15,8 +15,8 @@ library/
     decisions/          # approval decision records
   talent/<talent-id>/
     talent.json         # talent entry (format below)
-    refs/               # approved source images the assets were registered from
-    decisions/          # approval and authorization records
+    refs/               # selected source images
+    decisions/          # library approval records
 ```
 
 IDs are lowercase kebab-case and equal their directory names. This workspace
@@ -24,7 +24,7 @@ IDs are lowercase kebab-case and equal their directory names. This workspace
 project's reusable music, SFX and ambience.
 
 `library/` stays local and uncommitted. It holds client identity files, font
-files under license terms, authorization evidence and account-scoped asset IDs;
+files under license terms and account-scoped asset IDs;
 none of these belong in a public repository.
 
 ## Brand kits
@@ -46,64 +46,24 @@ approving a kit follows the `brand-kit` skill. Summary:
 
 ## Talent
 
-A talent entry is an approved, reusable on-camera identity: an invented
-character registered as a Virtual Portrait, a preset digital character, or a
-real person **only** with a valid authorization on the account. It follows the
-Advanced Creation Rights rules in the `seedance-virtual-portrait` skill and its
-[registration ledger](../skills/seedance-virtual-portrait/references/registration-and-ledger.md).
+A talent entry records a reusable on-camera identity. Use a selected source image or video directly when the operation supports its role. For an explicitly selected library asset, retain its provider ID, status and project scope.
 
 ```json
 {
   "schema_version": 1,
   "talent_id": "river-host",
-  "display_name": "River (invented host)",
-  "route": "virtual_portrait | digital_character | real_person",
+  "display_name": "River",
+  "route": "direct_reference",
   "identity_descriptor": "exact canonical descriptor copied into prompts",
-  "account_scope": "provider account and project name the assets belong to",
-  "group_id": "group id or null",
-  "assets": [
-    {
-      "asset_id": "asset-...",
-      "uri": "asset://asset-...",
-      "view": "front close-up | full body | video | audio",
-      "source_path": "refs/front_closeup_v01.png",
-      "source_sha256": "64 lowercase hex",
-      "status": "Active",
-      "registered_at": "ISO-8601"
-    }
+  "references": [
+    {"source_path": "refs/front_closeup_v01.png", "source_sha256": "64 lowercase hex", "view": "front close-up"}
   ],
-  "authorization": {
-    "kind": "invented_character | real_person_authorization",
-    "evidence": "decisions/authorization.md or the user's chat statement, quoted",
-    "scope": "permitted uses, territories and media as stated",
-    "expires_at": "ISO-8601 or null",
-    "recorded_at": "ISO-8601"
-  },
   "status": "draft | approved",
   "approval": {"mode": "approve_for_me | ask_for_approval", "actor": "agent | user", "decision_ref": "decisions/...", "decided_at": "ISO-8601"}
 }
 ```
 
-Rules:
-
-- **Talent binds only authorized, Active assets** (`talent.authorized`):
-  every bound asset is `Active` and its authorization valid and in scope.
-- **Never a real person without authorization.** A real, identifiable face,
-  likeness or voice enters the roster only with a recorded, valid
-  authorization on the account, and never in an AIGC Virtual Portrait group.
-  Without one, offer an invented Virtual Portrait or a preset digital
-  character.
-- An invented character records `authorization.kind: invented_character` and
-  the approved source sheet it was registered from; it must not resemble a
-  real person.
-- Asset IDs are account-scoped. A campaign on another account or project name
-  cannot reuse them; it registers its own assets from the same approved
-  sources.
-- Check each asset is still `Active` and the authorization unexpired and in
-  scope before binding it in a new campaign. A creative approval never extends
-  authorization scope.
-- Changing a source image needs a new asset and a new entry version, which
-  changes the pin.
+Use the current selected reference and honor any limits supplied with it. For a registered reference, verify its status is `Active` and the asset belongs to the selected account and project (`talent.authorized`). Existing entries using `assets` may continue to bind those assets. A changed source needs a new hash and campaign pin.
 
 ## Pinning in a campaign
 
@@ -135,7 +95,11 @@ library_pins:
 - **Pins stay current** (`library.pin_current`): before each use, a consumer
   re-computes the pin and compares it with `project.md`
   (`brand_kit.py pin --expect <sha256>` for brands). A mismatch stops the
-  step.
+  step. Check the shared entries used by the request against its ordered
+  inputs and the campaign manifest. If a request uses no shared entries,
+  record a passing check citing those inputs and their direct sources.
+  A direct presenter reference uses its ordinary source hash and selection.
+  A missing or stale pin for a shared brand or talent entry fails the check.
 - Re-pinning is a deliberate, recorded campaign change: update `project.md`,
   then revalidate dependent prompts, deterministic renders and reviews that
   used the old values. Never re-pin silently to clear a mismatch.
@@ -157,8 +121,7 @@ never copied across projects.
   pin it accepts. A re-pin needs a new acceptance.
 - The library entry's own approval record stays where it is: it shows the
   entry is eligible, not that this campaign accepted it.
-- Talent acceptance is a creative decision only; it never extends the
-  authorization scope checked under `talent.authorized`.
+- Honor any stated campaign or territory limits.
 
 ## Git policy
 

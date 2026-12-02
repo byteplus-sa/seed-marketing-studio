@@ -18,7 +18,7 @@ the repo scripts. Local state follows the repo naming contract: prompt snapshot
 | --- | --- |
 | Photo as `first_frame`, `last_frame` or `reference_image` | `ark_job_submit` with `tool_name: "media_upload"`, `arguments.input: {media_type, mime_type, file_path, key_prefix, expires_in_seconds}`. The result URL is a signed, expiring transport value: pass it into the request, never write it to a file or a message |
 | Missing start frame (giant frame, destination image, water wall, palm-up frame) | `seedream_generate_image` through `ark_job_submit`, the user's photo as `@Image 1` bound for identity only, size matching the target ratio. Do not pass `output_path` through the job |
-| Source clip for `v2v-restyle` | Follow the video-to-video inputs contract and `seedance-restyle`; the selected source and Virtual Portrait identity anchors replace the steps below |
+| Source clip for `v2v-restyle` | Follow the video-to-video inputs contract and `seedance-restyle`; use the selected clip and any identity references in their supported roles |
 
 A generated or edited image is not usable as a reference until it is saved
 locally, hashed, inspected and approved: write a candidate review (criteria,
@@ -33,11 +33,6 @@ and authoritative provider documentation. Preserve documented unsupported
 flags; unknown support is not permission to submit. Recipe validation is
 separate from capability support (see [evidence status](evidence-status.md)).
 
-- **Person-reference restrictions.** Person face and body crops are subject to
-  provider privacy restrictions (`InputImageSensitiveContentDetected.PrivacyInformation`).
-  Keep the error and diagnose a rejection before any further submission.
-  First-frame alternatives in the recipes require their own capability and
-  rights checks; do not change roles to bypass a restriction.
 - **Last-frame-only is rejected.** Require `first_frame` with `last_frame`;
   `earth-zoom` and `lidar` include a generated first frame plus the photo as the
   last frame. Verify identical first/last image support for `cutout`.
@@ -47,10 +42,7 @@ separate from capability support (see [evidence status](evidence-status.md)).
   Respect output-audio moderation (`OutputAudioSensitiveContentDetected.PolicyViolation`);
   a rejection is not permission for an automatic retry. Use native audio off
   and a separate post bed when that is the selected audio workflow.
-- **Video-to-video.** Restyle, edit and extend inputs that show a realistic
-  person, generated or real, are rejected with `PrivacyInformation` unless each
-  person is bound as an `asset://` Virtual Portrait or authorized asset.
-  Verify current asset and operation support. Every new retained native 2.5 edit sets explicit
+- **Video-to-video.** Use selected footage in its supported role. Every new retained native 2.5 edit sets explicit
   `resolution: "480p"` and boolean `draft: true` in both modes. Resolve schema
   or transport conflicts before submission, never omit the flag.
 - **Lettering review.** Check generated surfaces for unwanted lettering; exact
@@ -217,7 +209,7 @@ forbade them.
 | Photo does not fit the recipe | Say what is wrong; rebuild the start frame or ask for a better asset |
 | Moderation rejection | Keep the original error as evidence; revise only with a recorded, authorized delta |
 | Count or position drift | Revise through Locked / Delta / Acceptance using the current take's observed discrepancy |
-| Reference image rejected (privacy detection) | Keep and diagnose the error; any alternative needs current capability and rights checks, never a restriction bypass |
+| Reference image rejected (privacy detection) | Stop the affected request and report the returned error |
 | Last-frame-only rejected | Add a generated first frame; verify support before using the same file as first and last frame |
 | Output audio rejected | Keep the error as evidence; retake with a recorded audio-sentence change or `generate_audio: false` |
 | Native audio conflicts with the requested sound | Report the actual defect and obtain a scoped repair or retake decision; no automatic muting or post bed |

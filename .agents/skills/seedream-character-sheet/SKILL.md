@@ -316,8 +316,8 @@ Negative: no extra panels, no 3/4 view, no profile view, no props, no missing li
 
 ## Virtual Portrait registration
 
-Upload the approved three-panel character sheet unchanged as one source image
-through `seedance-virtual-portrait`. Keep all three views together and record
+When the user selects a reusable Virtual Portrait, upload the approved
+three-panel character sheet unchanged as one source image. Keep all three views together and record
 the original selected file's path and SHA-256.
 Virtual Portrait registration does not require cleanup. Do not crop, split
 panels or regenerate a single-view portrait for registration.

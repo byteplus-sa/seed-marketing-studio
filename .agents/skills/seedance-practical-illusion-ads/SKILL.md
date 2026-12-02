@@ -19,7 +19,7 @@ Resolve:
 - Allowed geometry, camera motion, occluders, supports and compositing.
 - Runtime, ratio, placement, reveal deadline and approved finishing copy.
 - Explicit source generation count, native cuts or continuous-take requirement.
-- Canonical cast, product and location anchors; authorized likeness if present.
+- Canonical cast, product and location anchors.
 - Audio route, confirmed axes, existing locks and permitted revision span.
 
 Ask about contradictions between a locked camera path and the intended illusion.
@@ -118,7 +118,7 @@ inside the permitted sightline instead of allowing an arbitrary orbit.
 
 For reflection, name mirror plane, reflected subject and camera exclusion zone.
 Do not claim an unseen reflection is known. Reflective products and real-person
-reflections require additional reference and likeness evidence where relevant.
+reflections require matching angles and lighting where relevant.
 
 ## 4. Build Setup, Reveal and Recognition States
 
@@ -195,7 +195,7 @@ Promote only selected native Drafts. Surface source-count conflicts before
 generation; never bypass drafts or silently expand scope. Prompt-only work
 generates nothing.
 `approve_for_me` permits inspected in-scope agent selection;
-`ask_for_approval` waits for the user. Neither grants consent, generation scope or release.
+`ask_for_approval` waits for the user. Generation and release have their own scope.
 Paid-ad disclosure remains the user's recorded decision. Prompt-only work
 needs no production locks and cannot approve uninspected media.
 

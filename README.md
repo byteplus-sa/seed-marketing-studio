@@ -298,7 +298,7 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 | **seedance-product-demo-ads** | Design product demonstrations with supported mechanisms, visible action and result, continuity records and honest evidence boundaries. |
 | **seedance-drama-ads** | Create beautiful, original stories around any product with an open creative approach, preserving product facts and the user's scope. |
 | **ad-motion-graphics** | Orchestrate agent-authored HyperFrames explainers and motion-graphics ads with exact UI, copy and data, optional Seedance plates and hypermotion inserts. |
-| **seedance-testimonial-ads** | Adapt authorized customer testimony into ads while preserving quotations, consent, qualifiers and the distinction between evidence and illustration. |
+| **seedance-testimonial-ads** | Adapt supplied customer testimony into ads while preserving exact quotations, qualifiers and the distinction between evidence and illustration. |
 | **seedance-musical-ads** | Design musical and sound-led ads around a sonic product motif, authorized soundtrack, cue map and picture/audio handoff. |
 | **seedance-match-cut-ads** | Design match-cut ad sequences with paired endpoints, explicit cut versus morph intent, source handles and deterministic edit timing. |
 | **seedance-fashion-ads** | Design editorial fashion ads with garment-led coverage, silhouette and fit continuity, material movement and identity constraints. |
@@ -344,9 +344,9 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 |---|---|
 | **seedance-vfx-pipeline** | Run a complete Seedance video-to-video VFX, Object Swap, Motion Transfer or Restyle shot, or batch variants of one take, and keep source, prompt, outputs, comparison and QA synchronized in the project manifests and Studio project. |
 | **seedance-vfx-prompt** | Write Seedance 2.5 video-to-video edit prompts for background replacement, object integration, relighting, weather and timed effects, with a may-change/must-preserve contract. |
-| **seedance-object-swap** | Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, Virtual Portrait characters, source-audio preservation and swap QA. |
-| **seedance-motion-recast** | Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, Virtual Portrait identities, source-audio preservation and a 480p probe ladder. |
-| **seedance-restyle** | Write Seedance 2.5 Restyle prompts that redraw a whole clip in one of 24 visual styles or a custom style reference while keeping its content, motion, camera and cuts, with medium-matched Virtual Portrait anchors, an environment-image recipe that keeps the same place and restyles the background too, source-audio preservation and a 480p probe ladder. |
+| **seedance-object-swap** | Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, selected character references, source-audio preservation and swap QA. |
+| **seedance-motion-recast** | Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, selected identity references, source-audio preservation and a 480p probe ladder. |
+| **seedance-restyle** | Write Seedance 2.5 Restyle prompts that redraw a whole clip in one of 24 visual styles or a custom style reference while keeping its content, motion, camera and cuts, with medium-matched identity references, an environment-image recipe that keeps the same place and restyles the background too, source-audio preservation and a 480p probe ladder. |
 | **seedance-restoration** | Write Seedance 2.5 video-to-video restoration prompts that remove film grain, noise, scratch lines, dust, and flicker from aged or archival footage while preserving the shot. |
 | **source-subject-map** | Map a source clip's cuts, subjects, objects, contacts, speakers and on-screen text into a hash-bound subject_map.json before recast, swap or VFX edits; open ambiguities block prompt writing. |
 
@@ -354,10 +354,10 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **seedance-ai-avatar** | Authorized real-presenter AI avatar: consent gate, Seedream character sheet, isolated voice clip, sheet-only lip-synced Seedance talking-head takes and QA. |
+| **seedance-ai-avatar** | Builds a presenter avatar from selected portraits, a character sheet and voice reference, with lip-sync and take review. |
 | **seedance-avatar-news** | Creator-style news shorts hosted by an AI avatar: sourced script, official B-roll with provenance, and a deterministic split/full/card caption edit. |
 | **omnihuman-prompt-20** | Writes OmniHuman 2.0 lip-sync prompts from one image and one audio track: camera, emotion, speaking state, ordered actions, speaker choice in group shots, added effects, segmenting long audio, input checks and symptom-based fixes. |
-| **seedance-virtual-portrait** | Prepares authorized face and voice references for Seedance Advanced Creation Rights, reuses completed onboarding and active assets without repeating verification, binds asset:// references, and resolves Seedance privacy and guardrail flags on real-person inputs through the registered asset route. |
+| **seedance-virtual-portrait** | Prepares direct portrait inputs and reusable ModelArk character assets, and diagnoses provider reference errors. |
 
 ### Seedream images
 
@@ -455,7 +455,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 - **Cost:** lowest suitable cost within the requested target; default uses one image, strict uses three samples, and both use selected 480p video drafts before final generation (native `draft: true` for Seedance 2.5).
 - **No monetary gates:** budgets, known prices and spending approvals are not prerequisites. Legacy budget fields are inert; missing forecasts stay unknown. Variant-count guards and provider limits remain.
 - **Reproducibility:** every element, scene and shot has a manifest with the prompt snapshot, references, model, parameters, task IDs, hashes and cost.
-- **Rights:** real people, voices, brands and logos need authorization; creative approval never implies it.
+- **Portrait inputs:** use the supplied image or clip in the supported role. See [video-to-video inputs](.agents/contracts/video-to-video-inputs.md).
 - **Local-first:** `projects/`, `library/`, `docs/`, `plans/` and `specs/` stay local and are never committed.
 
 ---
