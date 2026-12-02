@@ -6,6 +6,8 @@ Use a managed asset when the user selects one or the operation specifically requ
 2. For a new ModelArk Virtual Portrait of an invented character, upload the approved three-panel character sheet unchanged as one source image for one subject per group. The panels show three views of the same character. Where available, call `ark_asset_create` with the subject and source files in the format the tool accepts. Reuse an existing group ID when appropriate.
 3. Wait for an active result before binding `asset://<asset_id>`. Record the asset ID, project, source hashes and binding order for the production. Use the binding position in the creative prompt.
 
+Delete assets or groups only on an explicit user request. Inspect the exact target first. Deleting a non-empty group also deletes its assets. Show the group and its affected assets and obtain explicit confirmation of that deletion before proceeding.
+
 Existing valid registrations remain reusable. A changed source needs a new asset. If the provider rejects the sheet, report the exact error and stop. Do not silently process or replace the sheet.
 
 ```json

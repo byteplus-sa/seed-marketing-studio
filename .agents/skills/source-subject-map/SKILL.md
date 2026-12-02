@@ -133,9 +133,9 @@ and add an ambiguity whenever two subjects or objects share a descriptor.
 ### 6. Write and hand off
 
 Write `subject_map.json` and `subject_map.md`, set `status`, and report the
-open ambiguities to the user as questions. Also tell the consumer whether any
-person is visible and whether the source has audio. Audio intent and verified support decide any separate sound work,
-not a mandatory extraction or post route. Resolutions come from the user or
+open ambiguities to the user as questions. Include source audio availability
+from the probe. The requested sound and verified route support determine any
+separate audio work. Resolutions come from the user or
 from further frame inspection, never from guessing; record each in its
 `resolution` field and re-derive `status`.
 

@@ -319,7 +319,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-music-video/SKILL.md",
-      "computedHash": "4230770d6daf57e6ed82999872b3fa668dbb55b8811865716e86be2f624102dc"
+      "computedHash": "dd63c08ca5caaeb4fdda4abce5477bea758c27d62d9426baba63be8dbc62d23f"
     },
     "seedance-object-swap": {
       "source": "./local",
@@ -467,7 +467,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/source-subject-map/SKILL.md",
-      "computedHash": "3b9506ef8edc3232dd4420d8568bfb7195765f700b25e3f073a74d9f0eabc242"
+      "computedHash": "e7a3f832aaee54cb0752cf45324192b88080e9e1bf9da7d036c3be06aa7b06e9"
     },
     "static-ad-batch": {
       "source": "./local",

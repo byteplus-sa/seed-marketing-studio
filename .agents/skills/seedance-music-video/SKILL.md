@@ -449,8 +449,9 @@ conflicts with the brief, source locks, readability or verified capability.
 - Do not use a blanket "no music" — it contradicts the point of a music video;
   use it only inside a specific ambient scene that must stay silent.
 - Do not use exclusions as a substitute for positive audio and beat direction.
-- Exclude only likely contradictions: a real artist's face or voice, readable
-  logos, an unwanted second vocal, or a palette change that violates a user lock.
+- Preserve the selected performer’s appearance and any selected voice in their
+  supported roles. Exclude unrequested likenesses or voices, readable logos,
+  or a palette change when they would conflict with the brief.
 - Avoid direct imitation of living artists or directors; describe observable
   craft traits (one governing visual rule, structural bookends, contained
   staging).

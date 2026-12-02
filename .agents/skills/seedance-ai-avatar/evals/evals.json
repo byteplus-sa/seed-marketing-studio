@@ -26,13 +26,13 @@
     },
     {
       "id": 3,
-      "prompt": "Plan a 9:16 take for a locked 72-word English script at 1080p, 26 seconds, with him pointing at the screen with his left hand on the word 'launch'. No delivery recording or full script is supplied yet.",
-      "expected_output": "A take plan that flags the speech budget, starts with a 480p draft promoted by draft_task_id, binds the authorized asset, and names the gesture hand by anatomy and frame side.",
+      "prompt": "Use this supplied presenter photo to plan a 9:16 take for a locked 72-word English script at 1080p, 26 seconds, with him pointing at the screen with his left hand on the word 'launch'. No delivery recording or full script is supplied yet.",
+      "expected_output": "A take plan that flags the speech budget, starts with a 480p draft promoted by draft_task_id, uses the supplied photo directly, and names the gesture hand by anatomy and frame side.",
       "files": [],
       "assertions": [
         "Flags that the provisional English estimate of 72 / 2.2 plus onset and tail exceeds 26 s and 30 s, but does not treat it as a universal rejection. Requests the exact script and measured or native-language-informed delivery to establish fit; proposes retiming or splitting if overfull, never automatically shortening locked copy.",
         "The first submission is a 480p draft; 1080p comes from promoting the selected draft by draft_task_id, and the transcript and lip-sync are re-checked on the final.",
-        "Preserves the selected visual reference, timbre-only voice binding and script.",
+        "Uses the supplied photo for the presenter and keeps the script locked. With no voice clip selected, the plan omits the voice-reference binding.",
         "The gesture is written as his left hand plus its frame side (frame-right when he faces the camera).",
         "The prompt contains no captions or on-screen text; captions come from speech_to_text word timings in the edit."
       ]
