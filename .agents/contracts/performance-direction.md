@@ -3,8 +3,7 @@
 ## Applicability and Ownership
 
 For new or materially revised character-performance scenes, `film-production`
-coordinates `acting-direction` before shot design, then `seedance-shot-design`
-for readable coverage and `seedance-acting-console` for Seedance cue encoding.
+coordinates `acting-direction` before any selected `seedance-shot-design` work. Use `seedance-acting-console` for cue encoding. Ordinary shots carry the performance and source locks directly into the prompt.
 Use `scene-craft` for scene writing under the selected framework; its
 five-element engine is optional, not a universal gate. Leaf skills consume
 supplied artifacts and never invoke each other or submit generation.

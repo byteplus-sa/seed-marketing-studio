@@ -1301,7 +1301,8 @@ class VariantMatrixTests(unittest.TestCase):
             command = operation[key]
             self.assertEqual(prepare_request.parse_params(params(command))["resolution"], "480p", key)
             self.assertIn("duration=4", params(command), key)
-            self.assertTrue(COMMON_RULES | SHOT_RULES <= required_rules(command), key)
+            self.assertTrue(COMMON_RULES <= required_rules(command), key)
+            self.assertFalse(SHOT_RULES & required_rules(command), key)
         self.assertEqual(operation["stage"], "draft")
 
     def test_source_preserving_swaps_record_the_shot_rule_exemption(self):
@@ -1338,8 +1339,8 @@ class VariantMatrixTests(unittest.TestCase):
         )
         self.assertTrue(COMMON_RULES <= required_rules(dub["register_command"]))
 
-    def test_creator_format_without_a_camera_lock_keeps_the_shot_plan(self):
-        code, result = self.register(base_matrix(), *UNIT_COSTS, *VIDEO_FLAGS, "--static-by-design", "ugc")
+    def test_specific_coverage_request_uses_a_shot_plan(self):
+        code, result = self.register(base_matrix(), *UNIT_COSTS, *VIDEO_FLAGS, "--coverage-plan", "--static-by-design", "ugc")
         self.assertEqual(code, 0, result)
         _, operation = self.hook_operation(result)
         self.assertIn("seedance-shot-design", operation["skills"])

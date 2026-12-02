@@ -179,6 +179,28 @@ class ReportTests(unittest.TestCase):
         code, _ = self.run_report(dict(late, reveal_time_s=4.0))
         self.assertEqual(code, 0)
 
+    def test_brief_led_reveal_can_be_late_unless_the_brief_sets_a_deadline(self) -> None:
+        document = replace_check(checklist(schema_version=2, product_reveal_required=True),
+                                 "product_reveal", timestamps=[12.0])
+        self.assertEqual(self.run_report(document)[0], 0)
+        self.assertEqual(self.run_report(dict(document, reveal_time_s=12.0))[0], 0)
+        self.assert_invalid(dict(document, reveal_time_s=11.9), "at or before 11.9")
+        self.assert_invalid(replace_check(document, "product_reveal", frames=[]), "needs frame paths")
+        self.assert_invalid(replace_check(document, "product_reveal", status="not_applicable"), "not_applicable")
+
+    def test_service_brief_can_omit_the_product_with_a_documented_reason(self) -> None:
+        document = replace_check(checklist(schema_version=2, product_reveal_required=False),
+                                 "product_reveal", status="not_applicable", frames=[], timestamps=[],
+                                 evidence="The approved service brief depicts a consultation only.")
+        code, report = self.run_report(document)
+        self.assertEqual(code, 0)
+        self.assertEqual(report["schema_version"], 2)
+        self.assert_invalid(dict(document, reveal_time_s=4.0), "deadline")
+        self.assert_invalid(replace_check(document, "product_reveal", evidence="  "), "reason")
+        self.assert_invalid(replace_check(document, "product_reveal", status="pass"), "not_applicable")
+        self.assert_invalid(checklist(schema_version=2), "product_reveal_required")
+        self.assert_invalid(checklist(product_reveal_required=False), "product_reveal_required")
+
     def test_intentional_opening_hold_needs_frame_evidence(self) -> None:
         document = replace_check(checklist(), "opening_change", status="not_applicable",
                                  evidence="Approved brief calls for a fixed packshot.", timestamps=[0.2], frames=[FRAME])

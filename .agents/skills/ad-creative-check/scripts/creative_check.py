@@ -233,6 +233,24 @@ def timing_errors(check: dict[str, Any], limit: float) -> list[str]:
     return [f"{check['id']}: pass needs evidence at or before {limit} s, first is {first} s"]
 
 
+def reveal_errors(check: dict[str, Any], document: dict[str, Any]) -> list[str]:
+    if document["schema_version"] == 1:
+        if check["status"] == "not_applicable":
+            return ["product_reveal: not_applicable is not allowed for this check"]
+        return timing_errors(check, document.get("reveal_time_s", DEFAULT_REVEAL_S))
+    if not document["product_reveal_required"]:
+        if "reveal_time_s" in document:
+            return ["product_reveal: a deadline conflicts with a brief without a product reveal"]
+        if check["status"] != "not_applicable" or not check["evidence"].strip():
+            return ["product_reveal: the service or brand brief needs a reason and not_applicable"]
+        return []
+    if check["status"] == "not_applicable":
+        return ["product_reveal: a brief requiring product identity cannot be not_applicable"]
+    if "reveal_time_s" in document:
+        return timing_errors(check, document["reveal_time_s"])
+    return []
+
+
 def loudness_errors(check: dict[str, Any], target: dict[str, float] | None) -> list[str]:
     if target is None:
         return [] if check["status"] == "not_applicable" else [
@@ -301,10 +319,10 @@ def check_errors(
 ) -> list[str]:
     name, status = check["id"], check["status"]
     errors = evidence_errors(check, duration, base)
-    if status == "not_applicable" and name not in MAY_NOT_APPLY | {"disclosure_recorded"}:
+    if status == "not_applicable" and name not in MAY_NOT_APPLY | {"disclosure_recorded", "product_reveal"}:
         errors.append(f"{name}: not_applicable is not allowed for this check")
     if name == "product_reveal":
-        errors += timing_errors(check, document.get("reveal_time_s", DEFAULT_REVEAL_S))
+        errors += reveal_errors(check, document)
     if name == "opening_change":
         errors += timing_errors(check, document.get("opening_window_s", DEFAULT_OPENING_S))
     if name == "loudness_target":
@@ -350,7 +368,7 @@ def summarize(document: dict[str, Any]) -> dict[str, Any]:
     order = list(CHECK_RULES)
     ordered = sorted(checks, key=lambda check: order.index(check["id"]))
     return {
-        "schema_version": 1,
+        "schema_version": document["schema_version"],
         "deliverable_id": document["deliverable_id"],
         "video_sha256": document["video_sha256"],
         "paid": document["paid"],

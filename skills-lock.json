@@ -18,7 +18,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/ad-creative-check/SKILL.md",
-      "computedHash": "221f99c44fe727aacf80730834fa961416d0cf73f6b600345e6cc639e46c8d3c"
+      "computedHash": "62940836ac6000be2122d9a3cc086da63071948a8470b9a945d6e9037bf1caef"
     },
     "ad-delivery-formats": {
       "source": "./local",
@@ -43,7 +43,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/ad-variant-matrix/SKILL.md",
-      "computedHash": "d1f6baa6a6f06fa3d23b1ddfd2a2d272235617d1b30505093335e28415c32dc6",
+      "computedHash": "8ac66524429a33be1f02c435f1546ac7d6b3484d57b62c320933987516677bb8",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "audio-dubbing": {
@@ -68,7 +68,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "8d3172cc7d429536cfad2568359e1d5f33eb3a6e6f811457a6e47d1632f7b84f",
+      "computedHash": "73d25ca6943d1a70643d2ed86ea3fc6d4ff46b68487233937458ff982f9d3713",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "color-grade-palettes": {
@@ -100,7 +100,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "43caee64b0492482e74f5716bd3401923465d5bd87a118a0372d907e68d6d51c",
+      "computedHash": "67010fcac4288c66162a733cb43aa878aede1fddf1c7a6f321360bd13264ac99",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "general-video": {
@@ -201,7 +201,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
-      "computedHash": "bd212fdad8de8efe6e022ecba35fb663a5aae1e25d81901fd0caa1b525e26a01",
+      "computedHash": "9370d57e690a4a74131f52a202f95880b81f512a6b304d6555859aab41349989",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "reference-edit-rebuild": {
@@ -307,7 +307,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-motion-design/SKILL.md",
-      "computedHash": "ff9bbabd12737f1acb1718f980f8f496cb2135766585dbfa165e99ec6decc5cf"
+      "computedHash": "2d3cedbf5b35c208d346017b1130840707e74a31431d22d23e7c0bf06b4b2ccc"
     },
     "seedance-motion-recast": {
       "source": "./local",
@@ -331,7 +331,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-pacing-presets/SKILL.md",
-      "computedHash": "359397ba3e880c6384f5ce0656b51132ad28637cba3502579fd9ba5f1b58164a"
+      "computedHash": "3143d01779839a2f9ba6d3712cedd7bfd2ca5da7ddd437d69c1ba98c81a0dbc9"
     },
     "seedance-prompt": {
       "source": "./local",
@@ -362,7 +362,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-shot-design/SKILL.md",
-      "computedHash": "6f5e1dfdc93a9ba78dcda2d43e160e6321d9fb6928adca64529629e77744b5a0",
+      "computedHash": "f347586a6c151877c9f4d1c6fded090b08b55b053684ab86f8a865b5b3938c0a",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "seedance-vfx-pipeline": {

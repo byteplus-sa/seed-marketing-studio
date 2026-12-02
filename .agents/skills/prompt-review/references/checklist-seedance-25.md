@@ -121,15 +121,7 @@ Preserve intentional stillness, approved repeated framing and quiet holds.
 Record the scene-specific purpose; do not manufacture a move, cut, light
 change or turn to pass. Authorized source count and timing remain locked.
 
-16. **Shot plan bound (`shot.plan_bound`).** A narrative, ad, micro-drama,
-    music-video or showcase shot carries a recorded shot plan: per shot,
-    duration, size, angle, camera move (or a recorded `static_reason`), lens
-    intent as a visible result, and a declared light source with its key side
-    relative to the lens. "Cinematic lighting" or "soft fill" alone is not a
-    light fact. An exempt format (the exemption list in the rule catalog)
-    records its exemption; the caller omits the `shot.*` rules and the reviewer
-    reports `not_applicable` with that exemption. A missing plan without an
-    exemption is MAJOR.
+16. **Shot plan bound (`shot.plan_bound`).** Apply when a specialist plan was selected. Check its requested facts against the prompt. For an ordinary shot, check the observable event and source locks directly. The absence of a plan, energy tier or prescribed optics is not a defect.
 
 17. **Shot density.** Check that the intended action and listening fit the
     clip. Short sequences are an optional repair for overloaded prompts, not

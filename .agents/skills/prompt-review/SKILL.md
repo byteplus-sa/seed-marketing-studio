@@ -415,7 +415,7 @@ Its source metadata is `references/rule-provenance.json`; bundle integrity
 validation detects unreviewed checklist changes.
 
 Check declared applicability before applying a heuristic: narrative shots need
-observable events and intent, and a recorded shot plan unless exempt
+observable events and intent. Apply shot-plan checks when specialist coverage is selected
 (`shot.plan_bound`, `shot.variety`, `shot.axis_carry`); static character sheets, location plates, UI,
 product references, music beds, SFX, and ambience do not need a story obstacle.
 Static assets need composition and visible-consistency checks. Prefer positive

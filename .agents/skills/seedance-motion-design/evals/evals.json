@@ -63,6 +63,16 @@
         "Checks current source lineage, selection evidence, hashes and operation-specific first_frame support rather than universally rejecting clean production stills.",
         "Both review modes retain rights, consent and label/border/style leakage checks; absent evidence is unresolved and no media action is taken."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "A museum exhibit shows two strips travelling at the same constant speed until their notches align. No words, no end card.",
+      "expected_output": "A constant-speed plate treatment centered on alignment.",
+      "expectations": [
+        "Keeps both velocities equal; no acceleration, claim or CTA.",
+        "Makes the alignment visible."
+      ],
+      "files": []
     }
   ]
 }

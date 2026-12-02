@@ -1,17 +1,7 @@
 ---
 name: seedance-shot-design
 description: >-
-  Design the shot plan for a Seedance scene before any prompt is written: shot
-  count and duration, the job of each shot, size, framing (single, two-shot,
-  group, over-the-shoulder, over-the-hip, point of view, insert), angle, camera
-  move, lens intent, named light sources and key side, the contrast between
-  neighboring shots, and a variety check (V1-V10) at a chosen energy level
-  (restrained, standard, kinetic). Use for narrative, ad, micro-drama,
-  music-video and showcase clips when camera and light are not already locked,
-  when a scene reads flat or static, or when the user asks for a shot list,
-  coverage, shot framing, or more dynamic camera work and lighting. Returns a shot plan record and the
-  per-shot facts a selected Seedance prompt carries. Not for static assets,
-  source-preserving edits (object swap, restyle, recast), or task submission.
+  Design Seedance coverage for requested shot lists, camera paths, hard spatial or lighting relationships, and observed readability failures. Return the relevant shot facts. Ordinary shots can go directly to the prompt writer.
 ---
 
 # Seedance Shot Design
@@ -38,7 +28,7 @@ movement cannot substitute for acting intent.
 | A setup hides the intended beat | Adjust framing or staging; add coverage only when the beat needs it (V1) |
 | No camera-move statement, so the model holds a neutral frame | Every shot states its move with a start and an end, or records a `static_reason` (V3, V6) |
 | Vague movement with no purpose or speed | Name the intended movement or hold; gentle and abrupt choices are both valid |
-| Camera, lens and light presets used only when the user names them | The plan assigns them by default at the chosen energy level; a user lock still wins |
+| Camera, lens and light presets used only when the user names them | Use a specialist only for a named treatment, an unresolved relationship or a diagnosed failure |
 
 ### Cinematic sequence bar
 
@@ -122,23 +112,7 @@ instead of changing timing, product demonstrations, copy or CTA.
 1. **Read locks and axes.** A `user_confirmed` camera or light choice is an
    input, not a suggestion. A confirmed project axis must reach the shots, and
    the plan records where. Fill only the gaps.
-2. **Choose the energy level** from the intended reaction and format, never
-   from genre alone. Separately describe performance intensity, action density,
-   camera energy, editing rhythm and sound dynamics when they differ. These
-   are creative choices, not numerical scores or new required schema fields.
-
-   | Level | Fits | Typical shot length | Camera | Light |
-   | --- | --- | --- | --- | --- |
-   | Restrained | Attention, intimacy, anticipation or deliberate understatement | 3-10 s | Purposeful holds or slow moves | Source and contrast chosen for the idea, not automatically soft daylight |
-   | Standard | Moderate energy when the intended response calls for it | 2-6 s | Motivated moves or holds as the beat needs, with no moving-shot minimum | A named key side per shot; contrast only when useful |
-   | Kinetic | Action, sport, chase, music video, high-energy ad | 1-3 s | Tracking, whip, handheld, crash zoom, orbit or FPV per beat | Hard contrast, rim or backlight, flicker, colored practicals |
-
-   Energy describes amplitude, not a quota for size, angle or light changes.
-   The lengths above are examples, not cadence requirements. Actor energy,
-   camera energy and edit rhythm are independent choices. Kinetic dialogue
-   is valid when the brief supports it; verify readability of words, required
-   lip-sync, physical action and listener responses at the planned scale and
-   speed. Stillness can carry intense intent without extra movement.
+2. **Choose timing and movement** from the requested event. Keep actor energy, camera energy and edit rhythm independent. A sustained two-shot can carry a changing relationship. Kinetic dialogue is valid when words and responses stay readable. A named energy level is optional.
 3. **Give every beat a job:** establish, reveal, emphasize, connect, escalate,
    hold or release. A shot with no job is cut or merged into its neighbor.
 4. **Set the shot count and lengths** from the beats. About 7 shots per clip
@@ -227,7 +201,7 @@ views, or request an approved extra view before Stage 6.
 
 ## Evidence and limits
 
-A recorded plan (or exemption) is a workspace requirement under the
+For a selected coverage plan, apply the
 `shot.plan_bound`, `shot.variety` and `shot.axis_carry` rules. The V1-V10
 thresholds are craft heuristics and optional artistic technique, drawn from the
 failure shape of earlier workspace prompts: equal-length wide, medium,

@@ -134,9 +134,7 @@ paid video submission and again at assembly. In short:
    one-generation request while allowing native cuts unless a continuous take
    is locked. Each shot contributes new information, feeling or sensory detail.
    Choose count and duration from readable action, listening and the approved
-   generation scope. Each shot carries lens
-   intent, a motivated move or hold and named light. Short sequences, variety,
-   turns and standout images are optional, not cadence or hold quotas.
+   generation scope. Add optics, movement or light when a shot needs them.
 4. **Storyboards plan; they are never bound** as Seedance references. Bind
    element references and write staging in the prompt.
 5. **People in video inputs** (extension, video-to-video) need `asset://`
@@ -203,18 +201,7 @@ Inspect registration, listening, response and exact delivery in actual takes
 and again in the final edit. Static assets need no acting plan; sustained
 attention and intentional stillness need no new emotional turn.
 
-At the scene breakdown stage, run `seedance-shot-design` for every narrative,
-ad, micro-drama, music-video or showcase scene before any shot prompt is
-written, and store the plan in the scene file's `## Shot plan` section. The
-plan stays `draft` until the scene's locations are approved, then is
-revalidated before shot generation. An exempt scene records its
-`static_reason`. The plan carries the project's confirmed camera, lens,
-lighting, pacing and energy axes into the shot lines or records a scene
-override. At shot generation, inspect each take against its plan: a missing
-planned cut, move or light change is a defect only against the approved intent,
-not a motion quota. Quiet holds and sustained performance can carry a sequence.
-The cinematic cadence above is an optional planning heuristic; preserve approved
-coverage, intentional stillness and the authorized generation count.
+For an ordinary shot, send the visible or audible event, references and approved decisions directly to `seedance-prompt`. Use `seedance-shot-design` for requested coverage, a difficult spatial relationship or a diagnosed failure. Carry a selected plan and its confirmed axes into the prompt. Check decisive events separately in take review. Record what happened and when. A missed event needs repair or explicit alternate selection; unverifiable sound stays unresolved.
 
 ## Approval and cost reporting
 

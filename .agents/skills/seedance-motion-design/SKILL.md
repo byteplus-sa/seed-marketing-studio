@@ -37,7 +37,7 @@ plates               exact deterministic graphics plus synthesized image layers
 message              the one thing the viewer must take away
 attention hierarchy  the editorial order in which elements enter and settle
 action beat          the moment the message lands, and what the viewer should feel
-motion language      easing curves, speed contrast, stagger, and weight per element
+motion language      requested speed, direction, timing and any useful easing or stagger
 camera               whether the camera is locked-off or moving, and how far
 audio                voice, music, SFX approach — and whether lip-sync is requested
 failure modes        what kills legibility, trust, or conversion for this piece
@@ -45,9 +45,7 @@ failure modes        what kills legibility, trust, or conversion for this piece
 
 ## Motion is guidance, not decoration
 
-Every animation must do one job for the buyer: **signal, orient, reassure, or
-convert.** This is the buyer trust chain. Before you animate an element, name
-which job it serves:
+Start with the viewer’s task. A museum loop can mark alignment with equal-speed travel; a title sequence can invite observation without a commercial offer. In persuasion briefs, these jobs can guide the design:
 
 - **Signal** — draw the eye to what matters first (the hook, the headline).
 - **Orient** — show where the viewer is in the story or how a change maps to a
@@ -124,10 +122,7 @@ Submit only what the prompt actually binds.
 
 ### 3. Establish the attention hierarchy before the story
 
-State the editorial order in which elements enter and settle. The **first thing
-that moves is perceived as most important** — make the hook or headline move
-first, never a decorative flourish. List elements in the order they should
-enter, with the hero claim first and the CTA last.
+Choose which element the viewer should notice and when. Simultaneous arrivals and a held composition are valid. A requested persuasion sequence may put the hero claim first and the CTA last. Use the supplied order when locked.
 
 ### 4. Write the action beat (direct, don't describe)
 
@@ -142,32 +137,16 @@ what the viewer should conclude when it settles.
 Translate craft heuristics to 4–30s Seedance clips — do not copy in-product
 micro-interaction numbers (150–300ms is a UI duration, not a film beat):
 
-- **Stagger in editorial order.** Elements enter sequentially in importance
-  order; overlap, do not queue in lockstep.
-- **Non-linear easing with one curve language per scene.** Ease-out for
-  entrances, ease-in-out for travel, and keep the same family of curves so the
-  piece feels authored by one hand.
-- **Create speed contrast.** The slowest element must be *meaningfully* slower
-  than the fastest; if everything moves at one speed, nothing has weight.
-- **Give motion weight.** Anticipate before a settle, settle into a hold, and
-  let the fastest element carry the most energy.
+- Choose stagger, simultaneous motion, linear travel or changes of speed according to the intended visual relationship. Two objects moving at equal speed can reveal alignment. Preserve timing locks and select weight or easing where it contributes.
 
 For each critical moving element, name the motion axes needed for readability:
 type, direction or speed, with amplitude, easing and loop period only when
-relevant (see `seedance-prompt`, "Selective motion grammar"). State camera motion explicitly,
-including when the camera is truly locked-off and only the plates move. A
-generated shot with no camera statement tends to come back as a neutral held
-frame; give each moving shot an active verb, a speed, a start and an end.
-
-Footage-led modes (hypermotion product, flythrough, motion-on-footage B-roll)
-are ad shots: each generated shot carries a size, angle, camera move, lens
-intent and a named light source with its key side, from the shot-design
-skill's plan when one is recorded. About 0.8 s per shot is a provisional
-generation heuristic, not a provider limit or guaranteed merge/drop threshold.
-Preserve requested rhythm and source timing without automatic retiming or
-shot removal. Offer assembly for precise cuts or omitted action; return genuine
-feasibility conflicts rather than changing locks. Separate clips can repair
-demonstrated overload within authorization, not merely a high beat count.
+relevant. For footage-led treatments, carry any selected coverage plan.
+About 0.8 s per shot is a provisional generation heuristic, not a provider
+limit or guaranteed merge/drop threshold. Preserve requested rhythm and source
+timing without automatic retiming or shot removal. Offer assembly for precise
+cuts or omitted action. Return genuine feasibility conflicts rather than changing
+locks. Separate clips can repair demonstrated overload within authorization.
 
 ### 6. Compress reality, don't fake it
 
@@ -221,13 +200,13 @@ Use when the user only wants the motion/graphic wording:
 <Mode-first sentence naming treatment, plate set, and attention hierarchy.>
 
 [Motion Language]
-<Stagger order, easing family, speed contrast, and weight per element.>
+<Requested speed, direction, alignment and any useful easing or stagger.>
 
 [Action Beat]
 <The moment the message lands, one event, and a visible end state.>
 
 [Design Seal]
-<Compact treatment, plate routing, post-composited exact graphics, easing, CTA,
+<Compact treatment, plate routing, post-composited exact graphics, motion and any requested CTA,
 and exclusions.>
 ```
 
@@ -248,7 +227,7 @@ Plate bindings are declared up front as `[Material Roles]`:
 
 [Motion Design]
 <Mode-first sentence naming the treatment, the one message, and the attention
-hierarchy: the hero claim moves first, the CTA lands last.>
+hierarchy: describe the intended focal event; carry a claim or CTA when supplied.>
 
 [Subject + Action]
 <The product, brand, or message> performs <the event that lands the message> in
@@ -277,7 +256,7 @@ direction, speed, start and end.>
 requested.>
 
 [Design Seal]
-<Compact treatment, plate routing, post-composited exact graphics, easing, CTA,
+<Compact treatment, plate routing, post-composited exact graphics, motion and any requested CTA,
 and exclusions.>
 ```
 
@@ -348,7 +327,7 @@ For a motion-design request outside the worked examples:
    lands last).
 4. Write the action beat — the moment the message lands and the viewer's
    conclusion.
-5. Choose one easing family and a meaningful speed contrast across elements.
+5. Choose the movement that makes the relationship readable, including equal-speed travel or a hold.
 6. State the camera (locked-off or named move with direction and speed).
 7. Specify audio (voice, music, SFX, and whether lip-sync is requested).
 8. Write a mode-first opening and a compact design seal.
@@ -385,18 +364,12 @@ Before returning the prompt (and before any generation task), verify:
    is authored deterministically and reserved for final composition. Seedream
    supplies synthesized imagery only; nothing exact is left to the video model
    to render.
-2. **Motion has a job.** Every animation signals, orients, reassures, or
-   converts. Decorative-only motion is cut.
-3. **Attention hierarchy.** The hero claim or hook moves first; the CTA lands
-   last; the first mover is the most important element.
+2. **Motion has a job.** Check whether the viewer can follow the intended event.
+3. **Attention hierarchy.** Preserve the approved order, including an explicit CTA position when one exists.
 4. **Direct, don't describe.** The prompt writes the moment the message lands,
    not a static list of "appears" events.
-5. **Craft heuristics translated.** Stagger, non-linear easing (one curve
-   family), and meaningful speed contrast are written for 4–30s, not copied
-   from micro-UI durations.
-6. **Shots are directed.** Each generated shot states its camera move (or
-   locked-off reason) and a named light source; shot lengths preserve requested
-   rhythm without a 0.8 s minimum gate. No grade or post look is asked of the prompt.
+5. **Timing.** Verify the requested durations, synchronization and speed relationships.
+6. **Shots are directed.** Include framing or light when it carries the intended event or preserves a lock.
 7. **Reality compressed, not faked.** The demo shows a plausible workflow;
    impossible fluidity is avoided.
 8. **Reference discipline.** `@Image N` indices are stable, roles are stated,

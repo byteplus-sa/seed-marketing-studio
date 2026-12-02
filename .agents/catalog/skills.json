@@ -21,7 +21,7 @@
     },
     "ad-creative-check": {
       "kind": "leaf",
-      "description": "Run an honest pre-spend checklist on a finished ad cut: product identifiable by its declared reveal time, logo legible and undistorted against the brand kit, a visible change in the opening seconds, CTA and offer inside the placement safe zone and readable with the sound off, every claim supported, speech intelligible, loudness against an explicitly requested target, and a recorded disclosure decision for paid delivery. Samples frames with FFmpeg, uses video understanding and speech-to-text as evidence, and writes a pass, fail or needs-human report with timestamps and frame paths. Use before an ad is uploaded or a variant is promoted to paid spend. Not a virality, hook-rate or performance prediction, not prompt review, and not a fix or approval step.",
+      "description": "Run an honest pre-spend checklist on a finished ad cut: product identifiable when the brief needs it, by any declared reveal time, logo legible and undistorted against the brand kit, a visible change in the opening seconds, CTA and offer inside the placement safe zone and readable with the sound off, every claim supported, speech intelligible, loudness against an explicitly requested target, and a recorded disclosure decision for paid delivery. Samples frames with FFmpeg, uses video understanding and speech-to-text as evidence, and writes a pass, fail or needs-human report with timestamps and frame paths. Use before an ad is uploaded or a variant is promoted to paid spend. Not a virality, hook-rate or performance prediction, not prompt review, and not a fix or approval step.",
       "readme_summary": "Honest pre-spend pass/fail/needs-human checklist for a finished ad cut: reveal, logo, opening, safe zone, claims, speech, requested loudness targets and disclosure; no performance prediction.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -516,7 +516,7 @@
     },
     "seedance-shot-design": {
       "kind": "leaf",
-      "description": "Design the shot plan for a Seedance scene before any prompt is written: shot count and duration, the job of each shot, size, framing (single, two-shot, group, over-the-shoulder, over-the-hip, point of view, insert), angle, camera move, lens intent, named light sources and key side, the contrast between neighboring shots, and a variety check (V1-V10) at a chosen energy level (restrained, standard, kinetic). Use for narrative, ad, micro-drama, music-video and showcase clips when camera and light are not already locked, when a scene reads flat or static, or when the user asks for a shot list, coverage, shot framing, or more dynamic camera work and lighting. Returns a shot plan record and the per-shot facts a selected Seedance prompt carries. Not for static assets, source-preserving edits (object swap, restyle, recast), or task submission.",
+      "description": "Design Seedance coverage for requested shot lists, camera paths, hard spatial or lighting relationships, and observed readability failures. Return the relevant shot facts. Ordinary shots can go directly to the prompt writer.",
       "readme_summary": "Plan intent-led Seedance coverage with readable performance, purposeful moves or holds, declared lighting and optional contrast heuristics.",
       "dependencies": [],
       "source_revision": "workspace",

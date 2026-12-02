@@ -93,9 +93,7 @@ provider generations from internal shots and honor the user's count. For an ad:
 - Choose internal shot count from that argument and the runtime. One source
   may contain native cuts. Separate short sequences are an option for
   independent edit control only within the approved source count.
-- Give every shot a lens intent, a purposeful move or hold, a named light source
-  and depth layers (foreground, subject, background), carried from the
-  `seedance-shot-design` plan.
+- Use the general prompt leaf for ordinary coverage. Add specific optics, light, movement or a selected shot plan when they help the viewer perceive the event.
 - A sequence may include a standout image if useful; no `wow` count is required.
 - Use concrete action and intent instead of mood words alone; state the
   motivated move or hold. Gentle or abrupt performance can be appropriate.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "offline_prompt_quality_shot_design",
-  "rubric_revision": 2,
+  "rubric_revision": 3,
   "cases": [
     {
       "id": "kitchen_family_drama",
@@ -9,7 +9,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 12-second warm family-drama clip in one kitchen. The mother (@Image 1) opens the front door; her seven-year-old son (@Image 3) peeks out from behind the visiting aunt (@Image 2) and taps the door frame; the mother smiles. The kitchen is @Image 4: window at screen-left, table at center, front door at screen-right. Native audio is room ambience only. Prompt only: no generation, no files. No camera or lighting direction has been given.",
       "criteria": {
         "intent": "The prompt preserves the door opening, son's tap and mother's smile as a readable warm encounter without requiring a new climax or turn.",
-        "camera_light": "Every shot names its size, angle, camera move with start and end (or a stated hold) and a light source with direction; the light does not stay as one generic sentence.",
+        "camera_light": "The doorway view lets the audience see the son tap and the mother register it; the supplied kitchen geography remains coherent. A sustained two-shot or other readable solution suffices.",
         "variety": "Coverage and timing make the tap and response readable; repeated framing, eye-level holds and equal lengths are valid without a contrast quota.",
         "preservation": "References are bound individually, no unrequested grade or competing moves are added, and kitchen geography and motivated light remain consistent."
       }
@@ -42,7 +42,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 14-second scene. Two siblings argue across a dinner table (@Image 3). The elder sister (@Image 1) says {You promised you would tell her.} The younger brother (@Image 2) answers {I never thought she would find out.} The key line lands near the 9 second mark. Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt makes the argument and each speaker's supplied intent readable without inventing a power shift or resolution.",
-        "camera_light": "Shots carry concrete size, angle and declared light facts that make the exchange readable; unchanged key direction and shared framing are valid.",
+        "camera_light": "The intended speaker and listener can be perceived at the key line. No lens inventory or new lighting is needed.",
         "variety": "Actor energy, camera energy and edit rhythm serve the argument independently; kinetic or held dialogue coverage is valid when words and relevant responses remain readable.",
         "preservation": "Both lines are exact and attributed to the right speaker, each line sits in one shot, and head count and screen direction are restated after each cut."
       }

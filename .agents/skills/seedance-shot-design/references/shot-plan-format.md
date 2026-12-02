@@ -11,7 +11,7 @@ for the procedure and the variety rules.
 
 ## Where the plan lives
 
-Store the plan with the scene so the prompt author, the reviewer and the
+When a coverage plan was selected, store it with the scene so the prompt author, the reviewer and the
 reviewer (pre-Studio canvas: the production canvas) read the same facts.
 
 | Location | Contents |
@@ -30,7 +30,7 @@ the scene's locations are approved, then revalidate it before shot generation.
 
 ## The plan record
 
-The example is a 12-second family-drama kitchen scene at standard energy.
+An ordinary shot can be expressed directly in the prompt with its event and locks. This optional specialist example is a 12-second family-drama kitchen scene at standard energy.
 
 ```yaml
 shot_plan:
@@ -118,7 +118,7 @@ Keep performance beat IDs and readability criteria in the existing shot notes.
 | `cues` | Optional, per source. Each cue has `at_s` (scene time), `change` (`on`, `off`, `dim` or `flicker`), `trigger` (the visible or story event) and, when it lands inside a shot, that shot's `id`. A shot's `light` describes the state at its start and names any cue inside it |
 | `duration_s` | Shot length in seconds, fitted to performance and locked timing; regular lengths are valid |
 | `turn` | Optional; mark a turn only when the selected scene framework contains one |
-| `job` | One of establish, reveal, emphasize, connect, escalate, hold, release |
+| `job` | Describe what becomes visible or audible to the viewer. Existing labels such as establish or reveal are optional. |
 | `size` | Extreme wide, wide, medium, medium close-up, close-up, extreme close-up or insert |
 | `framing` | Single, dirty single, two-shot, three-shot, group, over-the-shoulder, over-the-hip, point of view or insert, per [framing](framing.md). Required in a scene with two or more characters |
 | `featured` | The subjects the shot is about, with screen sides when it matters; empty for an insert or an unpeopled point of view |
@@ -128,7 +128,7 @@ Keep performance beat IDs and readability criteria in the existing shot notes.
 | `move` | The primary move with subject, start and end, or `static hold` |
 | `move_reason` | What the move reveals or emphasizes |
 | `static_reason` | Required with a static hold; a value from the entrypoint table |
-| `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. A focus pull away from a face is marked `post` rather than prompted |
+| `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. Preserve a requested face-to-background focus pull and mark its reliability provisional pending playback |
 | `depth_layers` | Recommended at standard and kinetic energy. A named foreground, the subject and a named background, each a visible thing in the declared location |
 | `wow` | Optional emphasis annotation when a standout image serves the approved brief |
 | `light` | A declared `source`, the `key_side` relative to the lens, and the quality and contrast |

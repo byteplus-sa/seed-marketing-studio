@@ -2,7 +2,7 @@
 name: ad-creative-check
 description: >-
   Run an honest pre-spend checklist on a finished ad cut: product identifiable
-  by its declared reveal time, logo legible and undistorted against the brand
+  when the brief needs it, by any declared reveal time, logo legible and undistorted against the brand
   kit, a visible change in the opening seconds, CTA and offer inside the
   placement safe zone and readable with the sound off, every claim supported,
   speech intelligible, loudness against an explicitly requested target, and a recorded disclosure decision
@@ -36,7 +36,7 @@ regenerate media, approve a variant, decide a disclosure or upload an ad.
 | --- | --- | --- |
 | Final cut | the newest delivery render of the deliverable | stop: nothing to check |
 | Deliverable ID and placement | the delivery plan; placement IDs from [ad platforms](../../contracts/ad-platforms.md) | ask |
-| Declared reveal time | the hook or script (`reveal_time_s`); default 2.0 s | use the default and say so |
+| Product visibility | Record `product_reveal_required` from the approved brief and any stated `reveal_time_s` | Without a deadline, inspect the whole cut. If applicability is unclear, resolve it from the brief before judging. |
 | Brand kit | the campaign's pinned `brand.json` and its logo files | `logo_legible` and `brand_copy` are `needs_human` |
 | Product facts | `elements/<product-id>/facts.json` | `claims_supported` fails for any claim |
 | Locked script and supers | the script or copy plan | `speech_intelligible` compares against what was heard only, and says so |
@@ -55,7 +55,7 @@ frame and must fall strictly before the end of the picture.
 
 | ID | Rule | Passes when | Evidence |
 | --- | --- | --- | --- |
-| `product_reveal` | | The product is identifiable (shape, pack and colour match the product card) at or before `reveal_time_s` | first timestamp and frame showing it |
+| `product_reveal` | | The product is identifiable (shape, pack and colour match the product card) within the cut, by `reveal_time_s` when specified | first timestamp and frame showing it |
 | `logo_legible` | | The logo matches the brand kit file: correct proportions, colours and orientation, readable at phone size, not warped, cropped or mirrored | timestamps and frames for every logo appearance |
 | `opening_change` | | When the brief calls for change, visible motion, a cut or a strong contrast change happens within the first `opening_window_s` (default 2.0 s) | timestamp and the frames either side of it |
 | `cta_safe_zone` | `ad.safe_zone` | CTA, offer, logo and required lines sit inside the placement safe zone | frames with the zone drawn or measured |
@@ -68,11 +68,13 @@ frame and must fall strictly before the end of the picture.
 
 Status values: `pass`, `fail`, `needs_human` (the evidence is ambiguous or a
 required input is missing) and `not_applicable` (with the reason in
-`evidence`; unavailable for `product_reveal`). An intentional opening hold may use `not_applicable` with the brief rationale and timestamped opening frame evidence (including a frame in the opening window).
+`evidence`; for a service or brand film whose brief calls for no identifiable product, cite the brief as the reason). An intentional opening hold may use `not_applicable` with the brief rationale and timestamped opening frame evidence (including a frame in the opening window).
 `loudness_target` is `not_applicable` only when no target was requested.
 The detailed criteria and question wording for each check
 are in [check procedure](references/check-procedure.md); load it before the
 first check.
+
+Archived version 1 checklists keep their original two-second fallback and mandatory product reveal. New checklists use version 2.
 
 ## Procedure
 
@@ -106,7 +108,7 @@ project that owns the deliverable (a localized deliverable's own project).
 7. **Check the disclosure record** for a paid deliverable. If none exists,
    the check fails and you ask the user for the decision; never write one on
    their behalf.
-8. **Fill `checks.json`** (schema:
+8. **Fill version 2 of `checks.json`** (schema:
    [checks.schema.json](references/checks.schema.json)) in the check folder
    with one entry per check, timestamps in seconds from the start of the cut
    and frame paths relative to the check folder. `video` is relative to the

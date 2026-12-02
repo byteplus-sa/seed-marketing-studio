@@ -97,8 +97,8 @@ New requests set `operation` to the short verb, not the provider tool name: `gen
 ## Directorial axes
 
 Read [seedance-reference.md](seedance-reference.md) when composing a generation-bound shot.
-For character performance, orchestrators coordinate `acting-direction` before
-`seedance-shot-design`, then `seedance-acting-console` for concise cue encoding.
+Use `seedance-prompt` directly for ordinary shots. For character performance, orchestrators coordinate `acting-direction` before
+any necessary specialist coverage, then `seedance-acting-console` for concise cue encoding.
 Follow [performance direction](performance-direction.md) for source locks,
 applicability and actual-take acceptance. Use `scene-craft` for an explicitly
 selected scene framework and `blocking-map` for geometry. Load only installed

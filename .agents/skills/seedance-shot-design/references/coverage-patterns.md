@@ -84,14 +84,11 @@ action would look silly, such as a compelled walk across a room.
 - Shots: a strong push-in on the character's face while a declared light cue
   dims or switches the room lights off during the move. Then an assembly blink
   cut (see the pacing preset skill) straight to the end state, such as the
-  character already kneeling. Prompted focus loss failed in 480p probes (see
-  the lens preset skill), so generate the push-in with ordinary focus and add
-  any defocus ramp in post.
+  character already kneeling. Some 480p probes retained facial focus. Preserve requested focus endpoints. If playback misses the pull, offer scoped staging or post alternatives.
 - What changes: focus, light and position all change between the two clips;
   the missing action is never shown.
 - Generate the push-in and the end state as separate clips at natural lengths.
-  The defocus ramp and the blink, a few frames of darkness or soft image, are
-  added in post.
+  The blink can be added in authorized assembly. Defocus is a separate creative choice.
 - Watch for: a prompt that asks one clip to "skip" the walk may still show it.
   Offer assembly when omission must be controlled; do not promise that a
   prompt-only approximation will omit the action.
@@ -134,9 +131,7 @@ Use when attention should shift inside one frame.
   trucks or pushes past it, or the subject steps out from behind it, so the
   subject takes over the frame.
 - What changes: what the frame is about, carried by the move or the staging.
-- Watch for: a prompted rack focus as the device. Seedance drafts keep a face
-  sharp, so a pull from the face to the background fails, and a pull onto a
-  face is unverified. Plan the shift as a move, or mark the focus pull `post`.
+- Inspect the requested focus endpoints in playback. Some historical Draft probes held facial focus. If the intended wall detail stays soft, offer a scoped focus repair or alternate staging.
 
 ## Transition shot between places
 
@@ -231,5 +226,5 @@ kneeling, a child and an adult) and the height gap is the story.
 | Equal shot lengths around a selected turn | The intended change is not readable in performance or composition | Clarify that change; timing contrast is optional and locked timing stays unchanged |
 | A move that decorates but has no story reason | Movement without meaning adds noise | State what the move reveals or emphasizes |
 | A 30 s spot written as one pass with many beats | Actual review shows missing or unreadable beats | Consider separate clips within generation authorization; six sequences and `wow` shots are optional, not quotas |
-| A focus pull away from a face asked of the prompt | Drafts keep the face sharp | Generate with ordinary focus and add the defocus in post |
+| The selected take misses a requested face-to-wall pull | The background stays soft in the inspected interval | Offer a scoped retake or authorized post alternative |
 | A multi-character scene covered by clean singles only | Required relationships or listener responses are unreadable | Adjust the affected coverage; a shared frame is optional when singles already communicate the relationship |

@@ -67,9 +67,7 @@ Entry: user intent or an existing `project.md`.
 Required output: `review_mode`, `approval_mode`, audience, format, runtime, aspect ratio,
 delivery resolution, story objective, tone, creative constraints, known rights
 constraints and unresolved questions recorded in `project.md`.
-Confirmed directorial defaults (structure, energy level, camera and light
-stance, lens, grade, pacing, acting, staging, medium, audio) from
-`brief-intake` persisted as a `locked` block in `project.md` frontmatter. The
+Carry confirmed creative choices and source locks from the brief. The
 brief also records:
 
 - the **creative premise, attention and payoff** for new vague work: what the
@@ -132,11 +130,7 @@ assist; local-only tools are not required.
 
 Required output: scene list, cast, locations, props, dialogue, sound needs,
 continuity states, delivery assumptions, and scene-level acceptance criteria.
-For every narrative, ad, micro-drama, music-video or showcase scene it also
-requires a shot plan from `seedance-shot-design` in the scene file's
-`## Shot plan` section: per shot, duration, size, angle, camera move, lens
-intent and a named light source with key side, the energy level, and where each
-confirmed project axis appears. Ads and TVCs derive internal shots from their
+For an ordinary shot, send the event and reference locks directly to the prompt writer. Include a shot plan when a particular technique, a difficult relationship, or an observed defect needs one. Ads and TVCs derive internal shots from their
 creative argument and source count. One generation may contain native cuts;
 an explicit continuous take may not. Coverage follows approved intent,
 readability and generation scope; short sequences are optional, with no required
@@ -147,17 +141,7 @@ timing without automatic retiming or shot removal. Offer assembly for precise
 cuts or omitted action within generation authorization; return genuine
 feasibility conflicts rather than changing locks. A long action with
 people that would need extension is planned as short single passes held by a
-blocking map unless `asset://` Virtual Portrait identities are available. The plan is `draft` until the scene's locations
-are approved in Stage 3 and is revalidated before Stage 6. A scene that is exempt
-(user lock, static-by-design format, an explicit per-shot camera plan from another skill, plate
-for cutdown, source-preserving edit, extension continuation, or no video shot)
-records its `static_reason` instead. The `scene-breakdown` stage lists
-every scene/shot manifest (each shot becomes an outline frame in the Studio
-storyboard), its shot plan section, and its required production-input inventory.
-
-Exit: every planned scene has observable action, a draft shot plan or a recorded
-exemption, and an inventory of required production inputs, with missing
-approvals recorded as unresolved.
+blocking map unless `asset://` Virtual Portrait identities are available. Revalidate selected coverage plans when locations or sources change. At scene-breakdown exit, list the required production inputs and any missing approvals.
 
 ## 3. Canon and elements
 
@@ -260,7 +244,7 @@ registration, listening, response, exact delivery and product/prop continuity.
 Missing critical performance blocks selection or promotion; no passing take
 means a bounded revision within generation scope or an unresolved stage.
 
-Entry: shot objective, the scene's revalidated shot plan (or recorded exemption), selected
+Entry: shot objective, a selected coverage plan when applicable, selected
 video mode, approved inputs, reference roles, prompt snapshot target, duration,
 and any requested audio (if Stage 5 was completed) exist. In strict mode the
 `prompt-review` gate has passed for every prompt being submitted.

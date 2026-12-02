@@ -179,7 +179,7 @@ repository in your agent and ask for prompts; skip credentials and Studio setup.
 2. Build or pin a brand kit (`brand-kit`), add the product card (`product-intake`), then create `projects/<campaign>/project.md` with the brief (or ask the agent to run `brief-intake`).
 3. Run `uv run python .agents/scripts/studio_project.py init <campaign>` and `stage <campaign> start brief-development`.
 4. Build canon: acquire brand assets, render exact graphics with `html-graphic-render`, and lock Seedream sheets with `studio_project.py lock-element`.
-5. Plan applicable character work with `acting-direction`, then coverage with `seedance-shot-design` and cues with `seedance-acting-console`. Write prompts, run mode-appropriate preflight with applicable `acting.plan_bound` evidence, register the request, and submit through `ark-mcp`.
+5. Plan applicable character work with `acting-direction`, optionally plan requested or difficult coverage with `seedance-shot-design`, and encode cues with `seedance-acting-console`. Write prompts, run mode-appropriate preflight with applicable `acting.plan_bound` evidence, register the request, and submit through `ark-mcp`.
 6. Place selected takes, supers and audio in Studio, then `studio_project.py render` and `stage <campaign> complete delivery`.
 
 ### Review and approval modes

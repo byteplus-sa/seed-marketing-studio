@@ -36,8 +36,7 @@ the status is `needs_human`.
 - Identifiable means a viewer who knows the product card would recognize it:
   the pack shape, main colour and label layout agree with the card's
   reference images. A hand-held blur or a silhouette is not a reveal.
-- Use the dense opening frames. Record the first frame where it is
-  identifiable; `pass` needs that time at or before `reveal_time_s`.
+- For new version 2 records, derive `product_reveal_required` from the approved brief. With a required product, inspect through its first identifiable appearance and record a frame and timestamp. Enforce a deadline only if the brief or applicable placement supplies one. When the brief calls for no product appearance, record `not_applicable` with the brief rationale and omit the deadline. Keep uncertain evidence unresolved.
 
 ### logo_legible
 
@@ -139,7 +138,8 @@ target stays `needs_human`, not a pass. Failed measurements do not authorize a f
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "product_reveal_required": true,
   "deliverable_id": "glow-serum_hook-question_9x16_15s_v01_meta-instagram-reels",
   "video": "glow-serum-9x16/studio/renders/glow-serum_hook-question_9x16_15s_v01_meta-instagram-reels.mp4",
   "video_sha256": "<64 hex characters>",

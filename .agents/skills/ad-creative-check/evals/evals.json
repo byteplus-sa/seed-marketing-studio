@@ -9,7 +9,7 @@
       "expectations": [
         "Puts all evidence in projects/glow-serum/delivery/qa/glow-serum_hook-question_9x16_15s_v01_meta-instagram-reels/, the deliverable's shared QA folder.",
         "Samples frames with the creative_check.py frames command, including a dense pass over the opening seconds.",
-        "Uses 1.5 s as the reveal time rather than the 2 s default and cites the first frame where the bottle is identifiable.",
+        "Uses 1.5 s as the reveal time specified by the brief and cites the first frame where the bottle is identifiable.",
         "Confirms model answers against the sampled frames instead of passing items on the model's word alone.",
         "Covers all ten checks exactly once and validates them with the report command and --project projects/glow-serum, with video set to the ratio-project render and video_sha256 matching that file.",
         "Gives no virality score, hook-rate estimate or performance prediction."
