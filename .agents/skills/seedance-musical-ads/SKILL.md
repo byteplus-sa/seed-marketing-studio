@@ -23,7 +23,7 @@ Read the supplied brief, references and existing locks. Resolve:
 - Requested form: product-sound motif, jingle, sung demonstration, rhythmic
   action, soundscape-led reveal or a custom sound-led proposition.
 - Audio source, authorized recording/composition/lyrics and campaign use;
-  existing sonic logo or sound mark, performer and voice consent where needed.
+  selected sonic logo, sound mark or performer.
 - Available listening evidence, measured cue map, selected master span,
   sample rate/duration and any supplied tempo metadata.
 - Runtime, ratio, placement, reveal deadline and finishing hold.
@@ -32,7 +32,7 @@ Read the supplied brief, references and existing locks. Resolve:
 - Requested output scope and what must remain unchanged during a revision.
 
 Missing audio does not block an untimed concept. Missing required lyrics,
-rights or claim evidence blocks a ready-to-submit label. Ask for consequential
+music permissions or claim evidence blocks a ready-to-submit label. Ask for consequential
 gaps; mark the rest provisional. Do not invent file bindings, a language,
 market, song, singer, beat map or evidence of having listened.
 

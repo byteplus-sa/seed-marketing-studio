@@ -439,8 +439,6 @@ conflicts with the brief, source locks, readability or verified capability.
   current song, recording, lyrics and intended campaign use; do not infer rights
   from a file being supplied or from a previous production. Reuse valid recorded
   authorization within scope. Do not write artist-name or copycat prompts.
-- Voice-cloning a real, named artist's voice requires written consent from the
-  artist or estate.
 - Keep `watermark: false` where the tool supports it; enable the AIGC watermark only when the
   user explicitly requests it.
 - Preserve a supplied authorized master. Generate a new original track only

@@ -50,7 +50,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/audio-dubbing/SKILL.md",
-      "computedHash": "856ea1bf0e619fda373e7b6a3be4553204420c2e89eccda23011631f475ac9b5"
+      "computedHash": "77634afa9130d811e257d549d01df8ec9480774fd41e0d569ed7bff7a119a7ce"
     },
     "audio-split": {
       "source": "./local",
@@ -319,7 +319,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-music-video/SKILL.md",
-      "computedHash": "f5ede5a98263c3dc49c47235db1d947ceef9b00aea1f35b28914b5386564cfed"
+      "computedHash": "4230770d6daf57e6ed82999872b3fa668dbb55b8811865716e86be2f624102dc"
     },
     "seedance-object-swap": {
       "source": "./local",
@@ -530,7 +530,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-musical-ads/SKILL.md",
-      "computedHash": "4f6e993e93b6b91472f8061b00f303580b7789b0f9c2e099f06d437d736f8b4c"
+      "computedHash": "c848989e3c7d84c1a7c5d7c22eeb040e8b825f05b18a68c4556d3cd76df5448d"
     },
     "seedance-match-cut-ads": {
       "source": "./local",
