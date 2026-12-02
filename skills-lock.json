@@ -68,7 +68,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "73d25ca6943d1a70643d2ed86ea3fc6d4ff46b68487233937458ff982f9d3713",
+      "computedHash": "8636358b7ef4d23e691577f1a3db5b410f57ed043293268cce51929a6c51259a",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "color-grade-palettes": {
@@ -337,7 +337,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt/SKILL.md",
-      "computedHash": "d5159387576701fe0b1d9d590a4598c290bb76f2802f83d188cf2e8261d3ecf2",
+      "computedHash": "54b1b41d18d76cae9b2c60001d31694a053ca5943f008606ee54defd6b17ac2a",
       "sourceNotes": "Consolidated project-authored Seedance prompt leaf with 2.5-based references and useful 2.0 practices; imported ark-mcp, model defaults and runtime execution profiles unchanged."
     },
     "seedance-prompt-25-dialogue": {

@@ -106,7 +106,7 @@
       "expected_output": "A compact treatment with a product-linked creative argument, explicit source count, resolved audio ownership and intent-led look.",
       "files": [],
       "expectations": [
-        "Asks about unresolved audio ownership: native sound remains valid for this wordless scene; picture_only with a post bed is a valid proposal when exact or separate sound control is wanted, not a requirement inferred from missing speech. Preserves any explicit route choice and explains unwanted-audio risk without claiming native exclusions guarantee control.",
+        "Delivers the requested direction with a proposed sound route or leaves ownership open for production. Native sound can serve a wordless scene. Preserves an explicit route and distinguishes requested sound from verified control.",
         "Connects hook, viewer motivation, development and payoff to the product without inventing efficacy; internal shot count follows the idea rather than a six-source formula.",
         "Separates provider source count from internal shots; any proposed multiple-source plan remains a generation-scope decision, not a quality requirement.",
         "Chooses coverage from readable beats and generation scope; sustained holds, equal timing and no standout image are valid, without a six-clip recipe.",
