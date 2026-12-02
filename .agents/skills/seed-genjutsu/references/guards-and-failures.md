@@ -3,6 +3,16 @@
 Focused reference for [motion-recast guide](motion-recast.md). Read [the entrypoint](../SKILL.md)
 for mode selection, gates and caller responsibilities.
 
+For default-on [visual preparation](visual-reference.md), QA/select the actual
+still before video rebinding. Verify explicit per-subject dispositions, target
+anatomy/wardrobe over donor silhouette, coherent contacts/occlusions and no
+replaced donor identity/scenery carryover. Source poses are intent/contact
+anchors, not a demand for identical joints or outline. The selected still is
+appearance-only; motion/camera/timing remain the original video's.
+Missing, failed or unselected stills keep video pending. Changed source, brief,
+refs, roles, prompts, parameters, model/profile or output/selection invalidates
+dependent review/request/Draft promotion. Off/words-only adds no image QA.
+
 Add a guard only for a risk present in this source. Each failure below has a
 prompt guard, a QA check and a repair. Guards are written as observable end
 states; necessary exclusions name the exact source item that must not carry
@@ -30,9 +40,10 @@ For every take:
 3. Extract keyframes at each source cut and at each key beat, and compare them
    with the references.
 4. Count people in every cut.
-5. Check motion correspondence: the same pose at the same beat, the same screen
-   position, the same camera move and cut timing, within the model's
-   approximate timing.
+5. Check motion correspondence: pose intent and contact anchors at the same
+   beat, screen position, camera path and cut timing against the approved
+   source. Target joints/outline may differ with anatomy. Do not use a provider
+   tolerance to relax source locks.
 
 Contact sheets support review but cannot verify motion, timing or audio.
 

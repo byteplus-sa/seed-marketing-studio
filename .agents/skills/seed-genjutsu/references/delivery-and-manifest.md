@@ -58,6 +58,19 @@ old records or treat provider success as approval. Persist images as well as
 videos locally, with actual dimensions/opacity, bytes, SHA-256 and separate
 estimated/confirmed costs. Explicit off has no scene dependency.
 
+Enabled restyle/motion transfer adapts the same records through
+[visual-reference lineage](visual-reference.md#reuse-and-invalidation).
+Record mode, effective choice, source/frame lineage, approved target brief,
+each supplied ref hash/selection and declared role, mappings, still prompt/
+params/model/operation/transport/schema, output hash and selection.
+Image stage is actual full-frame Image1 then supplied Image2+; video stage is
+original Video1 then supplied Image1..N and selected generated ImageN+1
+(Image1 if none), with no downstream raw frame. Immutable lineage and upstream
+selection files bind decisions, not the still's own mutable selecting manifest.
+Reconcile current choices before reuse; changes invalidate dependent reviews,
+requests and Draft promotion. Preserve history and independent marketing gates.
+Explicit off/words-only/no-image-generation retains direct video with no still.
+
 Write the `shot.md` file in the shot directory with full YAML frontmatter for
 reproducibility:
 

@@ -13,15 +13,17 @@ parameter or a new workspace-preference field. An absent choice means
 **default-on** (`scene_image: on`). Explicit user off wins over the default or
 conflicting brief preference. Otherwise preserve the active brief's confirmed
 choice. Invalid or ambiguous choices remain unresolved, not silently on or off.
-Outfit, product, prop/object and location swaps, motion-recast, restyle and VFX
-remain unchanged. Clarify an out-of-scope scene-prep request for those modes.
+Outfit, product, prop/object and location swaps and VFX remain unchanged.
+Restyle and motion transfer use [visual-reference preparation](visual-reference.md),
+not this character recipe. Its scoped adapter reuses the lifecycle below without
+changing character input order or the downstream @Image2 scene slot.
 
 **Default-on is not authorization.** For production, announce the still stage
 and proceed when existing authorized production scope covers necessary image
 preparation and the dependent video. Do not require another per-stage approval,
 repeat settled authorization or invent financial approval beyond local policy.
-Honor explicit no-image-generation limits; if an enabled stage conflicts with
-that limit, ask for resolution rather than generate or silently omit it.
+Honor explicit off, words-only and no-image-generation limits as opt-outs;
+never generate an image against those instructions.
 Review and creative approval remain separate from generation authorization.
 Explicit off uses direct selected character views without a scene stage.
 Missing capability evidence never selects the off recipe.

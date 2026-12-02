@@ -114,6 +114,24 @@ strict checklist is not a mandatory default-mode prompt-review report.
 
 Source skill: `seed-genjutsu` (motion-recast).
 
+For recast and restyle, apply the enabled
+[visual-reference adapter](../../seed-genjutsu/references/visual-reference.md):
+absent choice is on; explicit off, words-only/no-image-generation wins, never
+missing supplied imagery. Check image order actual full-frame Image1 then
+optional supplied Image2+ with declared roles; downstream supplied Image1..N
+then selected generated ImageN+1 (Image1 if none), never the raw frame.
+Verify both complete combinations before assets, including frame-only synthesis.
+QA/selection and immutable mode/source/frame/brief/refs/roles/prompt/params/profile
+lineage precede video rebind/registration and native Draft. Unknown support,
+unavailable model, failed or unselected still remains pending without downgrade.
+Do not hash the still's mutable selecting manifest as its own upstream input.
+Changed bindings invalidate reviews/requests/promotion. Still never supplies
+first_frame/master/mask/motion authority; original video owns camera/timing.
+Recast target anatomy/wardrobe beats donor silhouette with coherent contacts;
+no replaced donor identity/scenery. Restyle style refs supply only medium and
+keep same people/place/layout. Keep explicit pins, marketing approvals, access
+and preferences independent; this strict section is not a default review mandate.
+
 Apply the universal items and the [Seedance 2.5 reference items](checklist-seedance-25.md#references)
 first, then this section. A recast keeps the source clip's motion, camera path,
 framing changes, cuts and timing, and rebuilds cast, wardrobe, product,
@@ -137,15 +155,17 @@ and record why.
 ### Subjects and mapping
 
 3. **Every subject has a disposition (`recast.subject_disposition`).** Each
-   visible source subject is listed exactly once as mapped (to a reference),
+   visible source subject is listed exactly once as mapped (to a selected
+   reference or an approved text-defined target when no supplied image exists),
    removed, or background extra, and the list agrees with the source
    inspection or subject map per cut. An unlisted subject, or an unresolved
    ambiguity carried into the prompt, is CRITICAL.
 
 4. **Unambiguous mapping (`recast.mapping_unambiguous`).** Each mapped subject
    is identified by observable descriptors (screen position, clothing, action)
-   and bound to one `@Image N`, e.g. "the person on the left in the red jacket
-   → @Image 2". Blanket wording ("replace everyone", "the people", "@Images 1–4
+   and bound to its selected target ref or unambiguous approved brief target,
+   e.g. "the person on the left in the red jacket → @Image 2".
+   Blanket wording ("replace everyone", "the people", "@Images 1–4
    are the cast") or one reference serving two subjects is CRITICAL. Several
    views of one subject state that the output contains only one of them
    (`references.ordered_bindings`).
@@ -254,8 +274,9 @@ medium. Mark N/A any item whose feature is absent and record why.
    Naming a different location (a city street becoming a seaside village) is
    MAJOR unless the user asked for one. Keeping source geometry, subject
    positions and furniture is correct while every surface takes the requested
-   medium. Missing imagery alone is not a defect and does not authorize image
-   generation. Flag an actual incomplete medium description or observed
+   medium. Missing supplied imagery alone is not a defect or opt-out from
+   default-on preparation. Existing authorization, not absence of an upload,
+   governs generation; explicit words-only/off has no still. Flag incomplete medium description or observed
    photographic leakage, not an assumed words-only failure. Unknown reliability
    stays unresolved. A deliberately photographic background is N/A.
 

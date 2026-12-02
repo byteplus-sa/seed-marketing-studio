@@ -24,8 +24,8 @@ region; a recast rebuilds everything except motion.
 | --- | --- | --- | --- |
 | VFX edit | Add, remove or restyle an effect, environment or element while the source cast and camera stay | [vfx-edit guide](vfx-edit.md) (2.5 edit grammar) | `omni_reference_task_type: edit` |
 | Object Swap | Replace one named character, outfit, product, prop, object or the location and preserve everything else | [object-swap guide](object-swap.md) | `omni_reference_task_type: edit` |
-| Motion Transfer | Keep the source motion, camera path, timing and cuts; rebuild cast, wardrobe, product, location and style from locked references | [motion-recast guide](motion-recast.md) | R2V (below; verified on one case); fallback full-frame edit |
-| Restyle | Redraw the whole clip in a new visual medium; keep performance, motion, camera, cuts and the same place | [restyle guide](restyle.md) | Words-only full-frame edit; a selected environment image or reference route is optional |
+| Motion Transfer | Keep source motion, camera and timing; rebuild approved mapped targets from supplied refs/brief and default-on selected visual still | [motion-recast guide](motion-recast.md) | Verified R2V; explicit selected full-frame edit alternative |
+| Restyle | Redraw same people/place/layout in a new medium with default-on selected visual still | [restyle guide](restyle.md) | Verified full-frame edit; explicit words-only/off direct recipe or selected reference alternative |
 
 Decision rules:
 
@@ -41,7 +41,10 @@ Decision rules:
   explicit off wins. Precheck both the image operation and original video plus
   all images before dependent assets. Reuse a matching selected scene or
   register/generate/persist/QA/select within existing authorized scope, then
-  rebind the row's video. Other classes, recast, restyle and VFX are unchanged.
+  rebind the row's video. Restyle/motion transfer use frame-first
+  [visual preparation](visual-reference.md); other swap classes and VFX stay
+  unchanged. Explicit off, words-only or no-image-generation wins for enabled
+  modes; absent user images is not opt-out.
 
 ### Submission parameter differences
 
@@ -64,7 +67,7 @@ differ.
 | `@Video 1` meaning | Editing master; pixels outside the change persist | Motion authority only: motion, poses, screen positions, camera, cuts, timing | Editing master with full-frame replace-all-subjects-and-environment scope | Editing master; every surface redrawn in the style | Authority for composition, poses, camera, cuts and timing |
 | `ratio` | Omit; locks to the source | Set explicitly to the source ratio | Omit; locks to the source | Omit; locks to the source | Set explicitly to the source ratio |
 | `duration` | Omit when source-locked; verify actual duration | Preserve exact source span when supported; otherwise flag the conflict | Omit when source-locked | Omit when source-locked | Preserve exact fractional duration; unsupported values remain unresolved |
-| `images` | Verify full count; enabled character swap uses identity, selected scene, then any extra views | 1–8 subject references plus location; warn above | 1–5 references; split the shot above that | 1–5 style images and anchors | Style images and anchors |
+| `images` | Verify full count; enabled character uses identity, scene, extra views | Supplied refs then selected generated still when on | Same order; verify full combination | Supplied style/same-identity/same-place refs then selected still when on | Same order; explicit off has no still |
 | `resolution` | Profile-supported full-source preview, then selected final | Same | Same | Same | Same |
 
 The Motion Transfer default route rebuilds appearance from a selected character reference and a text-described location (see [motion-recast guide](motion-recast.md)). For other
@@ -163,6 +166,12 @@ stable; it does not wait for unrelated rows.
    Honor no-image limits and explicit image pins. Wait for actual scene selection
    before video preparation; shared scenes have one owner and require identical
    source/frame/timestamp, target, prompt, model, settings and direction.
+   Enabled restyle/motion rows use [visual preparation](visual-reference.md#scope-and-lifecycle):
+   precheck both complete combinations before assets, actual full source frame
+   first and optional supplied roles for image synthesis; supplied refs then
+   selected generated still for video. Frame-only synthesis uses the approved
+   target brief, not invented canon/brand facts. Share only an identical complete
+   mode/source/frame/brief/refs/roles/prompt/params/profile/output-selection key.
 2. **Prompt.** Write it with the route's skill: [vfx-edit guide](vfx-edit.md) for VFX
    edit, [object-swap guide](object-swap.md) for Object Swap, [motion-recast guide](motion-recast.md) for
    Motion Transfer and [restyle guide](restyle.md) for Restyle. Every

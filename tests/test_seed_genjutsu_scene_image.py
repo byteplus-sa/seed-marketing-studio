@@ -14,7 +14,8 @@ CONTRACTS = {
         r"explicit user off wins",
         r"invalid.{0,80}unresolved",
         r"outfit.{0,100}product.{0,100}prop.{0,100}location",
-        r"motion-recast.{0,100}restyle.{0,100}vfx.{0,100}unchanged",
+        r"location swaps and vfx.{0,80}unchanged",
+        r"restyle.{0,80}motion transfer.{0,80}visual-reference.md",
         r"default-on is not authorization",
         r"existing authorized production scope",
         r"no-image-generation limits",
@@ -171,7 +172,7 @@ class SeedGenjutsuSceneImageTests(unittest.TestCase):
         self.assertIn("orchestrator", entry)
         interface = (BUNDLE / "agents/openai.yaml").read_text()
         self.assertIn("default-on", interface)
-        self.assertIn("explicit off", interface)
+        self.assertIn("explicit off", interface.lower())
         catalog = json.loads((ROOT / ".agents/catalog/skills.json").read_text())
         self.assertEqual(catalog["skills"]["seed-genjutsu"]["kind"], "orchestrator")
         self.assertIn("default-on", catalog["skills"]["seed-genjutsu"]["readme_summary"])
@@ -196,7 +197,10 @@ class SeedGenjutsuSceneImageTests(unittest.TestCase):
 
     def test_evals_are_append_only_and_cover_portable_offline_scene_scenarios(self):
         cases = json.loads((BUNDLE / "evals/evals.json").read_text())["evals"]
-        original = [case for case in cases if case.get("category") != "scene-image"]
+        original = [
+            case for case in cases
+            if case.get("category") not in {"scene-image", "visual-reference"}
+        ]
         serialized = json.dumps(
             original, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
         ) + "\n"

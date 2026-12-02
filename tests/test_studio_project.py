@@ -2292,6 +2292,60 @@ class StudioElementLockTests(unittest.TestCase):
         )
         self.assertEqual(self.locked_files(), ["LOCKED_mira_v03.png"])
 
+    def test_visual_reference_immutable_upstream_survives_selection_manifest_write(self):
+        element_id = "s01-sh010-visual-reference"
+        names = self.add_element(element_id)
+        lineage = self.project / f"elements/{element_id}/lineage_v01.md"
+        lineage.write_text("mode: restyle\nsource/frame: fixture\nbrief: watercolor\n")
+        decision = self.decision(element_id, names[2])
+        decision["upstream_sha256"] = {
+            str(lineage.relative_to(self.project)): sha(lineage.read_bytes())
+        }
+        manifest = self.project / f"elements/{element_id}/element.md"
+        before = manifest.read_bytes()
+        studio.record_element_lock(self.project, element_id, decision)
+        self.assertNotEqual(before, manifest.read_bytes())
+        report = studio.sync_elements(self.project)
+        self.assertEqual(report["locked"], [f"LOCKED_{element_id}_v03.png"])
+        self.assertEqual(self.locked_files(), [f"LOCKED_{element_id}_v03.png"])
+        self.assertEqual(
+            decision["upstream_sha256"][str(lineage.relative_to(self.project))],
+            sha(lineage.read_bytes()),
+        )
+        self.assertNotIn(str(manifest.relative_to(self.project)), decision["upstream_sha256"])
+
+    def test_changed_visual_reference_upstream_blocks_asset_and_decision_writes(self):
+        element_id = "s01-sh010-visual-reference"
+        names = self.add_element(element_id)
+        for field in (
+            "mode", "source-frame", "brief", "refs", "roles", "prompt",
+            "params", "model-operation-transport-schema", "upstream-selection",
+        ):
+            with self.subTest(field=field):
+                upstream = self.project / f"elements/{element_id}/{field}_v01.md"
+                upstream.write_text("approved fixture\n")
+                decision = self.decision(
+                    element_id, names[2], decision_id=f"visual-{field}"
+                )
+                decision["upstream_sha256"] = {
+                    str(upstream.relative_to(self.project)): sha(upstream.read_bytes())
+                }
+                upstream.write_text("changed fixture\n")
+                before = {
+                    str(path.relative_to(self.project)): path.read_bytes()
+                    for path in self.project.rglob("*")
+                    if path.is_file() and path.name != ".selection.lock"
+                }
+                with self.assertRaises((studio.StudioError, ValueError)):
+                    studio.record_element_lock(self.project, element_id, decision)
+                after = {
+                    str(path.relative_to(self.project)): path.read_bytes()
+                    for path in self.project.rglob("*")
+                    if path.is_file() and path.name != ".selection.lock"
+                }
+                self.assertEqual(before, after)
+                self.assertEqual(self.locked_files(), [])
+
     def test_page_and_index_show_locked_and_other_samples_without_a_script(self):
         names = self.add_element()
         studio.record_element_lock(

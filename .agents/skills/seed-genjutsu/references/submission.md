@@ -17,6 +17,17 @@ then additional selected views; verify the entire simultaneous combination.
 Only supported tool fields apply, not assumed first_frame/mask or raw API flags.
 Explicit off retains the direct-view submission with no image stage.
 
+Enabled restyle/motion transfer follows [visual-reference preparation](visual-reference.md):
+precheck frame plus optional supplied refs (including frame-only synthesis)
+and original video plus supplied refs plus one generated still before assets.
+Register/persist/QA/select the still first, using actual frame Image1 then
+supplied Image2+. Rebind video to original Video1, supplied Image1..N and
+selected generated ImageN+1 (Image1 if none); never attach the raw frame.
+Fresh prompt/selection hashes and a separate registered video request precede
+full-source Draft and unchanged-input promotion. Unknown support or failed/
+unselected still keeps video pending. Explicit off, words-only or
+no-image-generation skips still prep, never merely an absent user image.
+
 Apply [execution](execution.md) authorization and review modes first.
 Persist the exact prompt snapshot and prepared operation in `task_ids.json`
 through `prepare_request.py --register` before submission. Bind applicable

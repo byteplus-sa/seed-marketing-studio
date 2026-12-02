@@ -99,13 +99,14 @@ preserve list so they neither vanish nor migrate onto the new garment.
 
 ## Character swap
 
-Resolve [scene-image policy](scene-image.md) first. Only this class is
-default-on. Prompt-only returns the [still prompt](scene-image.md#still-prompt)
+Resolve [scene-image policy](scene-image.md) first. Only this swap class uses
+this default-on character recipe. Prompt-only returns the [still prompt](scene-image.md#still-prompt)
 and the downstream block below with `@Image2: PENDING selected scene still`;
 production announces necessary preparation within existing authorization,
 selects the actual still and rebinds before video registration.
-Explicit no-image limits or image-pin conflicts require resolution, not a
-silent off recipe. Other classes and modes remain unchanged.
+Explicit off, words-only/no-image-generation wins; image-pin conflicts require
+resolution, not silent fallback. Other swap classes and VFX remain unchanged;
+restyle/motion transfer uses its separate visual-reference adapter.
 
 ### Scene image on (default)
 

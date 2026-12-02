@@ -3,7 +3,14 @@
 Follow the [entrypoint](../SKILL.md) scope. This guide prepares a prompt
 package; only explicitly authorized production continues to
 [execution](execution.md). Preservation and full-medium coverage are QA
-targets, not guarantees. Words-only restyles need no additional image.
+targets, not guarantees. Explicit words-only restyles need no additional image.
+
+Use default-on [visual preparation](visual-reference.md) unless explicit off,
+words-only or no-image-generation wins. Missing user images are not opt-out.
+On uses actual source-frame Image1 plus optional supplied Image2+ for Seedream
+5.5; downstream original Video1, supplied Image1..N, selected still ImageN+1
+(Image1 with none). Precheck both complete operations before dependent assets.
+Prompt-only returns two prompts with a pending still; analysis no image prompt.
 
 Restyle redraws every frame in a new medium. The same people do the same things
 in the same place with the same camera; only the way the world is rendered
@@ -33,6 +40,8 @@ Input:
   generated frames, each hashed).
 - Optional identity anchors: selected views of recurring
   characters, designed in the target style.
+- Effective `scene_image: on|off`; on adds the selected generated visual
+  reference, not a mandatory supplied style/environment upload.
 - Audio intent; native audio suffices unchanged, other routes need explicit scope.
 
 Output: a restyle package with ordered bindings, roles and hashes, the content
@@ -79,7 +88,8 @@ audio route, and the test-ladder rung.
   `omni_reference_task_type: edit`, `@Video 1` as editing master. Preserve source
   ratio, duration and content, and explicitly redraw subjects, props and
   background in the chosen medium. Bind only the selected references; a
-  words-only style block is valid.
+  words-only style block is valid on explicit opt-out. When on, append the
+  selected generated visual reference after supplied refs.
 - **Route B (alternative when supported): reference.** Use the current accepted
   task type with `@Video 1` as the authority for content, motion, timing and
   camera. Describe the content inventory and key events in the target medium.
@@ -98,12 +108,15 @@ Bind the selected source as `@Video 1` (see the
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)).
 When selected, bind the environment image, style images and identity anchors
 as supported `reference_image` roles after `@Video 1`; omit absent roles and
-number the actual bindings. Resolve the live tool schema, reference budget,
+number supplied images Image1..N, followed by selected still ImageN+1 when on.
+The raw source frame stays upstream; the still never owns motion or first-frame
+authority. Resolve the live tool schema, reference budget,
 model ID and supported parameters before writing the package.
 
 ### Environment image
 
-Use an environment image when the user supplies or requests one, or when the
+This optional supplied environment plate is separate from default-on full-scene
+visual preparation. Use an environment image when the user supplies or requests one, or when the
 current source or reviewed failure gives a concrete reason to propose one.
 It is an optional control for how the same place is rendered, not permission
 to move the scene or replace its geometry.
@@ -122,7 +135,7 @@ to move the scene or replace its geometry.
 the background. Do not claim words cannot restyle backgrounds, generate an
 unrequested image, or reduce the scope to subject-only. If a current result
 misses the requested medium, describe that failure specifically and offer a
-controlled wording or supported-route revision; an image remains optional.
+controlled wording or supported-route revision; explicit opt-out remains binding.
 Review the actual draft before making claims about another style or resolution.
 
 ## Procedure
@@ -136,8 +149,12 @@ Review the actual draft before making claims about another style or resolution.
    Include an environment image only when selected for this case
    (see Environment image).
 5. **Anchors.** For recurring characters, select medium-matched views.
+   For enabled visual preparation, precheck both complete combinations, reuse
+   or register/persist/inspect/select the still under the common lifecycle.
+   Keep the same people/place/layout; supplied style refs define only medium.
 6. **Prompt.** Assemble the route template in
-   [restyle grammar](restyle-grammar.md).
+   [restyle grammar](restyle-grammar.md); rebind selected still after supplied
+   refs and freshly review/register the video only after selection.
 7. **Package** for prompt-review and submission by the caller.
 8. **QA and audio.** Run [restyle QA](restyle-qa.md) and inspect
    actual audio and sync. Audio edits require explicit scope.
@@ -162,6 +179,8 @@ in the
 - [ ] Request changes the medium and keeps the place; cast or element changes
       routed elsewhere
 - [ ] Source inspected and hashed
+- [ ] Effective visual-prep choice honored; enabled still selected with complete
+      lineage and both capability gates, explicit off/words-only direct recipe
 - [ ] Source bound as `@Video 1`; audio preserved with capability-verified handling
 - [ ] Content inventory covers every subject, key prop, cut and text surface
 - [ ] Whole-frame medium covers the background; any environment image is

@@ -93,7 +93,7 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
             with self.subTest(mode=mode):
                 self.assertIn(f"(references/{mode}.md)", text)
                 self.assertTrue((BUNDLE / f"references/{mode}.md").is_file())
-        self.assertEqual(len(list((BUNDLE / "references").glob("*.md"))), 30)
+        self.assertEqual(len(list((BUNDLE / "references").glob("*.md"))), 31)
         self.assertTrue((BUNDLE / "references/scene-image.md").is_file())
 
     def test_analysis_and_prompt_only_do_not_acquire_execution_side_effects(self):
@@ -149,7 +149,7 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
         self.assertTrue(any(identifier.startswith("vfx-edit-") for identifier in cases))
         self.assertTrue(all(
             any(identifier.startswith(mode + "-") for mode in MODES)
-            or cases[identifier].get("category") == "scene-image"
+            or cases[identifier].get("category") in {"scene-image", "visual-reference"}
             for identifier in cases
         ))
 

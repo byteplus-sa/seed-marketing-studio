@@ -5,10 +5,21 @@ package; only explicitly authorized production continues to
 [execution](execution.md). Motion and timing correspondence require actual
 output inspection, not a guarantee from prompt wording.
 
+Use default-on [visual preparation](visual-reference.md): actual full source
+frame Image1, optional supplied Image2+ with declared identity/scene/style
+roles, then Seedream 5.5. Original video remains motion/camera/timing authority;
+downstream supplied refs Image1..N precede selected still ImageN+1 (Image1 if
+none). Explicit off, words-only or no-image-generation wins; no upload is not
+an opt-out. Precheck both complete operations, including frame-only synthesis,
+before dependent assets. Prompt-only returns two prompts/pending still;
+analysis no image prompt. Character scene-image order does not apply here.
+
 Motion Transfer rebuilds everything a viewer sees and keeps only how it moves.
 The source clip supplies body motion, pose sequence, screen positions, camera
-path, framing changes, hard cuts and timing. Locked reference images supply the
-new cast, wardrobe, products, location and style.
+path, framing changes, hard cuts and timing. Selected supplied refs and the
+approved brief supply the new cast, wardrobe, products, location and style.
+No supplied images is valid when the approved brief unambiguously defines the
+targets; do not invent ambiguous identity, anatomy, wardrobe, canon or brand facts.
 
 ## Boundary
 
@@ -35,7 +46,9 @@ Input:
   agent's own inspection of the source (see
   [multi-subject mapping](multi-subject-mapping.md)). Use a subject
   map only when its `status` is `ready`; open ambiguities block prompt writing.
-- Approved target elements with hashes. Use selected character views or the approved character sheet. Products, props and locations use approved sheets or downloads.
+- Approved target brief and any supplied selected elements with hashes and
+  declared roles. Use selected views/sheets or authorized downloads only when
+  supplied or needed; missing imagery alone does not require sheet creation.
 - The requested style (a named preset or free text) and audio intent.
 
 Output: a recast prompt package containing the ordered `@Video`/`@Image`
@@ -97,19 +110,22 @@ full-duration native Draft before supported promotion by `draft_task_id`.
 
 ## Hard rules
 
-1. **Every visible source subject gets a disposition**: mapped to a reference,
+1. **Every visible source subject gets a disposition**: mapped to a selected target,
    removed, or kept as a background extra. Never write "replace everyone" or
    any wording that leaves the model to guess who becomes whom.
-2. **References come only from approved elements** (Seedream sheets or
-   authorized downloads) with current SHA-256. Keep the selected sheet or views unchanged.
+2. **References come only from approved elements or supplied selected inputs**
+   with current SHA-256. Keep views unchanged; a text-defined target must be
+   approved and unambiguous. The visual still is not canon or motion authority.
 3. **Bind character views in request order.** Use the provider's supported image
    reference role for each selected subject. Brands and products follow
    [element identification](../../../contracts/element-identification.md).
 4. **Rejections are diagnosed, not routed around**, per the contract's
    [rejection rule](../../../contracts/video-to-video-inputs.md#provider-rejections).
-5. **Stay within recommended reference ranges**: 1–8 distinct subjects in R2V,
-   1–5 reference images in edit mode, source under 20 s for edit. Above those,
-   warn the user that stability drops and propose splitting into shots.
+5. **Verify the full reference budget**: include every supplied image and the
+   generated still. Historical 1–8 subject/1–5 edit-image recommendations are
+   heuristics, not current hard limits or evidence for this combination.
+   Current model/operation/transport/schema evidence owns limits; any split
+   needs scope approval, never automatic trimming or dropped references.
 6. **No baked text.** Keep generated footage free of captions, taglines, CTAs,
    end cards and legible signage copy; add text in post.
 7. **Preserve audio scope.** Native generated audio is sufficient unchanged;
@@ -122,10 +138,17 @@ full-duration native Draft before supported promotion by `draft_task_id`.
    2.5 generation sets explicit `resolution: "480p"` and boolean `draft: true`
    in both modes. Resolve schema or transport conflicts without dropping the
    flag. Each rung is a separate reviewed request.
+9. **Target anatomy and wardrobe beat donor silhouette.** Preserve overall
+   camera distance, placement, motion intent, contacts and occlusions while
+   adapting joints and outline to the target. Never deform anatomy to match
+   donor proportions. Replaced identities, accessories and scenery never leak
+   back; explicit source-outfit locks apply only to the named mapped subject.
 
 ## Mode selection
 
-The default route binds target views as images and the source as a motion reference. Evaluate multi-subject, location-image and moving-camera
+The default route binds supplied targets then the selected generated still as
+images and the original source as a motion reference. Explicit off uses direct
+supplied refs or the approved text-defined targets. Evaluate multi-subject, location-image and moving-camera
 cases in the full-duration native Draft and record the result. Do not infer
 route verification from another run or require an extra partial probe.
 
@@ -139,13 +162,13 @@ route verification from another run or require an extra partial probe.
   Offer an unselected source-preserving edit route or a specifically approved
   derivative after checking current requirements; never silently switch routes.
   Measure returned picture and audio; mux only for an explicit attachment request.
-- **Fallback plan B: full-frame edit.** If the output keeps the source's
-  people, clothing or location, switch to the edit task type the live tool
+- **Alternative plan B: full-frame edit.** If the output keeps the source's
+  replaced people, clothing or location, propose the edit task type the live tool
   accepts for Seedance 2.5 and write the edit variant in
   [recast grammar](recast-grammar.md#plan-b-full-frame-edit-variant).
-  Its scope sentence is "replace all subjects and the environment", always
-  followed by the per-subject mapping. Edit mode locks duration and aspect
-  ratio to the source and prefers 1–5 reference images.
+  Its scope sentence names the approved replacements and per-subject mapping,
+  not changes to kept elements. A route change requires selection and fresh
+  complete prechecks/reviews. Edit locks and limits require current evidence.
 - An explicit `reference` task type is a needs-based alternative only when
   recorded capability evidence confirms it and the caller authorizes that
   additional test. Do not mandate a second test before plan B.
@@ -162,15 +185,19 @@ parameters; do not assume a `seed` parameter exists. Check the extension operati
 3. **Source analysis.** Load the subject map, or inspect the source yourself.
    Build the disposition table and per-cut presence.
    Read [multi-subject mapping](multi-subject-mapping.md).
-4. **Reference budget.** Count distinct subjects, views and total images; warn
-   or split per rule 5.
+4. **Reference budget and visual prep.** Count distinct subjects, all supplied
+   views and the selected generated still per rule 5. When enabled, precheck
+   both complete combinations before assets, then reuse or register/generate/
+   persist/QA/select through the scoped adapter. Target anatomy/wardrobe wins;
+   resolve contact conflicts and all mappings before image/video prompts.
 5. **Prompt.** Assemble the template in
    [recast grammar](recast-grammar.md). Add guards from
    [guards and failures](guards-and-failures.md), a look from
    [style presets](style-presets.md), and the requested audio intent
    from [audio and lip-sync](audio-and-lipsync.md).
 6. **Package.** Return bindings, dispositions, prompt, route, parameters and
-   ladder rung to the caller for prompt-review and submission.
+   ladder rung; on includes two prompt blocks with pending selected still in
+   prompt-only. Production rebinds video only after actual still selection.
 7. **QA after generation.** Apply the QA checks in
    [guards and failures](guards-and-failures.md), preserve the
    soundtrack without hiding timing mismatches, and run the lip-sync checks when
@@ -213,7 +240,8 @@ bundle or route per retry.
 - [ ] Every visible source subject and swappable object has a disposition
 - [ ] Each mapped subject has an observable descriptor (position, clothing, action)
 - [ ] References approved, hashed, ordered and bound in supported roles
-- [ ] Reference count within recommended range, or warning and split proposed
+- [ ] Full combination verified with supplied refs plus selected still when on;
+      off/words-only/no-image-generation honored without an image stage
 - [ ] Motion Authority names what `@Video 1` supplies and excludes its appearance
 - [ ] Guards: exact people count, wardrobe only from references, residual originals
 - [ ] Style block present; no overlay text, captions or legible signage requested

@@ -601,6 +601,55 @@ class PrepareRequestTests(unittest.TestCase):
         self.assertEqual(tasks, [dry["request"]])
         self.assertEqual(tasks[0]["schema_version"], 2)
 
+    def test_visual_reference_changed_lineage_blocks_dependent_registration(self) -> None:
+        self.record_selection()
+        lineage = self.root / "elements/hero/lineage_v01.json"
+        snapshot = {
+            "mode": "restyle",
+            "source/frame": {"source": "fixture", "frame": "fixture", "pts": "47/24"},
+            "brief": "approved watercolor same-place brief",
+            "refs": [],
+            "roles": ["scene-appearance"],
+            "prompt": "fixture still prompt",
+            "params": {"size": "fixture-supported"},
+            "model/operation/transport/schema": [
+                "dola-seedream-5-5-261028", "generate", "fixture", "fixture-v1",
+            ],
+            "output hash/selection": "fixture-upstream-selection",
+        }
+        lineage.write_text(json.dumps(snapshot))
+        decision_path = self.root / "decisions/hero-select.json"
+        old_decision_hash = sha(decision_path.read_bytes())
+        decision = json.loads(decision_path.read_text())
+        decision["upstream_sha256"] = {
+            str(lineage.relative_to(self.root)): sha(lineage.read_bytes())
+        }
+        decision_path.write_text(json.dumps(decision))
+        manifest = self.root / "elements/hero/character.md"
+        manifest.write_text(manifest.read_text().replace(
+            old_decision_hash, sha(decision_path.read_bytes())
+        ))
+        (self.root / "showcase.json").unlink()
+        (self.root / "index.html").unlink()
+        (self.root / "studio").mkdir()
+        code, dry = self.run_cli(self.v2_argv())
+        self.assertEqual(code, 0, dry)
+        self.write_review(dry["request_sha256"])
+        original = lineage.read_bytes()
+        for field in snapshot:
+            with self.subTest(field=field):
+                changed = dict(snapshot, **{field: "changed fixture"})
+                lineage.write_text(json.dumps(changed))
+                code, result = self.run_cli(self.register_argv())
+                self.assertEqual(code, 1, result)
+                self.assertIn(
+                    "approval.upstream_hash",
+                    [finding["rule_id"] for finding in result["findings"]],
+                )
+                self.assertFalse((self.root / "requests").exists())
+                self.assertFalse((self.root / "task_ids.json").exists())
+                lineage.write_bytes(original)
+
     def register_argv(self) -> list[str]:
         return self.v2_argv(
             "--write",

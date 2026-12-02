@@ -6,12 +6,10 @@ This guide applies only to explicitly authorized production or recovery.
 Analysis-only and prompt-only require no upload, generation, production state,
 task registration or Studio initialization.
 
-End-to-end pipeline for producing a Seedance VFX shot from a source clip
-(default Seedance 2.5; preserve exact model pins and verify every operation).
-Combine the selected internal mode guide's prompt package with the
-`ark-mcp` tools (task submission, polling, download) to produce a saved,
-manifested asset following the workspace's `projects/<project>/` directory
-conventions. The single entrypoint owns orchestration.
+Produce a saved, manifested source transformation with the selected mode's
+prompt package and `ark-mcp` submission, polling and download tools under
+`projects/<project>/`. Default Seedance 2.5; preserve exact model pins and verify
+every operation. The single entrypoint owns orchestration.
 
 Resume the project's HyperFrames Studio project before the run. Keep the source
 clip, exact prompt, references, before/after outputs, comparison render, QA,
@@ -41,7 +39,7 @@ Do **not** use this skill when the user only wants to:
 - write a VFX prompt without submitting (see [vfx-edit guide](vfx-edit.md))
 - generate text-to-video or image-to-video (see `seedance-prompt` for any selected exact model)
 - generate standalone images or audio (use Seedream / Seed Audio skills).
-  Necessary character-swap scene preparation is the internal exception below,
+  Necessary scoped scene/visual preparation is the internal exception below,
   not permission for unrelated image generation.
 
 
@@ -58,54 +56,48 @@ Resolve inputs and preflight below first. Read submission before any provider ca
 Read only the mode-specific resources needed for the request. Reference paths
 mentioned in prose are relative to this skill directory unless a link says otherwise.
 
-- [Submission](submission.md) — Step 3 — Submit via MCP; Step 4 — Poll for completion.
-- [Delivery And Manifest](delivery-and-manifest.md) — Step 5 — Download and save the asset; Step 6 — Write the shot.md manifest; Step 7 — Verify the prepared standalone prompt file; Step 8 — Report results.
-- [Shot Chaining](shot-chaining.md) — Shot chaining workflow.
-- [Recast And Variants](recast-and-variants.md) — route selection (VFX edit, Object Swap, Motion Transfer, Restyle), source-audio preservation, shared subject map, batch variant rows, parallel execution, cost preview, source input roles, and recast QA. Read before prompt writing for any swap, recast, or multi-variant request.
-- [Character Scene Image](scene-image.md) — default-on character-class swap
-  preparation; announce the still within existing authorized scope, precheck
-  both operations, reuse or register/generate/persist/QA/select the scene,
-  then rebind the dependent video. Explicit off and other modes skip this branch.
+- [Submission](submission.md): Steps 3-4, MCP submission and polling.
+- [Delivery And Manifest](delivery-and-manifest.md): Steps 5-8, local persistence, manifest, prepared prompt verification and reporting.
+- [Shot Chaining](shot-chaining.md): requested multi-shot continuation.
+- [Recast And Variants](recast-and-variants.md): routes, source/audio authority, subject maps, batch rows, concurrency, cost preview and QA; read before swap/recast/variant prompt writing.
+- [Character Scene Image](scene-image.md): default-on character swaps, fixed input order, both prechecks and scoped still lifecycle before video rebinding.
+- [Visual Reference](visual-reference.md): default-on restyle/motion transfer, actual full-frame Image1 then optional supplied Image2+; selected still follows supplied video refs. Explicit off/words-only skips prep.
 
 ## Orchestration boundary
 
-The entrypoint sequences prompt writing, review,
-registration, submission, persistence and QA under the workspace production
-policy, and needs generation authorization for every paid step. Internal mode
-guides do not invoke this skill recursively. Missing inputs stop the run; a
-technical success sets `review`, never approval.
+The entrypoint sequences prompt writing, review, registration, submission, persistence and QA under production policy;
+every paid step needs generation authorization. Internal mode guides do not invoke this skill recursively.
+Missing inputs stop the run; technical success sets `review`, never approval.
 
-Read `review_mode` and `approval_mode` independently. Default review uses
-minimal preflight and applicable required evidence; strict uses complete
-hash-bound prompt review inline unless sub-agent review was explicitly requested.
-Freeze the exact prompt, source and ordered current reference hashes; register
-through `prepare_request.py --register` with the documented arguments before
-submission. Any supplied failing, stale or incomplete review blocks in either mode.
-Native Draft-first applies to exact legacy bindings; other models follow their
-verified operation profile. Creative selection never authorizes source timing
-adaptation, extra probes or a broader audio edit.
+Read `review_mode` and `approval_mode` independently. Default uses minimal preflight and applicable required evidence.
+Strict uses complete hash-bound prompt review inline unless sub-agent review was explicitly requested.
+Freeze the exact prompt, source and ordered current reference hashes; register through
+`prepare_request.py --register` with documented arguments before submission. Any supplied failing, stale or incomplete review blocks either mode.
+Native Draft-first applies to exact legacy bindings; other models follow their verified operation profile.
+Creative selection never authorizes source timing adaptation, extra probes or a broader audio edit.
 
-### Character scene preparation before video
+### Scoped still preparation before video
 
-Execute [scene image](scene-image.md#production-and-selection) before the video
-steps only for enabled character swaps. Default-on adds necessary preparation
-when existing production scope covers it, not a new per-stage or financial
-approval. Explicit no-image limits and conflicting image pins stay unresolved
-until clarified. Precheck Seedream's two-image operation and the original video
-plus **all** images (identity, scene, additional views) before dependent assets.
-Use supported source-ratio, opaque 2K-scale settings, not hardcoded raw API flags.
+Before video, execute [scene image](scene-image.md#production-and-selection) for
+enabled character swaps or [visual reference](visual-reference.md#scope-and-lifecycle)
+for restyle/motion transfer; keep mode-specific orders separate. Default-on uses
+existing production scope, without new per-stage/financial approval. Explicit
+off, words-only/no-image-generation wins; resolve image-pin conflicts.
+Precheck Seedream's complete operation (including visual frame-only synthesis)
+and original video plus **all** images before assets. Use supported source-ratio,
+opaque 2K-scale settings, not hardcoded raw API flags.
 
-Register the still in the same project registry before image submission and
-save every output locally with provenance. Read review/approval modes
-independently; actual QA and hash-bound selection precede dependent use.
-Reuse matching selected scenes, otherwise failed/unselected candidates keep
-video pending. Rebuild video prompt, ordered hashes and selections after scene
-selection; separately register that request before a full-source native Draft.
-Promotion retains unchanged creative inputs; changed bindings need another
-Draft. Preserve target anatomy differences, contact anchors, unrelated content,
+Register the still in the same project registry before submission; save every
+output locally with provenance. Independent review/approval modes, actual QA
+and hash-bound selection precede use. Reuse matching selected scenes;
+failed/unselected candidates keep video pending. After selection, rebuild video
+prompt, ordered hashes and selections; separately register before full-source
+native Draft. Promotion keeps creative inputs unchanged; changed bindings need
+another Draft. Preserve target anatomy differences, contact anchors, unrelated content,
 literal copy/claims and original audio under the focused guide.
-No uploads, extraction, image prompts or production state are added to
-analysis-only; prompt-only returns the two blocks with a pending scene slot.
+Analysis-only adds no uploads, extraction, image prompts or production state.
+Prompt-only returns two blocks/pending scene when on. Other swap classes/VFX
+retain their direct recipes.
 
 ## Prerequisites
 
@@ -119,44 +111,52 @@ analysis-only; prompt-only returns the two blocks with a pending scene slot.
 ```mermaid
 flowchart TD
     IN[Inputs: source clip, change description, project context] --> SCENE
-    SCENE{Enabled character swap?} -->|No| PROMPT
+    SCENE{"Enabled character swap, restyle or motion transfer?"} -->|Off or other class/VFX| PROMPT
     SCENE -->|Yes| BOTH[Precheck image and full video combination]
     BOTH --> SUPPORTED{"Both operations supported?"}
     SUPPORTED -->|Unsupported or unknown| BLOCKED["Stop before dependent assets; resolve without downgrade or omission"]
     SUPPORTED -->|Yes| STILL[Reuse selected scene or register and generate within scope]
-    STILL --> AVAILABLE{"Matching selected scene or persisted candidate available?"}
+    STILL --> ACCEPTANCE{"Submission accepted?"}
+    ACCEPTANCE -->|Unknown| RECOVER["Reconcile existing operation; never duplicate"]
+    ACCEPTANCE -->|Known task or reused still| AVAILABLE
+    AVAILABLE{"Matching selected scene or persisted candidate available?"}
     AVAILABLE -->|Failed or unavailable| SCENEPENDING["Keep video pending; preserve candidates and task history"]
     AVAILABLE -->|Yes| SELECT["Inspect actual scene; validate or record selection"]
     SELECT --> SELECTED{"QA passing and current hash-bound scene selected?"}
     SELECTED -->|Failed or unselected| SCENEPENDING
     SELECTED -->|Yes| REBIND[Rebind video prompt and ordered selected references]
-    REBIND --> PROMPT
+    REBIND --> FRESH{"Current mode, source/frame, brief, refs, roles and selected output?"}
+    FRESH -->|Changed| INVALID["Invalidate dependent reviews/requests/promotion; new lineage and selected Draft"]
+    INVALID --> BOTH
+    FRESH -->|Yes| PROMPT
     PROMPT[1. Write prompt from the selected mode guide] --> VALIDATE
     VALIDATE[2. Validate inputs and references] --> PREPARE
     PREPARE[Persist exact prompt and reviewed request] --> SUBMIT
     SUBMIT[3. Submit via resolved model and operation tool] --> POLL
     POLL[4. Poll via gen_task_get until terminal] --> CHECK
+    SUBMIT -->|Unknown acceptance| RECOVER
     CHECK{status?} -->|succeeded| SAVE
     CHECK -->|failed/cancelled/expired| ERROR[Report error + retry guidance]
     SAVE[5. Download asset to scene shot directory] --> MANIFEST
+    SAVE -->|Download failed| RETRIEVE["Retry same artifact retrieval, not generation"]
+    RETRIEVE --> SAVE
     MANIFEST[6. Write shot.md manifest] --> PROMPTFILE
     PROMPTFILE[7. Verify prepared prompt hash] --> REPORT
-    REPORT[8. Report cost, latency, paths, last-frame]
+    REPORT[8. Report cost, latency, paths, last-frame] --> QA["Actual full-source QA and mode-authorized selection"]
+    QA -->|Failed, missing perception or unselected| PENDING["Keep final pending"]
+    QA -->|Selected with unchanged inputs| FINAL["Supported Draft promotion or separately registered ordinary final"]
+    FINAL --> FINALQA["Reinspect actual final; sync and pass existing stage gates"]
 ```
 
-Route selection precedes Step 1. A VFX edit takes its prompt from
-[vfx-edit guide](vfx-edit.md) and an Object Swap from [object-swap guide](object-swap.md); both
-submit as an edit. A Motion Transfer recast takes its prompt from
-[motion-recast guide](motion-recast.md) and submits on the motion reference route
-or its full-frame edit fallback. A Restyle takes its prompt from
-[restyle guide](restyle.md) and submits on its edit route (reference route as the alternative). Object Swap, Motion
-Transfer and Restyle preserve source audio scope with verified operation support.
-Native generated audio is sufficient unchanged; no mute, extraction or mux is required,
-and Object Swap and Motion Transfer first run [source-analysis guide](source-analysis.md) once per
-source. Batch variants repeat Steps 1–8
-per variant row, with full-source profile-supported preview, optional explicitly
-authorized probes that do not replace source timing or audio tails, a side-by-side
-against the source, and a Studio frame per row. This orchestrator owns that
+Route selection precedes Step 1: [VFX](vfx-edit.md) and [Object Swap](object-swap.md)
+submit as edits; [Motion Transfer](motion-recast.md) uses motion reference or its
+full-frame edit alternative; [Restyle](restyle.md) uses edit or reference.
+Object Swap, Motion Transfer and Restyle preserve source audio scope with verified
+support. Native audio suffices unchanged; no mute, extraction or mux is required.
+Object Swap/Motion Transfer first run [source-analysis guide](source-analysis.md) once
+per source. Batch rows repeat Steps 1-8 with full-source profile-supported preview,
+optional explicitly authorized probes that never replace source timing/audio
+tails, source side-by-side and a Studio frame per row. This orchestrator owns
 sequencing; see [Recast And Variants](recast-and-variants.md).
 
 ## Before/after demo recipe (turnkey)
@@ -256,7 +256,10 @@ Before submitting, verify:
    leak into the video and output-copyright rejections rise.
    Enabled character swaps require a selected generated scene at @Image2, not
    the stage-one source frame or a pending slot. Additional views start at
-   @Image3; count all inputs and recheck both operation profiles.
+   @Image3; count all inputs and recheck both operation profiles. Enabled
+   restyle/motion transfer follows [visual binding](visual-reference.md#downstream-binding):
+   supplied refs Image1..N, generated still ImageN+1 (Image1 if none), never
+   the raw frame; complete capability and selection evidence precedes video.
 3. **Source role** — use the selected clip in the supported video role.
 4. **Prompt is complete** — use the selected model/operation checklist.
    Apply 2.5 edit-goal grammar to 2.5 edits and legacy heading rules only to
@@ -318,7 +321,7 @@ Before declaring a VFX shot complete, verify:
       complete hash-bound review in strict. Use 2.5 edit-goal grammar for 2.5
       edits and legacy headings only for a supported selected 2.0 branch.
 - [ ] **Supported model/mode/resolution** — face/detail fidelity included in QA
-- [ ] **Enabled character scene** — matching selected scene reused or separately
+- [ ] **Enabled scoped still** — matching selected scene/visual reference reused or separately
       registered, persisted and selected; video rebound after selection
 - [ ] **Final audio re-checked** — a promoted final's audio is not byte-identical
       to the draft's

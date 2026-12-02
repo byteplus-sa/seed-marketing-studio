@@ -3,6 +3,14 @@
 Focused reference for [restyle guide](restyle.md). Read [the entrypoint](../SKILL.md)
 for routing and caller responsibilities.
 
+For enabled [visual preparation](visual-reference.md), inspect the actual
+selected still against the source frame and supplied role-specific refs before
+video. Check same people/place/layout, whole-frame medium and identity cues;
+style refs must not import subjects or scenery. Verify lineage, output hash,
+selection, frame-first image order and supplied-then-generated video order.
+Failed/unselected/missing perception keeps video pending; changed bindings
+invalidate reviews, requests and Draft promotion. Off/words-only has no still QA.
+
 - [Picture checks](#picture-checks)
 - [Audio checks](#audio-checks)
 - [Failures and repairs](#failures-and-repairs)
@@ -20,8 +28,8 @@ Record each item as pass, fail or not applicable.
 - **Content kept.** Subject count, screen positions, actions, key props and set
   layout match the content inventory.
 - **Identity cues.** Each person keeps hair shape, wardrobe colours and
-  silhouette on every appearance; anchored characters match their Virtual
-  Portrait.
+  silhouette on every appearance; anchors reinforce the selected source
+  subject, without mandatory portrait registration.
 - **Motion and timing.** Poses at each beat, contacts, camera path and cut times
   match the source. Stepped styles still hit beat poses.
 - **No lettering.** No generated text, logos or signage copy; source text

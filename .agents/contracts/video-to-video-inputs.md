@@ -26,7 +26,32 @@ it, honor explicit no-image limits and add no new per-stage/financial approval.
 Prompt-only returns two blocks/pending scene; analysis writes no image prompt.
 Image registration, persistence, actual QA and mode-authorized selection
 precede video rebinding/registration, native Draft and unchanged-input promotion.
-Other swap classes/modes remain unchanged.
+Other swap classes and VFX remain unchanged.
+
+## Restyle And Motion Transfer Visual Preparation
+
+Default-on [visual-reference preparation](../skills/seed-genjutsu/references/visual-reference.md)
+uses actual full source-frame Image1 and optional supplied Image2+ with declared
+style/identity/scene roles for Seedream 5.5. Absent choice is `scene_image: on`;
+explicit off, words-only/no-image-generation wins. Missing user images is not
+opt-out: approved brief defines targets, without invented ambiguous canon/brand
+facts. Character's identity-first recipe/order remains separate.
+
+Precheck both complete combinations before dependent assets, including frame-only
+synthesis and original video plus all supplied refs and selected generated still.
+Downstream supplied refs Image1..N precede selected generated ImageN+1 (Image1
+if none); the raw source frame is not added. Original video owns motion, camera,
+contacts, cuts and timing, never the still. Restyle keeps same people/place/layout
+and style refs only medium; recast has explicit mappings, target anatomy/wardrobe
+over donor silhouette, coherent contacts and no replaced donor identity/scenery.
+
+Existing authorization, independent review/approval, registry, persistence,
+actual QA/selection and immutable upstream lineage apply to both stages.
+No first_frame/master/mask/motion substitution, SAM/ACR prechecks or audio mux
+is added. Marketing facts, campaign pins, disclosure, native human signoff,
+access and preferences remain independent. Prompt-only returns two blocks with
+pending still when on; analysis no image prompt. Unknown support stays pending
+without downgrade; explicit image/video pins and history remain authoritative.
 
 ## Template Factory Direct Uploads
 

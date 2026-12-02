@@ -3,6 +3,15 @@
 Focused reference for [motion-recast guide](motion-recast.md). Read [the entrypoint](../SKILL.md)
 for mode selection, gates and caller responsibilities.
 
+Apply default-on [visual preparation](visual-reference.md). Image stage uses
+actual full-frame Image1, then optional supplied refs Image2+ by declared role.
+Video keeps original Video1, supplied Image1..N, then selected still ImageN+1
+(Image1 if none). Include the adapter's generated-role block in either route;
+prompt-only has two blocks with pending still, production waits for selection.
+Explicit off, words-only/no-image-generation uses direct templates with no
+still. A missing supplied image is not off: approved text-defined targets
+replace missing reference clauses, never invented identity/canon/brand facts.
+
 - [Authority split](#authority-split)
 - [Core template](#core-template)
 - [Mapping syntax](#mapping-syntax)
@@ -19,6 +28,7 @@ State authority by attribute. Each input owns only what is listed for it.
 | Character `@Image N` | Identity, hair, build, wardrobe shown on that view | Pose, background, panel layout, lighting of the sheet |
 | Product or prop `@Image N` | Shape, materials, color, markings | Hands, table, background |
 | Location `@Image N` | Layout, materials, light direction, time of day | People or vehicles in the image |
+| Selected generated `@Image N+1` when on | Approved mapped-target scene appearance | First-frame, editing master, mask, motion, camera or timing authority |
 | Text | Style, guards, dispositions, end states | Motion already defined by `@Video 1` |
 
 Inherit, do not restate. The source already defines the motion, so describe
@@ -50,6 +60,10 @@ materials, and markings.
 
 [Guards]
 Each new character wears only the outfit in their reference.
+Target anatomy and wardrobe win over donor silhouette and outfit, unless
+the brief explicitly locks source clothing for that named subject.
+Adapt joints and outline to target proportions; retain overall camera distance,
+contact anchors and coherent occlusions without stretching limbs.
 Exactly <N> people appear in every shot; <per-cut presence if it varies>.
 <Name 1> and <Name 2> keep their own faces and outfits through every turn,
 crossing, and cut.
@@ -68,7 +82,9 @@ Rules for the blocks:
 - **Motion Authority** always lists both what the video supplies and that its
   appearance is excluded. This is the one necessary exclusion in every recast.
 - **Subject Mapping** has one line per disposition, in the order subjects first
-  appear. Group multiple views of one subject on one line.
+  appear. Group multiple views of one subject on one line. For text-defined
+  targets, name approved identity/anatomy/wardrobe and scene choices instead of
+  inventing an image binding. State precisely which source content is kept.
 - **Guards** hold observable counts and ownership, not a list of fears. Pick
   from the guard catalog only for risks present in this source.
 - **Style** never contradicts the location or character references. If the
@@ -103,14 +119,17 @@ image maps to which dancer.
 
 ## Plan B: full-frame edit variant
 
-Use this only if the verification probe shows R2V keeps source appearance. Edit
+Propose this only when the current reviewed output shows R2V keeps replaced
+source appearance; an additional probe is not required. After an explicit
+route choice, recheck both complete combinations and rebind/review/register. Edit
 mode treats `@Video 1` as the editing master, locks duration and aspect ratio
 to the source, and prefers 1–5 reference images.
 
 ```text
 [Edit Goal]
-Edit @Video 1. Replace all subjects and the environment across the entire
-video, following the subject mapping below. Keep the motion and camera.
+Edit @Video 1. Replace <approved mapped subjects, objects and environment>
+across the entire video, following the subject mapping below.
+Keep the motion, camera and <explicitly kept elements>.
 
 [Source Video Role]
 @Video 1 is the sole editing master for body motion, pose sequence, screen
@@ -125,8 +144,9 @@ text.
 <same guard lines as the core template>
 
 [Edit Scope]
-Replace every person's face, hair, build, and clothing as mapped, every mapped
-object, and the whole location. The entire video contains exactly <N> people.
+Replace each mapped person's face, hair, build and clothing, each mapped object,
+and <approved location replacement>. Preserve explicitly kept elements.
+The entire video contains exactly <N> people with the stated per-cut presence.
 
 [Timeline Inheritance]
 Each new character inherits every appearance, movement, occlusion, and exit of
@@ -139,12 +159,15 @@ the source subject mapped to them, including timing, path, and speed changes.
 <Requested sound intent; preserve native audio without a finishing pass.>
 ```
 
-The scope sentence "replace all subjects and the environment" is never used
-alone; the mapping lines still give every subject its disposition.
+Whole-frame replacement wording is valid only when the approved mapping replaces
+all subjects and scenery; otherwise name only approved replacements.
 
 ## Worked example: two dancers, new cast, new location
 
-Hypothetical example; no result evidence is attached.
+Historical direct-reference/off hypothetical example; no result evidence is
+attached. Its parameter payload is not current capability or probe authorization.
+Enabled new requests add the selected still after its five supplied refs and
+precheck all six images with the original video.
 
 Source: 8.0 s, 9:16, 30 fps, one continuous shot with a slow push-in and a
 half orbit to the right at about 0:05. Two dancers on a concrete parking-garage

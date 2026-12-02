@@ -63,7 +63,10 @@ by editing the input or switching providers. See [Template Factory Direct Upload
    For storyboard-only work, check board inputs instead of requiring video access.
    A direct adaptation whose only change is one character uses
    `seed-genjutsu`'s [default-on scene preparation](../seed-genjutsu/references/scene-image.md).
-   Explicit off wins; other classes/modes and inspiration/storyboard paths are
+   Restyle/motion-transfer direct adaptations use default-on frame-first
+   [visual preparation](../seed-genjutsu/references/visual-reference.md).
+   Explicit off, words-only/no-image-generation wins; missing supplied imagery
+   is not opt-out. Other swap classes/VFX and inspiration/storyboard paths stay
    unchanged. Precheck the image operation and original video plus all images,
    including the selected scene and extra views, before dependent assets.
    Preserve explicit image pins and honor no-image limits; announce necessary
@@ -82,6 +85,15 @@ by editing the input or switching providers. See [Template Factory Direct Upload
    and policy, then rebind the video prompt and ordered current hashes.
    Prompt-only returns still/video blocks and a pending scene slot; analysis-only
    writes no image prompt. Never bind the stage-one source frame as @Image2.
+   For enabled restyle/motion transfer, actual full-frame Image1 then optional
+   supplied Image2+ with declared roles feeds Seedream 5.5; downstream supplied
+   refs Image1..N then selected generated ImageN+1 (Image1 if none), never raw
+   frame. Precheck frame-only synthesis when no images are supplied; the approved
+   brief defines targets without invented ambiguous identity/canon/brand facts.
+   Keep original motion/camera/timing authority and mode-specific appearance
+   boundaries; reuse registry and immutable upstream selections, not the still's
+   mutable manifest as its own upstream hash. Changed bindings invalidate reviews,
+   requests and Draft promotion. Character recipe/order remains unchanged.
 4. **Prepare the selected mode.**
    - **Direct video reference.** Preserve the source master. Persist and select
      the original or approved derivative with its source span, source and
@@ -104,7 +116,7 @@ by editing the input or switching providers. See [Template Factory Direct Upload
      in this mode. Boards, panels, grids, crops, animatics and board-derived
      regenerations remain planning-only, never conditioning inputs.
 5. **Generate the authorized take.** Compose with `seedance-prompt`, or
-   `seed-genjutsu` for the scoped character-swap branch above, describing
+   `seed-genjutsu` for the scoped character/restyle/motion branches above, describing
    the change, preserved decisions and what each ordered input controls.
    Preserve requested timing and explicitly requested coherent choreography.
    Camera simplicity is a planning heuristic, not a move cap; resolve conflicting

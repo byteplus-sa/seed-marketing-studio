@@ -3,6 +3,14 @@
 Focused reference for [restyle guide](restyle.md). Read [the entrypoint](../SKILL.md) for
 routing, rules and caller responsibilities.
 
+Apply [visual preparation](visual-reference.md) before assembling these video
+templates when `scene_image: on` (absent default). Return still/video blocks
+with a pending ImageN+1 in prompt-only; production rebinds only after selection.
+Supplied refs are Image1..N; append the generated still as ImageN+1, Image1 if
+none. Stage-one actual frame Image1 is never downstream. Explicit off,
+words-only/no-image-generation uses these direct templates without a still.
+Include the adapter's generated-role block in either enabled route.
+
 - [Authority split](#authority-split)
 - [Route A: full-frame edit](#route-a-full-frame-edit)
 - [Route B: reference](#route-b-reference)
@@ -19,6 +27,7 @@ routing, rules and caller responsibilities.
 | Optional environment `@Image N` | How the same place looks in the target medium: surface, palette and texture | People, a different place, changed geometry or props the shot lacks |
 | Style `@Image N` | Medium, palette, line quality, texture, light quality | Subjects, layout, characters, text |
 | Identity anchor `@Image N` | One character's design in the target medium | Pose, background, lighting of the sheet |
+| Selected generated `@Image N+1` when on | Same-content full-scene rendering hypothesis | First-frame, master, mask, motion, camera, timeline authority |
 | Text | The style block, content inventory, guards | Motion already in `@Video 1` |
 
 Describe content only as an inventory that pins who and what must survive.
@@ -125,8 +134,9 @@ foreground; <background extras>. No lettering appears anywhere.
 
 ## A different place, only when requested
 
-When the user explicitly asks for a different location, add this block. Use it
-only on request, never to restyle the background of the same scene:
+When the user explicitly asks for a different location, route to the applicable
+location swap or motion recast. This historical block is not a same-place
+restyle instruction and must not broaden the current mode:
 
 ```text
 [Location Change]
@@ -154,7 +164,9 @@ new location is modelled <medium>.
 Restyle keeps identity as shapes and colours. For a recurring character that
 must look the same across takes:
 
-1. Design the character in the target medium with Seedream and approve it.
+1. Use a supplied selected same-identity design in the target medium when
+   available. Creating another anchor requires its own necessary authorized
+   scope; missing imagery does not mandate a new character sheet.
 2. Select the approved views for the reference roles accepted by the chosen route, per the
    [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 3. Bind it after the style images and map it to the source subject by
@@ -164,7 +176,7 @@ A single-take restyle without recurring characters needs no anchors.
 
 ## Hypothetical example: product demo to claymation
 
-Constructed prompt-only example; no generated result or measured improvement
+Constructed explicit words-only/off prompt-only example; no generated result or measured improvement
 is claimed. Assume an authorized six-second tabletop demo: a hand opens one
 plain storage case, places a cable inside and closes it. A shelf and lamp are
 visible behind the table. The camera moves slowly right. The brief asks for

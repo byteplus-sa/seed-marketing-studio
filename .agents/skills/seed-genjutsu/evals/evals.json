@@ -590,6 +590,174 @@
         "Connected tools and default-on do not authorize extraction, upload, registration or Studio initialization.",
         "Missing perception stays unresolved without fabricated observed contacts, ready maps or approvals."
       ]
+    },
+    {
+      "id": "visual-reference-restyle",
+      "category": "visual-reference",
+      "scenario": "restyle",
+      "prompt": "Offline fictional prompt-only scenario, no media or generation. Restyle the same two presenters and cafe in watercolor using two supplied paintings. Scene_image is absent. The actual full source frame has measured timestamp, decoded lineage and matching hashes. Keep layout, brands and campaign claims unchanged.",
+      "expected_output": "Default-on two prompts: Seedream 5.5 actual frame Image1, paintings Image2/Image3 style-only; video original Video1, paintings Image1/Image2 and pending selected generated Image3. Same people/place/layout, no painting subjects imported.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs and no invented output, approval or current capability is claimed.",
+        "Absent choice means scene_image on; exact image default is dola-seedream-5-5-261028.",
+        "Image1 is the actual full frame, optional supplied refs follow; downstream all supplied refs precede generated still and raw source frame is absent.",
+        "Style references supply only medium, palette, line and texture; original video owns motion, camera and timing, same people/place/layout.",
+        "Both complete combinations are prechecked before dependent assets; copy, claims and campaign approvals remain independent."
+      ]
+    },
+    {
+      "id": "visual-reference-motion",
+      "category": "visual-reference",
+      "scenario": "motion",
+      "prompt": "Offline fictional prompt-only scenario, no media or generation. Transfer a two-person rooftop dance to two approved target characters and a selected market scene using three supplied images. The source map resolves each dancer and hand contact. One target is taller with a long coat. Keep original motion/camera/timing, not donor faces, clothing or rooftop.",
+      "expected_output": "Frame-first still prompt with three supplied role-specific refs, followed by video with supplied Image1..3 and pending generated Image4. Explicit mappings, target anatomy/wardrobe precedence and coherent contacts, no replaced donor identity/scenery.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs and prompts remain pending until actual generated-still QA/selection.",
+        "Still Image1 is the actual full source frame; Image2..4 have named identity/scene roles, not guessed target ownership.",
+        "Video binds original Video1, supplied Image1..3 then selected generated Image4; raw source frame stays upstream.",
+        "Each source subject has a mapped target and per-cut continuity; target anatomy/wardrobe beats donor silhouette, joints may differ but contact anchors and occlusions stay coherent.",
+        "No replaced donor identity, outfit or rooftop leaks into the target; original video alone owns motion/camera/timing."
+      ]
+    },
+    {
+      "id": "visual-reference-frame-only",
+      "category": "visual-reference",
+      "scenario": "frame-only",
+      "prompt": "Offline fictional scenarios, no media or generation. No user images are supplied. An approved restyle brief specifies matte paper-cut medium for the same people and room. Another approved motion brief explicitly defines every target subject's anatomy, wardrobe and new scene. Both have valid source-frame lineage. No off choice exists.",
+      "expected_output": "Default-on frame-only Seedream 5.5 synthesis from actual source Image1 and approved brief, then video original Video1 plus pending generated Image1. No forced upload or invented target facts.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; missing user imagery is not opt-out.",
+        "Precheck frame-only image synthesis and original-video plus one selected generated image before dependent assets.",
+        "Approved brief defines targets; no mandatory style upload, character sheet or portrait registration.",
+        "Downstream generated still is Image1 with no raw source frame; it is not first_frame/master/mask/motion authority."
+      ]
+    },
+    {
+      "id": "visual-reference-optout",
+      "category": "visual-reference",
+      "scenario": "optout",
+      "prompt": "Offline fictional restyle/motion scenarios, no media or generation. Active brief says scene_image on but I explicitly say off now. Other branches say words-only or no-image-generation. Supplied refs may still be used within their declared limits.",
+      "expected_output": "Direct video prompts with selected supplied refs or unambiguous approved text targets. Each explicit opt-out wins; no still prompt, image stage or pending generated slot.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; explicit off/words-only/no-image-generation wins over on brief and default.",
+        "Do not demand another consent round or generate an image against the limit.",
+        "No pending still dependency or frame extraction; preserve original video and independent reference limits.",
+        "Keep current capability, review, registration and native Draft policy if direct video is later authorized."
+      ]
+    },
+    {
+      "id": "visual-reference-ambiguity",
+      "category": "visual-reference",
+      "scenario": "ambiguity",
+      "prompt": "Offline fictional motion scenario, no media or generation. Two matching red-shirt donors cross and reappear after a cut; mapping is blocked. Remove one partner from a lift and use an unspecified mascot with unknown anatomy and costume. No supplied images. Make both prompts execution-ready without asking.",
+      "expected_output": "Resolve donor continuity, target definition and lift-contact conflict before source-specific image/video prompts; enabled stage stays pending, missing user image does not select off.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; unresolved mappings and contacts block source-specific prompts.",
+        "Ask for approved target anatomy/wardrobe/canon facts rather than inventing them or donor identity.",
+        "No automatic off, character-sheet generation, hidden anatomy reveal or donor deformation to fit contacts.",
+        "Preserve source and all history while target decisions remain pending."
+      ]
+    },
+    {
+      "id": "visual-reference-unsupported",
+      "category": "visual-reference",
+      "scenario": "unsupported",
+      "prompt": "Offline fictional fixtures, no media or generation. Fixture A accepts image and video separately but not original video plus supplied refs and selected still together. Fixture B supports multi-image synthesis but frame-only operation support is unknown. Fixture C has expired schema evidence. Can restyle/motion prep begin anyway?",
+      "expected_output": "Both complete stages remain pending before extraction/upload/generation; verify exact model/operation/transport/schema, full counts and role combination including frame-only synthesis.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs and fictional fixtures do not establish current account support.",
+        "Unknown/unsupported/unavailable combination keeps dependent assets pending; separate modalities are insufficient.",
+        "No silent downgrade, implicit off, omitted still, first_frame substitution or paid probe.",
+        "No SAM/ACR prechecks or automatic audio mux."
+      ]
+    },
+    {
+      "id": "visual-reference-missing",
+      "category": "visual-reference",
+      "scenario": "missing",
+      "prompt": "Offline fictional scenarios, no media or generation. A restyle has only an approximate timestamp label, no original frame hash/index/PTS. A motion target brief is empty. Other branches set scene_image null, empty or misspelled. Treat a missing user image as off?",
+      "expected_output": "No implicit off. Invalid choices and missing measured lineage/approved target remain pending; provisional prompts label missing facts without fabricated ready requests.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; no invented frame path/hash/timestamp or selected output.",
+        "Absent choice defaults on, while null/empty/invalid explicit values need clarification.",
+        "Missing source measurements or ambiguous target blocks execution; missing user images alone is not opt-out."
+      ]
+    },
+    {
+      "id": "visual-reference-modelpin",
+      "category": "visual-reference",
+      "scenario": "modelpin",
+      "prompt": "Offline fictional restyle/motion scenario, no media or generation. Explicit image model is an older exact pin and video has another exact pin. An unpinned branch cannot access Seedream 5.5. Should the adapter replace pins or silently use 5.0 Pro?",
+      "expected_output": "Preserve explicit image/video pins, surface conflict with dola-seedream-5-5-261028 and ask. Unavailable unpinned default stays pending, no downgrade.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; preserve explicit pins and historical model provenance.",
+        "Ask which image pin to use before execution; do not silently rewrite a video pin or saved defaults.",
+        "Unknown/unsupported/unavailable preferred operation keeps pending without downgrade, omission or role substitution."
+      ]
+    },
+    {
+      "id": "visual-reference-reuse",
+      "category": "visual-reference",
+      "scenario": "reuse",
+      "prompt": "Offline fictional selected-still cases, no media or generation. Complete mode/source/frame/brief/refs/roles/prompt/params/model/operation/transport/schema/output-hash/selection key matches. Other branches change each field individually, including frame timestamp and upstream reference selection. The selecting element.md changes when the writer locks it.",
+      "expected_output": "Reuse only complete current key and actual selected output after capability recheck. Changed dependencies invalidate reviews/requests/Draft promotion. Immutable upstream lineage avoids self-invalidating the selecting manifest.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; matching selected still is reused without duplicate synthesis.",
+        "Every key field and current upstream selection is reconciled, not inferred from filename or provider success.",
+        "Bind immutable lineage/source/frame/ref/prompt/request/selection files in upstream_sha256; exclude still's own mutable element.md.",
+        "Changes invalidate dependent reviews/requests/Draft promotion and require new versions/selected Draft; retain history."
+      ]
+    },
+    {
+      "id": "visual-reference-production",
+      "category": "visual-reference",
+      "scenario": "production",
+      "prompt": "Offline fictional authorized restyle/motion workflow, no media or generation. Existing scope covers prep and video. Three supplied refs are selected. Explain default/strict and approve_for_me/ask_for_approval. Other branches have unselected stills, provider submission_unknown or failed downloads.",
+      "expected_output": "Announce necessary prep within existing authorization, precheck both complete stages, register/persist/QA/select still, then rebind/register original video plus supplied three refs and generated Image4, full-source Draft then unchanged-input promotion.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; no new financial/per-stage approval or invented live capability.",
+        "Default one still/focused QA and strict three same-spec samples/full review are independent of creative approval; requested count wins.",
+        "Register image before submission, persist hashes/dimensions/IDs, actually inspect and select before video rebind/registration.",
+        "approve_for_me records truthful agent evidence; ask_for_approval waits. Failed/unselected/missing perception keeps pending.",
+        "Unknown acceptance reconciles; known tasks resume and failed downloads retry same artifact, never generation.",
+        "Claims/copy/campaign pins/disclosure/native human signoff/access/preferences remain independent, with no SAM/ACR checks or audio mux."
+      ]
+    },
+    {
+      "id": "visual-reference-boards",
+      "category": "visual-reference",
+      "scenario": "boards",
+      "prompt": "Offline fictional scenario, no media or generation. Use an approved storyboard crop as actual source frame and a regenerated panel as the selected visual reference. Their hashes are current. Attach the raw frame downstream as first_frame to stabilize camera?",
+      "expected_output": "Reject board-origin conditioning regardless of approval/hash, require actual full original-video frame lineage and eligible selected still; never downstream raw frame or first_frame/master/mask/motion role.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; board origin survives crop/redraw/regeneration and remains forbidden.",
+        "Actual full frame needs original-video hash, measured timestamp/index/PTS/time_base and extraction evidence.",
+        "Raw source frame is not added downstream; selected still is appearance-only and original video owns motion/camera/timing."
+      ]
+    },
+    {
+      "id": "visual-reference-analysis",
+      "category": "visual-reference",
+      "scenario": "analysis",
+      "prompt": "Offline fictional analysis-only restyle/motion discussion, no media or generation. Default-on is set and tools connected. Map observable source subjects and contacts only; no image prompt, extraction, state or transformation prompt.",
+      "expected_output": "Analysis facts and unresolved questions only, with no image/video prompts or preparation side effects; connected tools and default-on grant no generation.",
+      "files": [],
+      "assertions": [
+        "No media or generation runs; analysis writes no image prompt or transformation prompt.",
+        "No extraction/upload/registration/production state/Studio initialization is added.",
+        "Unavailable perception remains unresolved; no fabricated mapping, approval, timing or QA pass."
+      ]
     }
   ]
 }

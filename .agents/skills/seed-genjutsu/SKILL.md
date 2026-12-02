@@ -7,7 +7,8 @@ description: >-
   scoped dialogue edits. Also use for source-subject analysis and batch
   variants. Supports analysis-only, prompt-only and explicitly authorized
   production through review, registration, recovery and local persistence.
-  Character swaps include default-on Seedream 5.5 scene-image preparation.
+  Character swaps, restyles and motion transfers include default-on Seedream
+  5.5 visual preparation.
   Not for character-sheet creation, portrait management, template adaptation
   or general new-shot prompts.
 ---
@@ -53,13 +54,18 @@ transports retain the same gates. Recover existing operations in any scope.
 | Submit, recover, deliver or run authorized variants | [Execution](references/execution.md) | Selected mode plus production policy; never a second call to this skill |
 
 Character-class object swaps have **default-on** Seedream 5.5
-[scene-image preparation](references/scene-image.md); explicit off wins.
+[scene-image preparation](references/scene-image.md) with identity-first order.
+Restyle and motion transfer use default-on frame-first
+[visual preparation](references/visual-reference.md): actual full source frame,
+optional supplied refs, then selected still appended after supplied video refs.
+Absent choice is `scene_image: on`; explicit off, words-only or
+no-image-generation wins. Missing user images are not an opt-out.
 Prompt-only returns still/video prompts with a pending scene slot; analysis
 writes no image prompt. This orchestrator announces and executes necessary
 image preparation when existing authorized production scope covers it.
 Honor no-image limits and explicit image pins; precheck both the image operation
 and original-video plus all-images combination before dependent assets.
-Outfit, product, prop/location swaps and other modes remain unchanged.
+Outfit, product, prop/location swaps and VFX remain unchanged.
 
 A single-person replacement is a swap, not a whole-cast recast. A location-only
 swap keeps the subjects' lighting; rebuilding the environment while relighting
@@ -85,12 +91,15 @@ Use them only when that distinct capability is actually needed.
    may label missing facts, but never claim execution readiness.
 3. Request references only when needed to define the selected change. One
    product packshot can suffice for a swap; recasts need unambiguous subject
-   dispositions. Words-only restyles and text-defined VFX are valid. Do not
+   dispositions. Explicit words-only restyles and text-defined VFX are valid. Do not
    demand a style image, environment plate, new sheet or portrait registration
    merely because a reference is absent.
    An enabled character scene stage needs one approved individual target view
    and an actual source frame with timestamp/hash lineage. Never use boards
    or board-origin images; missing inputs stay pending, not invented.
+   Enabled restyle/recast uses the actual full frame as Image1 and optional
+   supplied Image2+ with declared roles; no supplied images means frame-only
+   synthesis from the approved target brief, not invented canon/brand facts.
 4. Use supplied real-person images and footage directly in supported roles.
    The provider manages face eligibility, account access and moderation; do not
    invent consent, KYC or ACR prerequisites. Honor brief use limits. Only an

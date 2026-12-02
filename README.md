@@ -342,7 +342,7 @@ The workspace ships **87 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **seed-genjutsu** | Analyze and transform footage; character swaps add default-on Seedream 5.5 scene preparation, with prompt-only handoff or authorized registered production and scene selection before video. |
+| **seed-genjutsu** | Analyze and transform footage; character swaps, restyles and motion transfers add default-on Seedream 5.5 preparation, with explicit opt-out, frame-first visual references for restyle/recast, and registered QA/selection before video. |
 | **seedance-restoration** | Write Seedance 2.5 video-to-video restoration prompts that remove film grain, noise, scratch lines, dust, and flicker from aged or archival footage while preserving the shot. |
 
 ### Avatars and spokespeople
