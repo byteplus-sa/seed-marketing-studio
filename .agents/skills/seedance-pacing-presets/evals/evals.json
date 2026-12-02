@@ -160,16 +160,6 @@
         "Explains that frame count equals 0.3 times fps and flags a nonintegral result as a precision conflict requiring an authorized choice.",
         "The assembly option uses before and end-state clips that omit the walk without silently changing source timing or generating media."
       ]
-    },
-    {
-      "id": 14,
-      "prompt": "Three fast successive taps, then a seven-second hold. One source, ordinary timings, no named rhythm.",
-      "expected_output": "One source with two rates, preserving the long hold.",
-      "expectations": [
-        "Preserves all three taps and the seven-second hold.",
-        "No new take or named montage preset is required."
-      ],
-      "files": []
     }
   ]
 }

@@ -4,7 +4,7 @@ import sys
 import unittest
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
-from threading import Event
+from threading import Event, Thread
 from unittest.mock import patch
 
 import test_request_validation as fixtures
@@ -111,6 +111,58 @@ class OperationStoreTests(unittest.TestCase):
                                                       1, provider))
         self.assertEqual(results, {"missing-input": "preflight_failed", "fixture-operation": "acknowledged"})
         self.assertEqual(calls, ["fixture-operation"])
+
+    def test_previously_cancelled_preflight_finishes_alongside_ready_peer(self):
+        self.check_queued_cancellation(already_cancelled=True)
+
+    def test_preflight_cancelled_while_dispatching_finishes_alongside_ready_peer(self):
+        self.check_queued_cancellation(already_cancelled=False)
+
+    def check_queued_cancellation(self, already_cancelled):
+        release_worker, worker_started = Event(), Event()
+
+        def hold_worker():
+            worker_started.set()
+            release_worker.wait(timeout=5)
+
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            executor.submit(hold_worker)
+            self.assertTrue(worker_started.wait(timeout=3))
+            queued = executor.submit(lambda: None)
+            if already_cancelled:
+                executor.shutdown(wait=False, cancel_futures=True)
+            ready = Future()
+            ready.set_result(None)
+            operation = "ready-peer"
+            operation_store.prepare_operation(
+                self.root, dict(self.request, asset_id=operation, operation_id=operation),
+                self.caps, self.review, [],
+            )
+            calls = []
+
+            def provider(name):
+                calls.append(name)
+                if not already_cancelled:
+                    executor.shutdown(wait=False, cancel_futures=True)
+                return f"task-{name}", "accepted"
+
+            result = Future()
+
+            def collect():
+                try:
+                    result.set_result(dict(operation_store.dispatch_ready(
+                        self.root, {queued: "queued", ready: operation}, 2, provider
+                    )))
+                except (OSError, ValueError) as error:
+                    result.set_exception(error)
+
+            Thread(target=collect, daemon=True).start()
+            try:
+                self.assertEqual(result.result(timeout=3),
+                                 {"queued": "preflight_failed", operation: "acknowledged"})
+                self.assertEqual(calls, [operation])
+            finally:
+                release_worker.set()
 
     def test_lost_acknowledgment_holds_for_reconciliation_and_cannot_submit_twice(self):
         ready = Future()

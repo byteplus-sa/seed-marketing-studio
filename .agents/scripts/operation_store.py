@@ -8,11 +8,12 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Iterator, Mapping
-from concurrent.futures import Future, as_completed
+from concurrent.futures import Future
 from contextlib import contextmanager
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
+from queue import SimpleQueue
 from typing import Any
 
 from ruamel.yaml.error import YAMLError
@@ -357,7 +358,11 @@ def dispatch_ready(
     """Submit independently registered operations in the order their preflights finish."""
     if type(max_in_flight) is not int or max_in_flight < 1:
         raise ValueError("max_in_flight must be a positive project allocation")
-    for completed in as_completed(preflights):
+    finished: SimpleQueue[Future[None]] = SimpleQueue()
+    for preflight in preflights:
+        preflight.add_done_callback(finished.put)
+    for _ in preflights:
+        completed = finished.get()
         operation_id = preflights[completed]
         if completed.cancelled() or completed.exception() is not None:
             yield operation_id, "preflight_failed"

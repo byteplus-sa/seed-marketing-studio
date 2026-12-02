@@ -52,9 +52,7 @@ controls for the exact model, operation, transport and schema revision.
 
 ## Formula
 
-4. **Subject + Action present.** The prompt contains at minimum a clear subject
-   and a primary action or event. These are the only grammar-required parts;
-   camera and light are craft-required for narrative shots (Shot plan items).
+4. **Subject and action.** Describe what the viewer should see or hear, including a sustained state when appropriate.
 
 5. **Flexible formula.** Subject + Action/Event, with relevant Scene/Environment,
    Visual Style, Camera Movement/Cut and Audio. Optional headings and slot order
@@ -138,11 +136,9 @@ change or turn to pass. Authorized source count and timing remain locked.
     holds and timing against the selected scene and performance plan.
     Neighbor contrast, uneven timing and turn emphasis are optional. Repeated
     framing, constant light and a no-turn scene pass when purposeful and
-    readable. A continuous take records its camera path or hold and named
-    lighting; no invented payoff is required.
+    readable. Preserve requested continuity in a single take.
 
-19. **Light sources declared (`shot.plan_bound`).** One set of declared sources
-    across the scene's cuts; a new source has a motivating event. A light that
+19. **Selected lighting (`shot.plan_bound`).** When lighting is directed, keep its sources consistent across cuts. A light that
     changes inside a shot is a timed cue on a declared source ("at 3.2 s the
     overhead lamp clicks off"); timed cues are honoured closely, vague ones
     drift. Silhouette may accompany speech when speaker attribution and the
@@ -152,10 +148,7 @@ change or turn to pass. Authorized source count and timing remain locked.
     pacing or energy axis appears on a named shot, or the scene records an
     override with its reason. `proposed` and `defaulted` axes may change freely.
 
-21. **Static locks carry a reason (`shot.plan_bound`).** "Locked-off" or "no
-    camera movement" appears with a recorded `static_reason`, not as
-    boilerplate. A `performance_hold` may recur when sustained attention serves
-    the approved scene; a `contrast_hold` follows a moving shot.
+21. **Sustained holds (`shot.plan_bound`).** Respect requested stillness and any existing hold reasons.
     Dialogue does not set a camera-energy ceiling. Check readability of the
     speaker, required lip-sync and listening at the planned speed and framing;
     flag obscured critical evidence, not motion amplitude alone.

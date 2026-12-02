@@ -262,7 +262,7 @@ retained native bindings have no skip-draft exception; keep approval authority s
 
 Required output: task registry entry, local media, exact prompt snapshot,
 provider metadata, actual media properties, cost fields, SHA-256, semantic QA
-including a comparison of the take against its shot plan, frame samples with
+including the observable event and any selected coverage, frame samples with
 top-left corner crops for leaked text, a speech-to-text diff for every locked
 line, and `review` status. When using drafts, resolution is raised only after the current pass is
 approved (final-candidate gate); a native Draft is promoted by its

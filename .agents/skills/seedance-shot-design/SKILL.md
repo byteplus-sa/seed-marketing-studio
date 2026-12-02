@@ -126,8 +126,7 @@ instead of changing timing, product demonstrations, copy or CTA.
    missing timing inputs rather than silently altering locks. Choose lengths
    for the beats; regular timing is valid, and a turn is optional under the
    selected scene framework.
-   One shot across a long clip needs a recorded one-take or
-   `static_reason`. Size dialogue shots from measured delivery or a
+   A single shot can span the entire clip. Size dialogue shots from measured delivery or a
    native-language-informed read with pauses. About 2.2 words/s is an English
    estimate, not a universal gate. Allow for onset (initially 0.5-1.5 s) and
    a final tail (initially at least 0.4 s), then verify actual delivery.
