@@ -5,7 +5,7 @@ description: Plan requested shot coverage, camera paths, spatial or lighting rel
 
 # Seedance Shot Design
 
-Start with the relationship the audience must see or hear. An ordinary shot can go directly to the prompt writer. For a coverage request, describe the framing, timing, movement, focus or light that makes that relationship legible. Intentional stillness can carry the whole scene. A held two-shot can show who listens and when they respond.
+Start with the relationship the audience must see or hear. An ordinary shot can go directly to `seedance-prompt` for the selected model. For a coverage request, describe the framing, timing, movement, focus or light that makes that relationship legible. Intentional stillness can carry the whole scene. A held two-shot can show who listens and when they respond.
 
 Preserve source framing, selected performance beats, product identity, exact copy, CTA, authorized source count and timing wherever locked. For a camera path, describe its subject, start, end and how it interacts with blocking. A move count is a planning heuristic. Keep requested choreography and surface incompatible directions. For a focus pull, name both sharp planes and inspect the take before proposing another technique.
 

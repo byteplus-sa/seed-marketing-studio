@@ -9,7 +9,7 @@ Write the timing the brief needs. A rush can become a long hold in the same take
 
 Preserve the source speed, locked duration, cut order, speech and approved audio master. For a progressive change, name the affected region as it crosses the boundary. Slowing is an optional repair for a demonstrated readability problem. Camera simplicity is a planning heuristic. Retain compatible requested choreography and surface conflicts with the timing.
 
-Treat in-clip timings as provisional. Verify provider duration support separately. For frame-accurate cuts, synchronization or omitted action, offer precise assembly within scope. Review the actual rhythm by watching and listening. The caller owns model controls and generation.
+Treat in-clip timings as provisional. Verify provider duration support separately. For frame-accurate cuts, synchronization or omitted action, offer precise assembly within scope. Review the actual rhythm by watching and listening. The caller can compose the timing with `seedance-prompt` for the selected model and owns generation.
 
 ## Named techniques
 
