@@ -23,7 +23,8 @@ whose feature is absent (no references → skip material mapping).
    the image's unowned content excluded ("Do not use its background/people").
    Exempt what the target class owns: a character reference owns its person, a
    location reference owns its background. Single-person sheets directed to
-   use the close-up panel only.
+   use the close-up panel only on the direct-view route. Enabled character
+   scene preparation requires an approved individual view, not a sheet/grid.
 4. `[Edit Scope]` states what changes and, for what must not change, a positive
    "exactly one <subject> — never a second or duplicated copy" guard.
 5. `[Content to Preserve]` lists identity/motion/timing/camera/lighting to keep.
@@ -87,6 +88,25 @@ audio changes. A visual swap does not require silence or post sound.
 
 19. **Video-to-video inputs.** Apply the shared items under
     [Video-to-video inputs](#video-to-video-inputs-swap-recast-restyle).
+
+For character-class swaps, apply [scene-image guidance](../../seed-genjutsu/references/scene-image.md)
+only when enabled (default-on; explicit off wins). Strict review checks both
+prompt blocks against exact stage bindings and current capabilities:
+Image1 approved individual character, Image2 actual frame with timestamp/hash
+lineage; downstream original @Video1 sole motion/camera/timeline authority,
+@Image1 identity and @Image2 selected generated scene appearance only.
+Count the scene and extra views after @Image2 together with every input.
+Target anatomy/clothing wins; uniform overall scale preserves placement/contact
+anchors without copying the silhouette or forcing identical joint/outline.
+Check source-ratio opaque 2K-scale intent through supported tool settings only,
+explicit image-pin conflict resolution, no board-origin inputs and no
+first_frame/mask/master substitution. Missing scene/capability/lineage/selection
+blocks execution, not provisional prompt-only writing; analysis has no image prompt.
+Verify image registration/persistence/actual QA/selection before video rebind.
+Existing production scope may cover preparation; do not demand extra per-stage
+or financial approval. Honor no-image limits and marketing copy/claims.
+Explicit off and non-character classes retain existing checks; this conditional
+strict checklist is not a mandatory default-mode prompt-review report.
 
 ---
 

@@ -8,6 +8,15 @@ mode selection and caller responsibilities.
 
 ## Step 3 — Submit via MCP
 
+Enabled character swaps must complete [scene-image production and selection](scene-image.md#production-and-selection)
+first: register the image operation before its own submission, persist and
+inspect the actual still, select under the approval mode, then rebind and
+register the video separately. The source frame is not the selected scene.
+Video inputs are original @Video1, identity @Image1, selected scene @Image2,
+then additional selected views; verify the entire simultaneous combination.
+Only supported tool fields apply, not assumed first_frame/mask or raw API flags.
+Explicit off retains the direct-view submission with no image stage.
+
 Apply [execution](execution.md) authorization and review modes first.
 Persist the exact prompt snapshot and prepared operation in `task_ids.json`
 through `prepare_request.py --register` before submission. Bind applicable

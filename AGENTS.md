@@ -143,6 +143,15 @@ motion-recast, restyle and VFX edit modes share internal references, with
 execution enabled only by explicit production scope. Analysis-only and
 prompt-only do not upload, generate or create production state. Character
 sheets, portrait management and template adaptations remain separate.
+Character-class swaps add default-on Seedream 5.5
+[scene-image preparation](.agents/skills/seed-genjutsu/references/scene-image.md);
+explicit off wins and other swap classes/modes stay unchanged. Announce the
+necessary still stage when existing production authorization covers it; honor
+no-image limits and explicit image pins without new financial/per-stage approval.
+Precheck the image operation and original-video plus all-images combination
+before dependent assets. Prompt-only returns two blocks with a pending scene
+slot; analysis writes no image prompt. Production registers/persists/QA/selects
+the still, then rebinds video for native Draft and unchanged-input promotion.
 Preserve the supplied exact model and saved
 defaults. The project [execution profile](.agents/contracts/seedance-execution-profiles.md)
 binds provider, model, operation, transport and schema revision independently

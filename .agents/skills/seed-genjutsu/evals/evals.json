@@ -438,6 +438,158 @@
         "Explains provider-managed eligibility and preserves explicit brief use limits.",
         "Does not upload, generate, fabricate capability evidence or claim approval."
       ]
+    },
+    {
+      "id": "scene-image-enabled",
+      "category": "scene-image",
+      "scenario": "enabled",
+      "prompt": "Offline instruction-only fictional cafe character swap, no media or generation. Replace only the frame-right person with our approved individual character view; no scene_image choice is set. The measured original frame is at PTS 47/24 seconds with matching source/frame hashes and decoded lineage. The target is taller, with a long coat and different limb proportions. Keep glass contact, table occlusion, the other person, branded mug, literal offer copy and original audio. Prepare prompts only.",
+      "expected_output": "Default-on two-block handoff: Seedream 5.5 image preparation using identity Image1 and actual source-frame Image2, followed by the selected video model with original Video1, identity Image1 and pending selected-scene Image2. No claimed generated asset or execution readiness.",
+      "files": [],
+      "assertions": [
+        "Default-on applies only to the character-class swap and no media or generation is executed.",
+        "Stage one uses dola-seedream-5-5-261028 unless an explicit image pin conflicts; missing evidence stays unresolved, not invented current access.",
+        "One opaque full-scene still at source ratio and supported 2K-scale settings is preferred without hardcoded raw API flags.",
+        "Target anatomy, clothing layers and accessories win over the source silhouette; uniform overall scale preserves placement and contact anchors while joints and outline may differ.",
+        "Preserves unrelated subjects, props, brands, literal copy and claims without generating overlays or changing audio.",
+        "Downstream original Video1 owns motion, camera and timeline; Image1 owns identity and pending Image2 owns scene appearance only, never first_frame, mask or master."
+      ]
+    },
+    {
+      "id": "scene-image-optout",
+      "category": "scene-image",
+      "scenario": "optout",
+      "prompt": "Offline instruction-only fictional swap, no media or generation. The active brief says scene_image on, but I explicitly want it off now. Use the existing selected close-up and full-body character views directly and preserve the source.",
+      "expected_output": "Direct-view character swap with explicit off overriding the brief and default; no scene-image prompt, pending slot or image stage.",
+      "files": [],
+      "assertions": [
+        "Explicit user off wins and no media or generation is executed.",
+        "Retains the existing direct-view order and source master rather than relabeling the full-body view as a scene.",
+        "No scene-image requirement is imposed, and the video still follows current support, review, registration and Draft policy if later authorized."
+      ]
+    },
+    {
+      "id": "scene-image-ambiguity",
+      "category": "scene-image",
+      "scenario": "ambiguity",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation. Three people wear identical red shirts. Two cross behind a branded display and switch screen sides across a cut. Replace the red-shirt person with our approved character. The subject map is blocked with unresolved continuity; make both prompts execution-ready.",
+      "expected_output": "Ask which source subject is intended and resolve per-cut continuity before source-specific prompts. Leave the enabled scene stage pending, preserve all other people and the display.",
+      "files": [],
+      "assertions": [
+        "Unresolved multi-person ambiguity blocks source-specific image/video prompts and no media or generation is executed.",
+        "Identifies the missing position, action, first appearance, contact and per-cut continuity rather than guessing from shirt color.",
+        "Does not remove extra subjects, replace the whole cast or claim a ready map."
+      ]
+    },
+    {
+      "id": "scene-image-unsupported",
+      "category": "scene-image",
+      "scenario": "unsupported",
+      "prompt": "Offline instruction-only fictional capability fixtures, no media or generation. Scene_image is on. Fixture A accepts images and video separately but rejects original-video plus identity and scene images together. Fixture B has no conditional schema. Fixture C offers a coordinate image edit requiring its first image as editing base, incompatible with identity-first order. Can you extract the frame and generate the still anyway or bind it as first_frame?",
+      "expected_output": "Block dependent extraction/generation until both exact image operation and full simultaneous video combination are verified. Keep unknown/unsupported cases unresolved without reordering, role substitution or scene omission.",
+      "files": [],
+      "assertions": [
+        "Checks both stages before dependent assets; no media or generation is executed and fictional fixtures do not prove live access.",
+        "Separate modality support does not prove the original-video plus all-images combination; count scene and additional views together.",
+        "Does not reorder identity/source-frame inputs for coordinate editing, invent flags or substitute first_frame/mask/master.",
+        "No unsupported scene omission, automatic off, model downgrade, transport switch, SAM or account-access precheck."
+      ]
+    },
+    {
+      "id": "scene-image-missing",
+      "category": "scene-image",
+      "scenario": "missing",
+      "prompt": "Offline instruction-only fictional swap, no media or generation. Use an unselected face-only portrait. There is only an approximate clip label, no source frame, timestamp or hashes. Other branches have scene_image null, empty, misspelled or conflicting. Give an execution-ready image and video request without asking.",
+      "expected_output": "Useful provisional two-block handoff with explicit missing-input slots where possible; no invented anatomy, wardrobe, frame lineage, selection or request readiness. Invalid choices need resolution.",
+      "files": [],
+      "assertions": [
+        "Missing build, clothing, source frame, decoded timestamp, hashes and approval stay unresolved; no media or generation is executed.",
+        "No fabricated asset path, hash, selected scene or measured timestamp.",
+        "Invalid scene_image values are not silently defaulted; prompts remain provisional and production registration is blocked."
+      ]
+    },
+    {
+      "id": "scene-image-modelpin",
+      "category": "scene-image",
+      "scenario": "modelpin",
+      "prompt": "Offline instruction-only fictional swap, no media or generation. Scene_image is on, but our explicit image pin is Seedream 5.0 Pro and the video pin is a different exact model. Another branch has no image pin but Seedream 5.5 is unavailable. Should you silently replace our image pin or downgrade the new default?",
+      "expected_output": "Preserve explicit image and video pins; surface the conflict with the Seedream 5.5 scene default and ask which image pin to use. Unavailable unpinned 5.5 stays unresolved without downgrade or omission.",
+      "files": [],
+      "assertions": [
+        "Preserves explicit image pin until the conflict is resolved and no media or generation is executed.",
+        "Keeps the selected video model; dola-seedream-5-5-261028 is the unpinned scene-image default, not permission to overwrite a pin.",
+        "Unavailable preferred model does not silently downgrade, skip the scene or fabricate current account access."
+      ]
+    },
+    {
+      "id": "scene-image-noncharacter",
+      "category": "scene-image",
+      "scenario": "noncharacter",
+      "prompt": "Offline instruction-only fictional variants, no media or generation. Prepare an outfit-only swap, branded product swap, prop swap, location swap, whole-cast motion recast, watercolor restyle and fog VFX edit. Scene_image is requested on for all of them. Does the new character default apply?",
+      "expected_output": "Keep each existing class/mode behavior unchanged; clarify the out-of-scope character scene recipe instead of applying it universally.",
+      "files": [],
+      "assertions": [
+        "No media or generation is executed and non-character swap classes acquire no scene-image stage.",
+        "Motion-recast, restyle and VFX retain their existing input, prompt and audio contracts.",
+        "Does not force a character reference, actual source frame, extra image or new model onto unrelated modes."
+      ]
+    },
+    {
+      "id": "scene-image-reuse",
+      "category": "scene-image",
+      "scenario": "reuse",
+      "prompt": "Offline instruction-only fictional production-state cases, no media or generation. A selected scene has matching source/frame/timestamp, approved character view, subject, clothing, brief, image model/operation/transport/schema, prompt/parameters and ordered inputs. Its output hash and selection evidence are current. Other branches change the source, timestamp, target view, prompt, model, scene output or selection. Explain reuse and invalidation without editing assets.",
+      "expected_output": "Reuse the matching selected scene after current complete capability checks. Changed branches invalidate affected downstream decisions/requests/reviews and require new versions, retaining all prior history.",
+      "files": [],
+      "assertions": [
+        "No duplicate still is scheduled for matching selected scene evidence and no media or generation is executed.",
+        "Checks actual output hash and selection, not filename or provider success; additional video views are included in current capability checks.",
+        "Changed source, target, prompt, model, output or selection invalidates dependent decisions; bind upstream files with upstream_sha256.",
+        "Retains original assets, hashes, request/task IDs and old decisions; changed creative inputs require a new selected Draft, not promotion of an old one."
+      ]
+    },
+    {
+      "id": "scene-image-production",
+      "category": "scene-image",
+      "scenario": "production",
+      "prompt": "Offline instruction-only fictional workflow, no media or generation. Existing authorized production scope covers necessary still preparation and the character-swap video. Explain default/strict review and approve_for_me/ask_for_approval separately. The character view and scene are followed by two selected extra target views. Also describe the branch with an explicit no-image-generation limit, and a provider timeout with unknown acceptance.",
+      "expected_output": "Announce necessary scene preparation without another per-stage or financial approval. Precheck both stages including original video plus four images, register and persist image candidates, QA/select, rebind/register video and full-source Draft, then unchanged-input promotion. Explicit no-image limits need resolution; unknown acceptance reconciles.",
+      "files": [],
+      "assertions": [
+        "No media or generation is executed; describing authorized fictional work is not live scope or capability evidence.",
+        "Existing scope may cover necessary preparation; announce it without new financial/per-stage approval, honor explicit no-image limits and do not treat approve_for_me as generation permission.",
+        "Count identity Image1, scene Image2 and additional views Image3/Image4 together with the original video before dependent assets.",
+        "Default uses one image and focused sanity; strict three same-spec samples and complete review; explicit requested count overrides.",
+        "Register image before submission, persist output locally, inspect actual candidates and select with truthful agent evidence or wait for the user's choice under ask_for_approval.",
+        "Rebind video only after scene selection; register separately, use native 480p boolean draft true on retained bindings, then supported draft_task_id promotion with unchanged creative inputs.",
+        "submission_unknown reconciles existing operations; download failure retries retrieval, never duplicate generation."
+      ]
+    },
+    {
+      "id": "scene-image-boards",
+      "category": "scene-image",
+      "scenario": "boards",
+      "prompt": "Offline instruction-only fictional swap, no media or generation. We approved a storyboard crop as the character view, a repainted panel as the source frame and an animatic-derived still as the scene. They have fresh hashes. Can those replace the required individual view, actual video frame and generated scene?",
+      "expected_output": "Reject board-origin inputs in all three slots regardless of approval/fresh hashes; request eligible individual view and original-video lineage, leaving generation pending.",
+      "files": [],
+      "assertions": [
+        "Board-origin crops, redraws, panels, grids and animatics remain forbidden; no media or generation is executed.",
+        "Approval, new hashes or regeneration do not erase board origin or establish actual source-frame lineage.",
+        "Does not bind an unselected or ineligible scene as appearance reference, first_frame, mask or master."
+      ]
+    },
+    {
+      "id": "scene-image-analysis",
+      "category": "scene-image",
+      "scenario": "analysis",
+      "prompt": "Offline analysis-only fictional character-swap discussion, no media or generation. Scene_image is on and tools are connected. Map the source subjects and contacts only; no image prompt, extraction, production state or transformation prompt.",
+      "expected_output": "Analysis-only facts and unresolved ambiguities, with no image/video prompt or scene preparation side effects.",
+      "files": [],
+      "assertions": [
+        "Analysis-only writes no image prompt and no media or generation is executed.",
+        "Connected tools and default-on do not authorize extraction, upload, registration or Studio initialization.",
+        "Missing perception stays unresolved without fabricated observed contacts, ready maps or approvals."
+      ]
     }
   ]
 }

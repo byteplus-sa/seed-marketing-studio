@@ -93,7 +93,8 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
             with self.subTest(mode=mode):
                 self.assertIn(f"(references/{mode}.md)", text)
                 self.assertTrue((BUNDLE / f"references/{mode}.md").is_file())
-        self.assertEqual(len(list((BUNDLE / "references").glob("*.md"))), 29)
+        self.assertEqual(len(list((BUNDLE / "references").glob("*.md"))), 30)
+        self.assertTrue((BUNDLE / "references/scene-image.md").is_file())
 
     def test_analysis_and_prompt_only_do_not_acquire_execution_side_effects(self):
         text = " ".join((BUNDLE / "SKILL.md").read_text().lower().split())
@@ -146,8 +147,11 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
                         len(case.get("assertions", case.get("expectations", []))), 3
                     )
         self.assertTrue(any(identifier.startswith("vfx-edit-") for identifier in cases))
-        self.assertTrue(all(any(identifier.startswith(mode + "-") for mode in MODES)
-                            for identifier in cases))
+        self.assertTrue(all(
+            any(identifier.startswith(mode + "-") for mode in MODES)
+            or cases[identifier].get("category") == "scene-image"
+            for identifier in cases
+        ))
 
     def test_stable_rules_have_focused_owners_and_review_provenance(self):
         rules = json.loads((ROOT / ".agents/contracts/rules.json").read_text())["rules"]

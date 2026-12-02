@@ -6,6 +6,28 @@ authorized execution modes.
 
 Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
 
+## Character Scene Preparation
+
+Character-class swaps have default-on [scene-image preparation](../skills/seed-genjutsu/references/scene-image.md);
+explicit off wins. Stage one uses approved individual character Image1 and
+actual unmodified source-frame Image2 with measured timestamp/hash lineage.
+Target anatomy/clothing wins over the source silhouette; uniform overall scale
+preserves camera distance, placement and contact anchors while joint/outline
+differences may remain. Stage two uses original @Video1 as motion/camera/timeline
+master, identity @Image1 and selected generated @Image2 as scene appearance only.
+Additional views follow @Image2 and count toward the full simultaneous limit.
+No board-origin images, first_frame/mask/master substitution or audio changes.
+
+Precheck both image operation and full video/all-images combination before
+dependent assets. Preserve explicit image pins for conflict resolution and
+use source-ratio opaque 2K-scale intent only through supported tool settings.
+Existing production authorization may cover necessary preparation; announce
+it, honor explicit no-image limits and add no new per-stage/financial approval.
+Prompt-only returns two blocks/pending scene; analysis writes no image prompt.
+Image registration, persistence, actual QA and mode-authorized selection
+precede video rebinding/registration, native Draft and unchanged-input promotion.
+Other swap classes/modes remain unchanged.
+
 ## Template Factory Direct Uploads
 
 Template Factory uses the selected source directly. Before creating dependent assets, check the full input combination, including media types, roles, counts, formats and durations. Keep an unsupported combination pending and preserve any use limits specified in the brief. The provider enforces account access and content policy at submission.

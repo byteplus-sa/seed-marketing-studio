@@ -7,6 +7,7 @@ description: >-
   scoped dialogue edits. Also use for source-subject analysis and batch
   variants. Supports analysis-only, prompt-only and explicitly authorized
   production through review, registration, recovery and local persistence.
+  Character swaps include default-on Seedream 5.5 scene-image preparation.
   Not for character-sheet creation, portrait management, template adaptation
   or general new-shot prompts.
 ---
@@ -51,6 +52,15 @@ transports retain the same gates. Recover existing operations in any scope.
 | Add effects, weather, relight, integrate elements or explicitly edit dialogue | [VFX edit](references/vfx-edit.md) | Only the declared region, time range or audio category may change |
 | Submit, recover, deliver or run authorized variants | [Execution](references/execution.md) | Selected mode plus production policy; never a second call to this skill |
 
+Character-class object swaps have **default-on** Seedream 5.5
+[scene-image preparation](references/scene-image.md); explicit off wins.
+Prompt-only returns still/video prompts with a pending scene slot; analysis
+writes no image prompt. This orchestrator announces and executes necessary
+image preparation when existing authorized production scope covers it.
+Honor no-image limits and explicit image pins; precheck both the image operation
+and original-video plus all-images combination before dependent assets.
+Outfit, product, prop/location swaps and other modes remain unchanged.
+
 A single-person replacement is a swap, not a whole-cast recast. A location-only
 swap keeps the subjects' lighting; rebuilding the environment while relighting
 them is VFX. A new cast in a new medium is a recast, not a same-cast restyle.
@@ -78,6 +88,9 @@ Use them only when that distinct capability is actually needed.
    dispositions. Words-only restyles and text-defined VFX are valid. Do not
    demand a style image, environment plate, new sheet or portrait registration
    merely because a reference is absent.
+   An enabled character scene stage needs one approved individual target view
+   and an actual source frame with timestamp/hash lineage. Never use boards
+   or board-origin images; missing inputs stay pending, not invented.
 4. Use supplied real-person images and footage directly in supported roles.
    The provider manages face eligibility, account access and moderation; do not
    invent consent, KYC or ACR prerequisites. Honor brief use limits. Only an

@@ -9,6 +9,15 @@ Object Swap changes **one named element** in existing footage and keeps the
 rest of the shot as filmed. `@Video 1` is the sole editing master; one or more
 reference images define only the target's appearance.
 
+For character-class swaps, load [scene-image preparation](scene-image.md):
+default-on, explicit off wins. Enabled uses an approved individual character
+view and an actual source frame with measured timestamp/hash lineage for
+Seedream 5.5, then binds the selected generated scene to appearance only.
+Announce necessary preparation when existing production scope covers it;
+honor explicit no-image limits, image pins and both capability gates.
+This is not authorization, a mask workflow or an editing-master replacement.
+Other classes/modes remain unchanged.
+
 ## Boundary
 
 | Need | Skill | What survives from the source |
@@ -32,7 +41,7 @@ that pattern.
 
 | Class | Target reference | Typical scope |
 | --- | --- | --- |
-| Character | Selected character views | One person replaced; others kept |
+| Character | Approved individual view plus selected scene image by default; direct views when off | One person replaced; others kept |
 | Outfit | Garment packshot, flat-lay or mannequin view | One garment on one person |
 | Product | Official or authorized packshot | One product, including grip and labels |
 | Prop or object | Prop sheet view | One object, including its path and contacts |
@@ -49,6 +58,8 @@ Input:
 - One approved target element with hashes. Use the selected character view or product reference per
   [element identification](../../../contracts/element-identification.md).
 - An optional `subject_map.json` with `status: ready`.
+- Character scene-image on: an actual source frame with measured timestamp,
+  source/frame hashes and decoded lineage; pending slots are writing-only.
 - Audio intent; native audio suffices unchanged, other routes need explicit scope.
 
 Output: a swap prompt package with ordered `@Video 1`/`@Image N` bindings,
@@ -60,9 +71,16 @@ parameters, the audio route, and the test-ladder rung.
 1. **State the five-part contract**: identification, object count, Timeline
    Inheritance, residual-original guard and preservation. Read
    [swap contract](swap-contract.md).
-2. **Bind the character view** to the selected image role and keep the source performance.
+2. **Bind the character view** to identity and keep the source performance.
+   Scene-image on binds the selected scene to scene appearance only. Target
+   body proportions/clothing win over source anatomy; uniform scale preserves
+   camera distance, placement and contact anchors without copying the silhouette.
 3. **Preserve audio scope** per the [video-to-video contract](../../../contracts/video-to-video-inputs.md#audio-scope). Native audio is sufficient unchanged.
-4. **Reference budget.** Use supported counts and retain the selected identity sheet or product views.
+4. **Reference budget.** Use supported counts and retain selected product views.
+   Enabled character order is identity @Image1, scene @Image2, then extra
+   individual views at @Image3 onward. Count all images and verify the full
+   simultaneous original-video combination before dependent assets.
+   Explicit off keeps the existing direct-view recipe.
 5. **No baked text.** A label printed on a product is part of the product;
    captions, taglines, CTAs and end cards are added in post.
 6. **Test ladder**: follow the workspace draft policy with currently supported
@@ -79,7 +97,8 @@ Seedance 2.5 edit, through `seedance_create_task`:
 
 - `videos`: the source as `@Video 1`, first in order (see the
   [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)).
-- `images`: target views as `reference_image`, in binding order.
+- `images`: supported appearance references in binding order; enabled character
+  swaps use identity then selected scene then additional individual views.
 - `omni_reference_task_type`: `edit`. Seedance 2.5 does not accept
   `edit_video`. Confirm the accepted value from current capability evidence for
   the case at hand.
@@ -105,11 +124,16 @@ media rather than treating a frame-count recipe as a guarantee.
    audio ([video-to-video inputs](../../../contracts/video-to-video-inputs.md)).
 3. **Facts.** Copy descriptors, counts and contact windows from the subject map,
    or inspect the source and record them. Uncertain facts stay open questions.
-4. **Target.** Confirm the approved element and hash.
+4. **Target.** Confirm the approved element and hash. Resolve character on/off
+   through [scene image](scene-image.md); reuse a matching selected scene or
+   prepare its still stage within existing scope. No selected scene means the
+   enabled video's slot remains pending, not silently omitted.
 5. **Prompt.** Fill the class template in
    [swap templates](swap-templates.md).
-6. **Package.** Return bindings, facts, prompt, parameters, audio route and rung
-   to the caller for prompt-review and submission.
+6. **Package.** Prompt-only returns both enabled prompt blocks and pending scene
+   slot. Production continues through this orchestrator's [execution](execution.md):
+   inspect/select the still, rebind/review/register video, then full-source Draft.
+   Analysis-only writes no transformation or image prompt.
 7. **QA and audio.** Run [swap QA](swap-qa.md) on the output and
    check actual audio and sync. Audio edits require explicit scope.
 
@@ -146,7 +170,10 @@ retry.
 - [ ] Contact and occlusion windows listed with approximate times
 - [ ] Preservation list names faces, accessories, hands, camera and lighting
 - [ ] Selected character target bound to the intended image role
+- [ ] Character scene-image choice resolved; enabled uses both capability
+      gates, lineage, actual scene QA/selection and separate image registration
 - [ ] Target reference states what to ignore in the image
-- [ ] Reference count fits the verified edit schema; an approved identity sheet remains intact.
+- [ ] Reference count includes scene and additional views; full combination
+      fits verified edit schema, with no board-origin input
 - [ ] Audio scope recorded
 - [ ] Ladder rung stated

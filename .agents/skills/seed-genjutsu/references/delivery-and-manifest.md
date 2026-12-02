@@ -40,6 +40,24 @@ projects/<project>/scenes/scene-NN/sNN_shNNN/sNN_shNNN_t01_v01_lastframe.png
 
 ## Step 6 — Write the shot.md manifest
 
+For enabled character swaps, retain the [scene-image lineage and decisions](scene-image.md#reuse-and-invalidation)
+in existing shot/element notes: effective on/off, named source subject,
+original video hash, full-frame path/hash and measured timestamp/index/PTS/
+time_base/extraction, target view hash/selection, clothing policy, image
+prompt/request/profile, image task/artifact IDs, scene-output hash and actual
+QA/selection evidence. The scene element remains appearance-only, not canon
+for motion or a new editing master. Preserve explicit pins and all history.
+
+The video request records original @Video1, identity @Image1, selected generated
+scene @Image2 and extra views at @Image3 onward with current hashes and manifest
+selection evidence. The stage-one source frame is not a downstream reference.
+Bind source/target/frame/prompt/request files and an immutable lineage snapshot
+in decision `upstream_sha256`, not the selecting manifest itself, so changes
+invalidate affected decisions without self-invalidating the writer; do not rewrite
+old records or treat provider success as approval. Persist images as well as
+videos locally, with actual dimensions/opacity, bytes, SHA-256 and separate
+estimated/confirmed costs. Explicit off has no scene dependency.
+
 Write the `shot.md` file in the shot directory with full YAML frontmatter for
 reproducibility:
 

@@ -777,12 +777,12 @@
     },
     "seed-genjutsu": {
       "kind": "orchestrator",
-      "description": "Orchestrator for transforming existing footage with Seedance: replace one character, outfit, product, prop or location; rebuild cast and world around source motion; restyle the same content; or add VFX, weather, relighting and scoped dialogue edits. Also use for source-subject analysis and batch variants. Supports analysis-only, prompt-only and explicitly authorized production through review, registration, recovery and local persistence. Not for character-sheet creation, portrait management, template adaptation or general new-shot prompts.",
-      "readme_summary": "Analyze and transform existing footage through object swap, motion recast, restyle or VFX modes; deliver prompts only or run explicitly authorized, reviewed and registered production.",
+      "description": "Orchestrator for transforming existing footage with Seedance: replace one character, outfit, product, prop or location; rebuild cast and world around source motion; restyle the same content; or add VFX, weather, relighting and scoped dialogue edits. Also use for source-subject analysis and batch variants. Supports analysis-only, prompt-only and explicitly authorized production through review, registration, recovery and local persistence. Character swaps include default-on Seedream 5.5 scene-image preparation. Not for character-sheet creation, portrait management, template adaptation or general new-shot prompts.",
+      "readme_summary": "Analyze and transform footage; character swaps add default-on Seedream 5.5 scene preparation, with prompt-only handoff or authorized registered production and scene selection before video.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
-      "overlay_notes": "Consolidated source transformation modes; preserves specialized reference content, stable rule IDs, source timing and audio scope, provider-managed direct inputs, campaign pins and independent review/approval modes."
+      "overlay_notes": "Consolidated source transformation modes; preserves specialized reference content, stable rule IDs, source timing and audio scope, provider-managed direct inputs, campaign pins and independent review/approval modes. Character swaps add default-on Seedream 5.5 scene preparation under existing authorization, complete two-stage capability checks and scene registration/persistence/selection before video rebinding; explicit off wins."
     }
   }
 }

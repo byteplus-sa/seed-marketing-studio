@@ -72,7 +72,7 @@ implicit. Slash-command discovery depends on the host agent.
 | CGI product worlds, material transitions and surreal commercials | `seedance-cgi-advertising` |
 | Viral effects and trend edits | `seedance-effects-studio`, `seedance-frame-break`, `reference-edit-rebuild` |
 | Adapting authorized footage, or an explicitly requested structure-only clone | `template-factory`; inspiration alone never authorizes source conditioning |
-| Product, outfit, talent or location swaps in existing footage | `seed-genjutsu` (object-swap; execution only when authorized) |
+| Product, outfit, talent or location swaps in existing footage | `seed-genjutsu` (object-swap; character scene preparation default-on, explicit off wins; execution only when authorized) |
 | Talent, cast or style variants of an approved take | `seed-genjutsu` (motion-recast or restyle) |
 | Spokesperson and avatar videos | `seedance-ai-avatar`, `seedance-avatar-news`, `omnihuman-prompt-20` |
 | Key visuals, posters, product sheets | `seedream-prompt`, `seedream-prop-asset`, `html-graphic-render` |
@@ -342,7 +342,7 @@ The workspace ships **87 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **seed-genjutsu** | Analyze and transform existing footage through object swap, motion recast, restyle or VFX modes; deliver prompts only or run explicitly authorized, reviewed and registered production. |
+| **seed-genjutsu** | Analyze and transform footage; character swaps add default-on Seedream 5.5 scene preparation, with prompt-only handoff or authorized registered production and scene selection before video. |
 | **seedance-restoration** | Write Seedance 2.5 video-to-video restoration prompts that remove film grain, noise, scratch lines, dust, and flicker from aged or archival footage while preserving the shot. |
 
 ### Avatars and spokespeople

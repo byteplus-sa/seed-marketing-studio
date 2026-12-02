@@ -9,6 +9,14 @@ for routing and caller responsibilities.
 
 ## Picture checks
 
+For enabled character swaps, first apply [scene-image QA and selection](scene-image.md#production-and-selection)
+to the actual still. Check target anatomy/clothing layers, uniform scale,
+source framing/placement, pose intent/contact anchors, occlusions, counts,
+lighting and untouched subjects/props/brands/literal copy/claims. Joint/outline
+differences are allowed; copying the source silhouette is not. Verify the selected
+scene hash/lineage and appearance-only @Image2 binding before video preflight;
+no first_frame/mask/master substitution. Explicit off has no scene requirement.
+
 Inspect the output side by side with the source, frame by frame around
 each contact window and cut. Record each item as pass, fail or not applicable.
 
@@ -28,7 +36,8 @@ each contact window and cut. Record each item as pass, fail or not applicable.
   surroundings' key direction, reflections and contact shadow.
 - **Character identity.** A swapped character matches the selected reference on
   every appearance, including profiles and after occlusions, and wears only the
-  referenced wardrobe.
+  referenced wardrobe (or the explicit keep-source-clothing exception). Enabled
+  scene conditioning cannot override target anatomy or freeze source motion.
 - **Location integration.** The new environment holds its layout across the
   camera move, parallax is plausible, and kept subjects show no cut-out edge or
   halo.

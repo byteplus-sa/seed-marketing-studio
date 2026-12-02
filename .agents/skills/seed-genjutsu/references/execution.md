@@ -40,7 +40,9 @@ Use this skill when the user wants to:
 Do **not** use this skill when the user only wants to:
 - write a VFX prompt without submitting (see [vfx-edit guide](vfx-edit.md))
 - generate text-to-video or image-to-video (see `seedance-prompt` for any selected exact model)
-- generate images or audio (use Seedream / Seed Audio skills)
+- generate standalone images or audio (use Seedream / Seed Audio skills).
+  Necessary character-swap scene preparation is the internal exception below,
+  not permission for unrelated image generation.
 
 
 ## Input and output contract
@@ -60,6 +62,10 @@ mentioned in prose are relative to this skill directory unless a link says other
 - [Delivery And Manifest](delivery-and-manifest.md) — Step 5 — Download and save the asset; Step 6 — Write the shot.md manifest; Step 7 — Verify the prepared standalone prompt file; Step 8 — Report results.
 - [Shot Chaining](shot-chaining.md) — Shot chaining workflow.
 - [Recast And Variants](recast-and-variants.md) — route selection (VFX edit, Object Swap, Motion Transfer, Restyle), source-audio preservation, shared subject map, batch variant rows, parallel execution, cost preview, source input roles, and recast QA. Read before prompt writing for any swap, recast, or multi-variant request.
+- [Character Scene Image](scene-image.md) — default-on character-class swap
+  preparation; announce the still within existing authorized scope, precheck
+  both operations, reuse or register/generate/persist/QA/select the scene,
+  then rebind the dependent video. Explicit off and other modes skip this branch.
 
 ## Orchestration boundary
 
@@ -79,6 +85,28 @@ Native Draft-first applies to exact legacy bindings; other models follow their
 verified operation profile. Creative selection never authorizes source timing
 adaptation, extra probes or a broader audio edit.
 
+### Character scene preparation before video
+
+Execute [scene image](scene-image.md#production-and-selection) before the video
+steps only for enabled character swaps. Default-on adds necessary preparation
+when existing production scope covers it, not a new per-stage or financial
+approval. Explicit no-image limits and conflicting image pins stay unresolved
+until clarified. Precheck Seedream's two-image operation and the original video
+plus **all** images (identity, scene, additional views) before dependent assets.
+Use supported source-ratio, opaque 2K-scale settings, not hardcoded raw API flags.
+
+Register the still in the same project registry before image submission and
+save every output locally with provenance. Read review/approval modes
+independently; actual QA and hash-bound selection precede dependent use.
+Reuse matching selected scenes, otherwise failed/unselected candidates keep
+video pending. Rebuild video prompt, ordered hashes and selections after scene
+selection; separately register that request before a full-source native Draft.
+Promotion retains unchanged creative inputs; changed bindings need another
+Draft. Preserve target anatomy differences, contact anchors, unrelated content,
+literal copy/claims and original audio under the focused guide.
+No uploads, extraction, image prompts or production state are added to
+analysis-only; prompt-only returns the two blocks with a pending scene slot.
+
 ## Prerequisites
 
 - `BYTEPLUS_MODELARK_API_KEY` (compatibility alias `ARK_API_KEY`) set in environment or `.env`
@@ -90,7 +118,19 @@ adaptation, extra probes or a broader audio edit.
 
 ```mermaid
 flowchart TD
-    IN[Inputs: source clip, change description, project context] --> PROMPT
+    IN[Inputs: source clip, change description, project context] --> SCENE
+    SCENE{Enabled character swap?} -->|No| PROMPT
+    SCENE -->|Yes| BOTH[Precheck image and full video combination]
+    BOTH --> SUPPORTED{"Both operations supported?"}
+    SUPPORTED -->|Unsupported or unknown| BLOCKED["Stop before dependent assets; resolve without downgrade or omission"]
+    SUPPORTED -->|Yes| STILL[Reuse selected scene or register and generate within scope]
+    STILL --> AVAILABLE{"Matching selected scene or persisted candidate available?"}
+    AVAILABLE -->|Failed or unavailable| SCENEPENDING["Keep video pending; preserve candidates and task history"]
+    AVAILABLE -->|Yes| SELECT["Inspect actual scene; validate or record selection"]
+    SELECT --> SELECTED{"QA passing and current hash-bound scene selected?"}
+    SELECTED -->|Failed or unselected| SCENEPENDING
+    SELECTED -->|Yes| REBIND[Rebind video prompt and ordered selected references]
+    REBIND --> PROMPT
     PROMPT[1. Write prompt from the selected mode guide] --> VALIDATE
     VALIDATE[2. Validate inputs and references] --> PREPARE
     PREPARE[Persist exact prompt and reviewed request] --> SUBMIT
@@ -168,8 +208,10 @@ demo pattern. A missing source never authorizes creating one:
 
 ## Step 1 — Write the VFX prompt
 
-Compose the prompt with [vfx-edit guide](vfx-edit.md) after resolving the model and
-operation. The default 2.5 edit uses its structured edit-goal grammar. The
+Compose the prompt with the selected mode guide after resolving the model and
+operation. Character swaps use [swap templates](swap-templates.md#character-swap)
+and [scene image](scene-image.md), not the generic one-reference VFX block.
+The default 2.5 edit uses its structured edit-goal grammar. The
 legacy 2.0 branch uses the following natural-language heading structure:
 
 ```text
@@ -212,6 +254,9 @@ Before submitting, verify:
    active/project/role checks. Never bind a
    storyboard, board panel or sketch grid: its panel numbers and drawn look
    leak into the video and output-copyright rejections rise.
+   Enabled character swaps require a selected generated scene at @Image2, not
+   the stage-one source frame or a pending slot. Additional views start at
+   @Image3; count all inputs and recheck both operation profiles.
 3. **Source role** — use the selected clip in the supported video role.
 4. **Prompt is complete** — use the selected model/operation checklist.
    Apply 2.5 edit-goal grammar to 2.5 edits and legacy heading rules only to
@@ -273,6 +318,8 @@ Before declaring a VFX shot complete, verify:
       complete hash-bound review in strict. Use 2.5 edit-goal grammar for 2.5
       edits and legacy headings only for a supported selected 2.0 branch.
 - [ ] **Supported model/mode/resolution** — face/detail fidelity included in QA
+- [ ] **Enabled character scene** — matching selected scene reused or separately
+      registered, persisted and selected; video rebound after selection
 - [ ] **Final audio re-checked** — a promoted final's audio is not byte-identical
       to the draft's
 - [ ] **Chaining inputs** — requested last-frame output and the next shot

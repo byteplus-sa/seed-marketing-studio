@@ -36,7 +36,9 @@ Target reference rules:
 
 - `@Image N` defines only the target's appearance, structure, material and
   label layout. State what to ignore in the image: its background, table,
-  hands, people or lighting.
+  hands, people or lighting. Enabled character swaps separate identity and
+  scene appearance through [scene image](scene-image.md); the latter may supply
+  scene integration, not new motion, camera or unrelated content.
 - Prefer 1–5 references: one clean packshot or sheet view per image, not a
   collage. Several views of one target need `The output contains only one
   <target> throughout.`
@@ -96,13 +98,23 @@ so the reference role excludes only what the target does not own: the
 reference's pose and lighting for a character, its people, vehicles and
 signage for a location.
 
-**Character.** The target identity is the selected reference bound by
-position, for example `@Image 1` (close-up) and `@Image 2` (full body). The
-image defines only face, hair, build, wardrobe and accessories; the
-performance, gaze and timing stay with `@Video 1`. Name the source person's
-accessories that must not carry over (glasses, earrings, cap) and state that
-the target wears only what the reference shows. Replacing more than one person
-is a Motion Transfer.
+**Character.** Default-on [scene-image preparation](scene-image.md) uses one
+approved individual view as @Image1 for face, hair, body proportions, wardrobe
+and accessories, and the selected generated scene as @Image2 for appearance
+integration only. Original @Video1 owns performance, gaze changes, camera,
+placement, contacts and timing. Additional views follow @Image2 and count
+together with the scene. Never bind the source frame or an unselected still
+as the scene, or use a generated still as first frame/mask/master.
+Fit the target's own anatomy and clothing at uniform overall scale; joint
+positions/outline may differ without changing camera distance or contact anchors.
+Do not copy the source silhouette or deform props to make anatomy fit.
+An explicit keep-source-clothing brief changes clothing/accessory locks only.
+Name source accessories that must not carry over.
+
+Explicit scene-image off retains direct selected views, for example
+`@Image 1` (close-up) and `@Image 2` (full body), without a scene slot.
+Replacing more than one person is a Motion Transfer; other swap classes
+do not inherit the scene-image default.
 
 **Location.** The kept subjects stay as filmed: their pixels, lighting,
 wardrobe and performance. The location reference defines layout, materials,

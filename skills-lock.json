@@ -443,7 +443,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "32da81df612be09f8e39437bbf6e048952153624f448366589a571546222e05c"
+      "computedHash": "011c9c201d013d993493375c3a623087b515463fa2f80484e56000d35e95ee9f"
     },
     "blocking-map": {
       "source": "./local",
@@ -584,7 +584,7 @@
           }
         }
       },
-      "computedHash": "f6ad829eb9b004a02bf7bf01de763283727e39a8c5a2f4b95f720da4ab89519b"
+      "computedHash": "764d1a754adb5e40c49d1e61b1988025011ee82f1525c3b6390a272af02a9cc8"
     }
   }
 }

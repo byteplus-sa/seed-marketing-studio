@@ -1,4 +1,4 @@
 interface:
   display_name: "Seed Genjutsu"
-  short_description: "Analyze footage, swap an element, recast motion, restyle or edit VFX"
-  default_prompt: "Use $seed-genjutsu to select the source-analysis, object-swap, motion-recast, restyle or VFX mode for this footage. Keep analysis and prompt work offline; execute only within explicitly authorized production scope."
+  short_description: "Transform footage; character swaps add Seedream 5.5 scene preparation"
+  default_prompt: "Use $seed-genjutsu to select source-analysis, object-swap, motion-recast, restyle or VFX mode. Character swaps use default-on Seedream 5.5 scene preparation; explicit off wins. Keep analysis offline with no image prompt and prompt-only as two blocks with a pending scene slot. Announce and execute necessary preparation only when existing production scope covers it; honor no-image limits and explicit image pins, precheck both full operations, then register, persist, QA and select before rebinding video."

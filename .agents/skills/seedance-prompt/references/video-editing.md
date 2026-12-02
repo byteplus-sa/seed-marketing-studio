@@ -21,6 +21,18 @@ words-only scope; unknown support stays unresolved. The caller may compose
 specialized `seed-genjutsu` object-swap, motion-recast or restyle modes
 direction when applicable; this leaf does not load them.
 
+For character-class swaps, the caller uses default-on
+[scene-image preparation](../../seed-genjutsu/references/scene-image.md):
+explicit off wins. Enabled assigns original @Video1 sole motion/camera/timeline
+authority, approved individual @Image1 identity/anatomy/clothing and selected
+generated @Image2 scene appearance only; extra views follow @Image2 and count
+together. No first_frame/mask/master substitution or board-origin references.
+Prompt-only returns two blocks/pending scene, analysis no image prompt.
+The orchestrator owns supported two-stage precheck, necessary preparation within
+existing authorization, scene registration/persistence/QA/selection and video
+rebinding before Draft. This leaf never starts an image stage, changes a pin,
+omits the enabled scene or adds per-stage approval. Other classes/modes unchanged.
+
 ### General editing pattern
 
 ```

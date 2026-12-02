@@ -37,6 +37,11 @@ Decision rules:
   and place is Restyle. A grade or effect over the original look is a VFX edit.
 - When a row changes only the product, prefer Object Swap over Motion Transfer;
   it keeps more of the approved source and needs fewer references.
+- Character-class Object Swap rows use default-on [scene preparation](scene-image.md);
+  explicit off wins. Precheck both the image operation and original video plus
+  all images before dependent assets. Reuse a matching selected scene or
+  register/generate/persist/QA/select within existing authorized scope, then
+  rebind the row's video. Other classes, recast, restyle and VFX are unchanged.
 
 ### Submission parameter differences
 
@@ -59,7 +64,7 @@ differ.
 | `@Video 1` meaning | Editing master; pixels outside the change persist | Motion authority only: motion, poses, screen positions, camera, cuts, timing | Editing master with full-frame replace-all-subjects-and-environment scope | Editing master; every surface redrawn in the style | Authority for composition, poses, camera, cuts and timing |
 | `ratio` | Omit; locks to the source | Set explicitly to the source ratio | Omit; locks to the source | Omit; locks to the source | Set explicitly to the source ratio |
 | `duration` | Omit when source-locked; verify actual duration | Preserve exact source span when supported; otherwise flag the conflict | Omit when source-locked | Omit when source-locked | Preserve exact fractional duration; unsupported values remain unresolved |
-| `images` | Optional; Object Swap uses 1–5 target references | 1–8 subject references plus location; warn above | 1–5 references; split the shot above that | 1–5 style images and anchors | Style images and anchors |
+| `images` | Verify full count; enabled character swap uses identity, selected scene, then any extra views | 1–8 subject references plus location; warn above | 1–5 references; split the shot above that | 1–5 style images and anchors | Style images and anchors |
 | `resolution` | Profile-supported full-source preview, then selected final | Same | Same | Same | Same |
 
 The Motion Transfer default route rebuilds appearance from a selected character reference and a text-described location (see [motion-recast guide](motion-recast.md)). For other
@@ -153,6 +158,11 @@ stable; it does not wait for unrelated rows.
    brands and products. Separate images per
    view; no collages. Reuse an element another row already approved instead of
    regenerating it.
+   For enabled character swaps, announce the necessary [scene stage](scene-image.md#production-and-selection)
+   within existing scope; do not add a new financial/per-stage approval.
+   Honor no-image limits and explicit image pins. Wait for actual scene selection
+   before video preparation; shared scenes have one owner and require identical
+   source/frame/timestamp, target, prompt, model, settings and direction.
 2. **Prompt.** Write it with the route's skill: [vfx-edit guide](vfx-edit.md) for VFX
    edit, [object-swap guide](object-swap.md) for Object Swap, [motion-recast guide](motion-recast.md) for
    Motion Transfer and [restyle guide](restyle.md) for Restyle. Every

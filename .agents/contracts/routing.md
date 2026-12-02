@@ -24,6 +24,7 @@ authorizes generation; older automatic fallback recipes do not apply.
 | Ad-hoc media comparison, also an optional look at a Studio project's elements, audio or candidate takes (never a gate) | `showcase-html --quick`; `media-review` only for an explicitly requested OS player or unavailable browser |
 | Mermaid system/process diagram | `design-doc-mermaid` when available; cinematic blocking requests use `blocking-map` |
 | Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
+| Single-character source-video swap | `seed-genjutsu` owns default-on [Seedream 5.5 scene preparation](../skills/seed-genjutsu/references/scene-image.md), explicit off precedence, two-stage prompt handoff or authorized image QA/selection then rebound video execution. Other swap classes/modes stay unchanged |
 | Reference soundtrack analysis | Native audio input or capable local audio model first; available audio-understanding tools such as `ark-mcp` `seed_audio_understand`, or documented human listening, when needed. MCP or local ASR/separation may assist; neither is mandatory or a substitute for soundscape perception. Honor explicit offline constraints; record tool provenance and leave only unsupported claims unresolved |
 
 Deterministic HTML/CSS/SVG is a production route, not a provider fallback. In
@@ -86,6 +87,14 @@ Historical 2.0/2.5/Premium tables are compatibility evidence, not current
 family limits. Imported regular 2.5 ordinary 4K is not 4K native promotion.
 A capability gap remains unresolved; other models/transports are unselected
 alternatives, never automatic switches. Check face fidelity during QA. Chaining does not override unsupported mixed-reference roles.
+
+For enabled character scene preparation, verify the pinned Seedream image
+operation and the full original-video plus identity/scene/additional-image
+combination before dependent assets. Preserve explicit image pin conflicts for
+resolution. Announce necessary still preparation within existing authorization;
+explicit no-image limits remain authoritative. Source-ratio opaque 2K-scale
+intent uses only verified tool settings, never copied raw API flags.
+Unavailable support does not downgrade the model, omit the scene or select off.
 
 Credential names are BYTEPLUS_MODELARK_API_KEY and BYTEPLUS_SEED_AUDIO_API_KEY. A transport may document compatibility aliases. Resolve secrets, region, and base URL at runtime; never serialize credentials into requests, fixtures, snapshots, or logs.
 
