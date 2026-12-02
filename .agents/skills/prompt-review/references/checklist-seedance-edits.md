@@ -6,7 +6,7 @@ work, plus the shared video-to-video input items. Apply the universal items in
 
 ## Seedance 2.5 edit (video-to-video)
 
-Source skills: `seedance-prompt` (editing) + `seedance-vfx-prompt` (2.5 section).
+Source skills: `seedance-prompt` (editing) + `seed-genjutsu` (vfx-edit) (2.5 section).
 
 Apply the universal items first, then this section. Mark N/A any item
 whose feature is absent (no references → skip material mapping).
@@ -23,7 +23,8 @@ whose feature is absent (no references → skip material mapping).
    the image's unowned content excluded ("Do not use its background/people").
    Exempt what the target class owns: a character reference owns its person, a
    location reference owns its background. Single-person sheets directed to
-   use the close-up panel only.
+   use the close-up panel only on the direct-view route. Enabled character
+   scene preparation requires an approved individual view, not a sheet/grid.
 4. `[Edit Scope]` states what changes and, for what must not change, a positive
    "exactly one <subject> — never a second or duplicated copy" guard.
 5. `[Content to Preserve]` lists identity/motion/timing/camera/lighting to keep.
@@ -65,7 +66,7 @@ whose feature is absent (no references → skip material mapping).
 
 ### Object swap (only when one named element is replaced)
 
-Source skill: `seedance-object-swap`. Apply audio items only to requested
+Source skill: `seed-genjutsu` (object-swap). Apply audio items only to requested
 audio changes. A visual swap does not require silence or post sound.
 
 16. **Residual original (`swap.residual_original`).** The original object is
@@ -88,11 +89,48 @@ audio changes. A visual swap does not require silence or post sound.
 19. **Video-to-video inputs.** Apply the shared items under
     [Video-to-video inputs](#video-to-video-inputs-swap-recast-restyle).
 
+For character-class swaps, apply [scene-image guidance](../../seed-genjutsu/references/scene-image.md)
+only when enabled (default-on; explicit off wins). Strict review checks both
+prompt blocks against exact stage bindings and current capabilities:
+Image1 approved individual character, Image2 actual frame with timestamp/hash
+lineage; downstream original @Video1 sole motion/camera/timeline authority,
+@Image1 identity and @Image2 selected generated scene appearance only.
+Count the scene and extra views after @Image2 together with every input.
+Target anatomy/clothing wins; uniform overall scale preserves placement/contact
+anchors without copying the silhouette or forcing identical joint/outline.
+Check source-ratio opaque 2K-scale intent through supported tool settings only,
+explicit image-pin conflict resolution, no board-origin inputs and no
+first_frame/mask/master substitution. Missing scene/capability/lineage/selection
+blocks execution, not provisional prompt-only writing; analysis has no image prompt.
+Verify image registration/persistence/actual QA/selection before video rebind.
+Existing production scope may cover preparation; do not demand extra per-stage
+or financial approval. Honor no-image limits and marketing copy/claims.
+Explicit off and non-character classes retain existing checks; this conditional
+strict checklist is not a mandatory default-mode prompt-review report.
+
 ---
 
 ## Seedance 2.5 recast (motion transfer)
 
-Source skill: `seedance-motion-recast`.
+Source skill: `seed-genjutsu` (motion-recast).
+
+For recast and restyle, apply the enabled
+[visual-reference adapter](../../seed-genjutsu/references/visual-reference.md):
+absent choice is on; explicit off, words-only/no-image-generation wins, never
+missing supplied imagery. Check image order actual full-frame Image1 then
+optional supplied Image2+ with declared roles; downstream supplied Image1..N
+then selected generated ImageN+1 (Image1 if none), never the raw frame.
+Verify both complete combinations before assets, including frame-only synthesis.
+QA/selection and immutable mode/source/frame/brief/refs/roles/prompt/params/profile
+lineage precede video rebind/registration and native Draft. Unknown support,
+unavailable model, failed or unselected still remains pending without downgrade.
+Do not hash the still's mutable selecting manifest as its own upstream input.
+Changed bindings invalidate reviews/requests/promotion. Still never supplies
+first_frame/master/mask/motion authority; original video owns camera/timing.
+Recast target anatomy/wardrobe beats donor silhouette with coherent contacts;
+no replaced donor identity/scenery. Restyle style refs supply only medium and
+keep same people/place/layout. Keep explicit pins, marketing approvals, access
+and preferences independent; this strict section is not a default review mandate.
 
 Apply the universal items and the [Seedance 2.5 reference items](checklist-seedance-25.md#references)
 first, then this section. A recast keeps the source clip's motion, camera path,
@@ -117,15 +155,17 @@ and record why.
 ### Subjects and mapping
 
 3. **Every subject has a disposition (`recast.subject_disposition`).** Each
-   visible source subject is listed exactly once as mapped (to a reference),
+   visible source subject is listed exactly once as mapped (to a selected
+   reference or an approved text-defined target when no supplied image exists),
    removed, or background extra, and the list agrees with the source
    inspection or subject map per cut. An unlisted subject, or an unresolved
    ambiguity carried into the prompt, is CRITICAL.
 
 4. **Unambiguous mapping (`recast.mapping_unambiguous`).** Each mapped subject
    is identified by observable descriptors (screen position, clothing, action)
-   and bound to one `@Image N`, e.g. "the person on the left in the red jacket
-   → @Image 2". Blanket wording ("replace everyone", "the people", "@Images 1–4
+   and bound to its selected target ref or unambiguous approved brief target,
+   e.g. "the person on the left in the red jacket → @Image 2".
+   Blanket wording ("replace everyone", "the people", "@Images 1–4
    are the cast") or one reference serving two subjects is CRITICAL. Several
    views of one subject state that the output contains only one of them
    (`references.ordered_bindings`).
@@ -183,7 +223,7 @@ V3. **Provider response.** Stop and report a rejected request. Preserve its
 
 ## Seedance 2.5 restyle
 
-Source skill: `seedance-restyle`.
+Source skill: `seed-genjutsu` (restyle).
 
 Apply the universal items, the [Seedance 2.5 reference items](checklist-seedance-25.md#references) and,
 for the edit route, Seedance 2.5 edit items 1, 2, 4 and 5. Edit item 3 is
@@ -234,8 +274,9 @@ medium. Mark N/A any item whose feature is absent and record why.
    Naming a different location (a city street becoming a seaside village) is
    MAJOR unless the user asked for one. Keeping source geometry, subject
    positions and furniture is correct while every surface takes the requested
-   medium. Missing imagery alone is not a defect and does not authorize image
-   generation. Flag an actual incomplete medium description or observed
+   medium. Missing supplied imagery alone is not a defect or opt-out from
+   default-on preparation. Existing authorization, not absence of an upload,
+   governs generation; explicit words-only/off has no still. Flag incomplete medium description or observed
    photographic leakage, not an assumed words-only failure. Unknown reliability
    stays unresolved. A deliberately photographic background is N/A.
 

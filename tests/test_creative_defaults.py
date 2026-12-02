@@ -440,7 +440,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "film-production/references/production-defaults.md",
             "film-production/references/stage-contracts.md",
             "seedance-ugc-ads/SKILL.md",
-            "seedance-vfx-prompt/SKILL.md",
+            "seed-genjutsu/references/vfx-edit.md",
             "seedance-motion-design/SKILL.md",
             "seedance-animation-styles/SKILL.md",
             "template-factory/SKILL.md",

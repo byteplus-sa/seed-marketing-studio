@@ -72,8 +72,8 @@ implicit. Slash-command discovery depends on the host agent.
 | CGI product worlds, material transitions and surreal commercials | `seedance-cgi-advertising` |
 | Viral effects and trend edits | `seedance-effects-studio`, `seedance-frame-break`, `reference-edit-rebuild` |
 | Adapting authorized footage, or an explicitly requested structure-only clone | `template-factory`; inspiration alone never authorizes source conditioning |
-| Product, outfit, talent or location swaps in existing footage | `seedance-object-swap`, `seedance-vfx-pipeline` |
-| Talent, cast or style variants of an approved take | `seedance-motion-recast`, `seedance-restyle` |
+| Product, outfit, talent or location swaps in existing footage | `seed-genjutsu` (object-swap; character scene preparation default-on, explicit off wins; execution only when authorized) |
+| Talent, cast or style variants of an approved take | `seed-genjutsu` (motion-recast or restyle) |
 | Spokesperson and avatar videos | `seedance-ai-avatar`, `seedance-avatar-news`, `omnihuman-prompt-20` |
 | Key visuals, posters, product sheets | `seedream-prompt`, `seedream-prop-asset`, `html-graphic-render` |
 | Radio and audio spots, jingles, soundscapes | `seed-audio-commercial`, `seed-audio-prompt` |
@@ -266,7 +266,7 @@ human sign-off before final generation and delivery.
 
 ## Skills
 
-The workspace ships **92 skills** locally. Leaf skills are independent; declared orchestrators compose them. Edit project skills only under `.agents/skills/`; Ark MCP guidance uses the global skill.
+The workspace ships **87 skills** locally. Leaf skills are independent; declared orchestrators compose them. Edit project skills only under `.agents/skills/`; Ark MCP guidance uses the global skill.
 
 ### Orchestration and review
 
@@ -342,13 +342,8 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **seedance-vfx-pipeline** | Run a complete Seedance video-to-video VFX, Object Swap, Motion Transfer or Restyle shot, or batch variants of one take, and keep source, prompt, outputs, comparison and QA synchronized in the project manifests and Studio project. |
-| **seedance-vfx-prompt** | Write Seedance 2.5 video-to-video edit prompts for background replacement, object integration, relighting, weather and timed effects, with a may-change/must-preserve contract. |
-| **seedance-object-swap** | Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, selected character references, source-audio preservation and swap QA. |
-| **seedance-motion-recast** | Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, selected identity references, source-audio preservation and a 480p probe ladder. |
-| **seedance-restyle** | Write Seedance 2.5 Restyle prompts that redraw a whole clip in one of 24 visual styles or a custom style reference while keeping its content, motion, camera and cuts, with medium-matched identity references, an environment-image recipe that keeps the same place and restyles the background too, source-audio preservation and a 480p probe ladder. |
+| **seed-genjutsu** | Analyze and transform footage; character swaps, restyles and motion transfers add default-on Seedream 5.5 preparation, with explicit opt-out, frame-first visual references for restyle/recast, and registered QA/selection before video. |
 | **seedance-restoration** | Write Seedance 2.5 video-to-video restoration prompts that remove film grain, noise, scratch lines, dust, and flicker from aged or archival footage while preserving the shot. |
-| **source-subject-map** | Map a source clip's cuts, subjects, objects, contacts, speakers and on-screen text into a hash-bound subject_map.json before recast, swap or VFX edits; open ambiguities block prompt writing. |
 
 ### Avatars and spokespeople
 
@@ -440,7 +435,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 | Source | Type | Skills |
 |---|---|---|
-| **Project-authored** | `local` | All `seedance-*`, `seedream-*`, `seed-audio-*`, `ugc-*`, `ad-*` and `audio-*` skills, plus `acting-direction`, `scene-craft`, `blocking-map`, `brand-kit`, `product-intake`, `static-ad-batch`, `brief-intake`, `film-production`, `template-factory`, `prompt-review`, `reference-edit-rebuild`, `omnihuman-prompt-20`, `html-graphic-render`, `color-grade-palettes`, `source-subject-map`, `ffmpeg-scene-transitions`, `ffmpeg-side-by-side-comparison`, `lark-showcase-aigc`, `showcase-html`, `media-review`, `update` |
+| **Project-authored** | `local` | All `seedance-*`, `seedream-*`, `seed-audio-*`, `ugc-*`, `ad-*` and `audio-*` skills, plus `acting-direction`, `scene-craft`, `blocking-map`, `brand-kit`, `product-intake`, `static-ad-batch`, `brief-intake`, `film-production`, `template-factory`, `prompt-review`, `reference-edit-rebuild`, `omnihuman-prompt-20`, `html-graphic-render`, `color-grade-palettes`, `seed-genjutsu` (source-analysis), `ffmpeg-scene-transitions`, `ffmpeg-side-by-side-comparison`, `lark-showcase-aigc`, `showcase-html`, `media-review`, `update` |
 | **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes`, `hyperframes-*` and `general-video`; never installed globally or on demand |
 | **FFmpeg (vendored)** | `github: digitalsamba/claude-code-video-toolkit` | `ffmpeg` |
 

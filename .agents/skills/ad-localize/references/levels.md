@@ -44,11 +44,11 @@ and soundtrack changes. Never force a deeper level than the change needs.
 | Caption sidecar, burned caption | L1 | `ad-captions` |
 | Super, CTA, end card, offer, price, currency, legal line, disclosure label | L1, also when the value changes for the market | `html-graphic-render` or a HyperFrames overlay |
 | Spoken line, voice-over | L2 | `audio-dubbing` or `seed-audio-prompt` |
-| Presenter, one character | L3 | `seedance-object-swap` (character class) |
-| Whole cast | L3 | `seedance-motion-recast` |
-| Setting | L4 | `seedance-object-swap` (location class), or recast when cast and setting both change |
-| Prop, wardrobe | L4 | `seedance-object-swap` (prop or outfit class), one class per pass |
-| Product SKU, packaging | L4 | `product-intake` for the market packshot, then `seedance-object-swap` (product class) |
+| Presenter, one character | L3 | `seed-genjutsu` (object-swap) (character class) |
+| Whole cast | L3 | `seed-genjutsu` (motion-recast) |
+| Setting | L4 | `seed-genjutsu` (object-swap) (location class), or recast when cast and setting both change |
+| Prop, wardrobe | L4 | `seed-genjutsu` (object-swap) (prop or outfit class), one class per pass |
+| Product SKU, packaging | L4 | `product-intake` for the market packshot, then `seed-genjutsu` (object-swap) (product class) |
 | Gesture, action, blocking | L5 for that beat (or a recast that maps the beat to new motion when the source motion is acceptable) | new shot through `seedance-prompt` |
 | Music bed | L4 | a new bed through `seed-audio-prompt`, or a licensed track the user supplies |
 | Script, hook, angle, structure | L5 | `brief-intake`, `seedance-ugc-ads`, `seedance-prompt` |
@@ -73,7 +73,7 @@ free:
 | --- | --- | --- | --- | --- | --- |
 | super-01 | super | L1 | html-graphic-render | none | sound-off placement |
 | s01_sh010_l02 | spoken | L2 | audio-dubbing | per line | voice carries the hook |
-| presenter | presenter | L3 | seedance-object-swap | per shot | user's casting notes |
+| presenter | presenter | L3 | seed-genjutsu (object-swap) | per shot | user's casting notes |
 ```
 
 - `id` is unique; `level` is `L1` to `L5`. A duplicate id or another level
@@ -179,8 +179,8 @@ motion, camera, cuts and timing.
    identity from assumptions about the market's people, skin tone, body type
    or dress; ask when the notes are empty.
 2. Bind selected direct references in supported roles. For a roster entry, use the version pinned and accepted for this campaign.
-3. One character: `seedance-object-swap` (character class). Whole cast:
-   `seedance-motion-recast` with a disposition for every visible subject.
+3. One character: `seed-genjutsu` (object-swap) (character class). Whole cast:
+   `seed-genjutsu` (motion-recast) with a disposition for every visible subject.
    Both take the text-free selected source with audio scope preserved.
    Native audio suffices unchanged; verify support without mandatory muting.
 4. Voice: a new face with the source voice is a mismatch to flag. Re-voice

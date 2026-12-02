@@ -26,7 +26,7 @@ Do this once per hero, before any row prompt:
    [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md):
    duration, frame rate, ratio, audio streams and cuts. Swap rows bind the selected source as `@Video 1`, preserving audio
    intent and verifying current input support.
-3. Run `source-subject-map` once on the hero. Every swap row cites the same
+3. Run `seed-genjutsu` (source-analysis) once on the hero. Every swap row cites the same
    subject, object and cut IDs; an unresolved ambiguity blocks every swap row.
 4. Record the hero's opening-beat length (normally 0–2 s, at most 3 s) and the
    cut where the hero's body begins. Hook rows replace exactly that span in
@@ -66,8 +66,8 @@ copy, CTA, supported claims, product identity and the hero's remaining body.
 
 ## Talent, product, outfit, location
 
-**Route:** `source-subject-map` on the hero (once, shared by every swap row),
-then Object Swap on the selected hero master with `seedance-object-swap`. It
+**Route:** `seed-genjutsu` runs source-analysis on the hero once, shared by every
+swap row, then its object-swap mode on the selected hero master. It
 keeps motion, framing, cuts and timing and replaces one element class. A swap
 is a source-preserving edit, so its register command records that exemption
 instead of requiring the shot-plan rules.
@@ -187,7 +187,7 @@ swaps (or one Motion Transfer) → hook → language → market → ratio. Marke
 language never share a row; the planner refuses it.
 
 - **Talent and location together** become one Motion Transfer with
-  `seedance-motion-recast`, because two whole-subject changes are not an
+  `seed-genjutsu` (motion-recast), because two whole-subject changes are not an
   Object Swap. The row costs one `motion-recast` unit, not the talent and
   location units added together, because it is one provider operation.
 - **Two other swap classes** (for example product and outfit) run as

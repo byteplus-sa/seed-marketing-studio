@@ -30,7 +30,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/ad-localize/SKILL.md",
-      "computedHash": "4eb628867cab3258057d15a39006e6d7dff638362cd1f60dd23e037391f1b1ee",
+      "computedHash": "05402b3d7ee47044a1fa01c6277c311b156408c9446ea6fd5b3fe464edc5e64d",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "ad-performance-loop": {
@@ -43,7 +43,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/ad-variant-matrix/SKILL.md",
-      "computedHash": "d12a0b32d8467ebc712f4a2335e04be060001b2a5c6ed4ebaa079b72ab4d6482",
+      "computedHash": "677978a26321d6da5b0c0a9a8ad897dba38f2925e67dae5adb10d16848b711fc",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "audio-dubbing": {
@@ -100,7 +100,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "152630807387639f08f0ca48ac3a99c0075ddfd273d8a4282746035d19787d53",
+      "computedHash": "58e812df1dee6d47c7d40a046a397c6fa377273d7ed16b35f174ddaf8a0e859e",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "general-video": {
@@ -208,7 +208,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/reference-edit-rebuild/SKILL.md",
-      "computedHash": "a92410df7dc0edd0dec07bd2f9a21b947c73a84fe6c2e4b8c9e4e88159dad767"
+      "computedHash": "8d6f0edc22bd28cfef3811a0c0b2219aacc9c797c11cf960dc669ad097082b2c"
     },
     "seed-audio-commercial": {
       "source": "./local",
@@ -270,7 +270,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-effects-studio/SKILL.md",
-      "computedHash": "5f382cee84e30118a0c040b7a9ca127627101672431cea1db18b4015f11e2ff3"
+      "computedHash": "ebd920aeb551500e798e68f13ad5f530490dee9f00dcfbaaeef7a7411c54d178"
     },
     "seedance-frame-break": {
       "source": "./local",
@@ -309,23 +309,11 @@
       "skillPath": ".agents/skills/seedance-motion-design/SKILL.md",
       "computedHash": "045e0f26f5fa8cd56c3c77c6042d76d3d708a23d282f4ee6a80fc9c35adb0b54"
     },
-    "seedance-motion-recast": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-motion-recast/SKILL.md",
-      "computedHash": "bddfc83b57e882ee2a14bb8f1cfa4732123d76c775354ecfd09630299797d0c4"
-    },
     "seedance-music-video": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-music-video/SKILL.md",
       "computedHash": "dd63c08ca5caaeb4fdda4abce5477bea758c27d62d9426baba63be8dbc62d23f"
-    },
-    "seedance-object-swap": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-object-swap/SKILL.md",
-      "computedHash": "f39b630874956453ca36a1b1e0d8de6b7223a4f4c8b48a8467dc14edb49f188d"
     },
     "seedance-pacing-presets": {
       "source": "./local",
@@ -352,30 +340,12 @@
       "skillPath": ".agents/skills/seedance-restoration/SKILL.md",
       "computedHash": "d7ae5e9f79e3c11c6006da40f68bd5ca72317b52131212cbee942f0ea419c225"
     },
-    "seedance-restyle": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-restyle/SKILL.md",
-      "computedHash": "cfc1be2e766c09735f484fe196fbf5e4f3772b9375d286010a6770ff7809a00f"
-    },
     "seedance-shot-design": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-shot-design/SKILL.md",
       "computedHash": "3079015ec82d593b44fb3b1f5d16af0472444084f4942acb1dc25fccaee17f3d",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
-    },
-    "seedance-vfx-pipeline": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-vfx-pipeline/SKILL.md",
-      "computedHash": "5eb82d708371ac8fa30359f5b77e548777404938423c475789cf0830accc6f3b"
-    },
-    "seedance-vfx-prompt": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-vfx-prompt/SKILL.md",
-      "computedHash": "1df0d1b8c1715f33e40aefc5f53dedbe6d7bf9d43f2e325b6d7e7ac1265c15a6"
     },
     "seedance-virtual-portrait": {
       "source": "./local",
@@ -463,12 +433,6 @@
       "skillPath": ".agents/skills/showcase-html/SKILL.md",
       "computedHash": "b1d3a9c22cb2158a01bfbcc642020707f4e9116eecc171d207c2aa85b0135c74"
     },
-    "source-subject-map": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/source-subject-map/SKILL.md",
-      "computedHash": "e7a3f832aaee54cb0752cf45324192b88080e9e1bf9da7d036c3be06aa7b06e9"
-    },
     "static-ad-batch": {
       "source": "./local",
       "sourceType": "local",
@@ -479,7 +443,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "32da81df612be09f8e39437bbf6e048952153624f448366589a571546222e05c"
+      "computedHash": "4aaccd8906597ee582873dd856464f00f05499c2e71b5ddcd498b9ef363642c3"
     },
     "blocking-map": {
       "source": "./local",
@@ -536,7 +500,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-match-cut-ads/SKILL.md",
-      "computedHash": "517f0306580a8c69622e23ff199e7fe0feaba44fa770a13bd46ae5616d6306de"
+      "computedHash": "f46554006c25fa2ce41c25b85f9f1acfddabbb465358e754ca003d3352fdb706"
     },
     "seedance-fashion-ads": {
       "source": "./local",
@@ -573,6 +537,54 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/update/SKILL.md",
       "computedHash": "d8edd629c1820d97aff5dc500aa0930ac1a0e3eb79e0390621ca484b9a5e6ee5"
+    },
+    "seed-genjutsu": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/seed-genjutsu/SKILL.md",
+      "sourceNotes": "Consolidated project-authored transformation capability; no external bundle imported. historicalSources retains the exact retired lock records from the baseline as provenance, not active registrations or current bundle hashes.",
+      "historicalSources": {
+        "baselineCommit": "26116107cd3e54c2482da5b488df60218e3aadd4",
+        "skills": {
+          "seedance-object-swap": {
+            "source": "./local",
+            "sourceType": "local",
+            "skillPath": ".agents/skills/seedance-object-swap/SKILL.md",
+            "computedHash": "f39b630874956453ca36a1b1e0d8de6b7223a4f4c8b48a8467dc14edb49f188d"
+          },
+          "seedance-motion-recast": {
+            "source": "./local",
+            "sourceType": "local",
+            "skillPath": ".agents/skills/seedance-motion-recast/SKILL.md",
+            "computedHash": "bddfc83b57e882ee2a14bb8f1cfa4732123d76c775354ecfd09630299797d0c4"
+          },
+          "seedance-restyle": {
+            "source": "./local",
+            "sourceType": "local",
+            "skillPath": ".agents/skills/seedance-restyle/SKILL.md",
+            "computedHash": "cfc1be2e766c09735f484fe196fbf5e4f3772b9375d286010a6770ff7809a00f"
+          },
+          "seedance-vfx-prompt": {
+            "source": "./local",
+            "sourceType": "local",
+            "skillPath": ".agents/skills/seedance-vfx-prompt/SKILL.md",
+            "computedHash": "1df0d1b8c1715f33e40aefc5f53dedbe6d7bf9d43f2e325b6d7e7ac1265c15a6"
+          },
+          "seedance-vfx-pipeline": {
+            "source": "./local",
+            "sourceType": "local",
+            "skillPath": ".agents/skills/seedance-vfx-pipeline/SKILL.md",
+            "computedHash": "5eb82d708371ac8fa30359f5b77e548777404938423c475789cf0830accc6f3b"
+          },
+          "source-subject-map": {
+            "source": "./local",
+            "sourceType": "local",
+            "skillPath": ".agents/skills/source-subject-map/SKILL.md",
+            "computedHash": "e7a3f832aaee54cb0752cf45324192b88080e9e1bf9da7d036c3be06aa7b06e9"
+          }
+        }
+      },
+      "computedHash": "195614bb0d38398927a39f0491e6fb53fc0952fd09ea32ed9cc142e40a2c366f"
     }
   }
 }

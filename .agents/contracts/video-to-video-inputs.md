@@ -1,11 +1,57 @@
 # Video-to-Video Inputs
 
 This contract covers identity references, source footage and audio scope
-for Seedance video-to-video work: Motion Transfer
-(`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
-(`seedance-restyle`) and the shot runner (`seedance-vfx-pipeline`).
+for `seed-genjutsu`: its Motion Transfer, Object Swap, Restyle, VFX edit and
+authorized execution modes.
 
 Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
+
+## Character Scene Preparation
+
+Character-class swaps have default-on [scene-image preparation](../skills/seed-genjutsu/references/scene-image.md);
+explicit off wins. Stage one uses approved individual character Image1 and
+actual unmodified source-frame Image2 with measured timestamp/hash lineage.
+Target anatomy/clothing wins over the source silhouette; uniform overall scale
+preserves camera distance, placement and contact anchors while joint/outline
+differences may remain. Stage two uses original @Video1 as motion/camera/timeline
+master, identity @Image1 and selected generated @Image2 as scene appearance only.
+Additional views follow @Image2 and count toward the full simultaneous limit.
+No board-origin images, first_frame/mask/master substitution or audio changes.
+
+Precheck both image operation and full video/all-images combination before
+dependent assets. Preserve explicit image pins for conflict resolution and
+use source-ratio opaque 2K-scale intent only through supported tool settings.
+Existing production authorization may cover necessary preparation; announce
+it, honor explicit no-image limits and add no new per-stage/financial approval.
+Prompt-only returns two blocks/pending scene; analysis writes no image prompt.
+Image registration, persistence, actual QA and mode-authorized selection
+precede video rebinding/registration, native Draft and unchanged-input promotion.
+Other swap classes and VFX remain unchanged.
+
+## Restyle And Motion Transfer Visual Preparation
+
+Default-on [visual-reference preparation](../skills/seed-genjutsu/references/visual-reference.md)
+uses actual full source-frame Image1 and optional supplied Image2+ with declared
+style/identity/scene roles for Seedream 5.5. Absent choice is `scene_image: on`;
+explicit off, words-only/no-image-generation wins. Missing user images is not
+opt-out: approved brief defines targets, without invented ambiguous canon/brand
+facts. Character's identity-first recipe/order remains separate.
+
+Precheck both complete combinations before dependent assets, including frame-only
+synthesis and original video plus all supplied refs and selected generated still.
+Downstream supplied refs Image1..N precede selected generated ImageN+1 (Image1
+if none); the raw source frame is not added. Original video owns motion, camera,
+contacts, cuts and timing, never the still. Restyle keeps same people/place/layout
+and style refs only medium; recast has explicit mappings, target anatomy/wardrobe
+over donor silhouette, coherent contacts and no replaced donor identity/scenery.
+
+Existing authorization, independent review/approval, registry, persistence,
+actual QA/selection and immutable upstream lineage apply to both stages.
+No first_frame/master/mask/motion substitution, SAM/ACR prechecks or audio mux
+is added. Marketing facts, campaign pins, disclosure, native human signoff,
+access and preferences remain independent. Prompt-only returns two blocks with
+pending still when on; analysis no image prompt. Unknown support stays pending
+without downgrade; explicit image/video pins and history remain authoritative.
 
 ## Template Factory Direct Uploads
 

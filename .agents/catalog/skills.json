@@ -291,7 +291,7 @@
     },
     "reference-edit-rebuild": {
       "kind": "leaf",
-      "description": "Plan a reference video edit rebuilt with the user's own characters, products or clothing. Measures the reference into an edit decision list (shot order, cut times, beat grid, motion inventory, text), maps up to five assets to slots, and splits the rebuild into two layers: a footage layer (varied generated shots of the character for people-led formats, animated asset layers for product and motion-graphics formats) and a deterministic HyperFrames type-and-effects layer. Keeps the cut grid in the assembly, sets a version count, reports available costs, and tracks per-segment refinements. Use for \"make this edit with my product\", aura-farming, fashion and product-launch formats. Planning only. Not for direct-reference adaptations (template-factory), recasting one clip (seedance-motion-recast), one-element swaps (seedance-object-swap) or single shot prompts (seedance-prompt).",
+      "description": "Plan a reference video edit rebuilt with the user's own characters, products or clothing. Measures the reference into an edit decision list (shot order, cut times, beat grid, motion inventory, text), maps up to five assets to slots, and splits the rebuild into two layers: a footage layer (varied generated shots of the character for people-led formats, animated asset layers for product and motion-graphics formats) and a deterministic HyperFrames type-and-effects layer. Keeps the cut grid in the assembly, sets a version count, reports available costs, and tracks per-segment refinements. Use for \"make this edit with my product\", aura-farming, fashion and product-launch formats. Planning only. Not for direct-reference adaptations (template-factory), recasting one clip (seed-genjutsu (motion-recast)), one-element swaps (seed-genjutsu (object-swap)) or single shot prompts (seedance-prompt).",
       "readme_summary": "Plans a reference edit rebuilt with your own characters, products or clothing: measured edit list, beat grid and motion inventory, varied generated shots for people-led formats or animated asset layers for product formats, a code-built type-and-effects layer, optional cost forecasts and per-segment refinement.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -381,7 +381,7 @@
     },
     "seedance-effects-studio": {
       "kind": "orchestrator",
-      "description": "Orchestrator. Offer a menu of 45 named video effects (street colossus, incline, clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and grab and more), let the user pick one, inspect their photo or clip, write that effect's Seedance 2.5 prompt from its recipe, run prompt-review, submit a 480p draft through ark-mcp, save and QA the take, then promote under the project approval mode. Sequences seedance-prompt, prompt-review, ark-mcp, seedance-restyle (video-to-video effects), the Studio project and the post tools named in each recipe. Use when the user wants a named visual effect applied to their own photo, product or clip, or asks what effects are available. Not for free-form prompts (seedance-prompt), whole-clip restyles that are not on the menu (seedance-restyle), or multi-scene films (film-production).",
+      "description": "Orchestrator. Offer a menu of 45 named video effects (street colossus, incline, clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and grab and more), let the user pick one, inspect their photo or clip, write that effect's Seedance 2.5 prompt from its recipe, run prompt-review, submit a 480p draft through ark-mcp, save and QA the take, then promote under the project approval mode. Sequences seedance-prompt, prompt-review, ark-mcp, seed-genjutsu (restyle) (video-to-video effects), the Studio project and the post tools named in each recipe. Use when the user wants a named visual effect applied to their own photo, product or clip, or asks what effects are available. Not for free-form prompts (seedance-prompt), whole-clip restyles that are not on the menu (seed-genjutsu (restyle)), or multi-scene films (film-production).",
       "readme_summary": "Select a named effect recipe for the current source, preserve observed identity and wardrobe, and validate supported generation in the owning project's workflow.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -442,15 +442,6 @@
       "upstream_hash": null,
       "overlay_notes": null
     },
-    "seedance-motion-recast": {
-      "kind": "leaf",
-      "description": "Write Seedance motion-transfer prompts to rebuild cast and world around the motion of an existing clip. Use for performance-preserving recast. Use object swap for one changed element or restyle for the same cast in another medium.",
-      "readme_summary": "Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, selected identity references, source-audio preservation and a 480p probe ladder.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
-    },
     "seedance-music-video": {
       "kind": "orchestrator",
       "description": "Write Seedance music-video prompts from a song, artist brief, or requested format. Map song sections, beat density, performer intent, camera, lyric timing, native versus supplied audio, and natural scene duration into the six-part formula. Cover rap, dance, performance, narrative, abstract, vertical, and custom formats. Use for song-driven visual direction, lyric/performance videos, or music-video revisions. This prompt-only leaf does not generate media; the caller composes only requested specialist axes and owns review and submission.",
@@ -459,15 +450,6 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
-    },
-    "seedance-object-swap": {
-      "kind": "leaf",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in.",
-      "description": "Write Seedance 2.5 Object Swap prompts that replace one named element in existing footage (a character, outfit, product, prop or object, or the location behind the subjects) and preserve everything else as filmed: performance, camera path, cuts, lighting and event order. Covers the five-part swap contract (identification, object count, Timeline Inheritance, residual-original guard, preservation), contact and occlusion windows, selected identity views for character swaps, unchanged source or native audio, and swap QA. Use for product placement, competitor-to-own SKU swaps, wardrobe changes, single-character replacement or location swaps on a kept take. Not for rebuilding the whole cast or world around the source motion (seedance-motion-recast), whole-frame style changes (seedance-restyle), new T2V/I2V shots, or task submission.",
-      "readme_summary": "Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, selected character references, source-audio preservation and swap QA."
     },
     "seedance-pacing-presets": {
       "kind": "leaf",
@@ -505,15 +487,6 @@
       "upstream_hash": null,
       "overlay_notes": null
     },
-    "seedance-restyle": {
-      "kind": "leaf",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in.",
-      "description": "Write Seedance 2.5 Restyle prompts that redraw an entire existing clip in a new visual style (2D cel anime, watercolor, claymation, needle felt, toy miniature, stylized 3D, pixel art, woodblock, film noir and 20+ more, or a custom style reference image) while keeping its performance, subject positions, motion, camera path, cuts and timing. Covers the style catalog, the style-only reference role, medium-matched identity anchors, an environment-image recipe that restyles the background while keeping the same place, edit and reference routes, source-audio preservation, a 480p test ladder, and restyle QA. Use to turn live action into animation, change the medium of an animated clip, or match a house style. Not for replacing the cast or world (seedance-motion-recast), swapping one element (seedance-object-swap), grading or relighting the original look (seedance-vfx-prompt), or task submission.",
-      "readme_summary": "Write Seedance 2.5 Restyle prompts that redraw a whole clip in one of 24 visual styles or a custom style reference while keeping its content, motion, camera and cuts, with medium-matched identity references, an environment-image recipe that keeps the same place and restyles the background too, source-audio preservation and a 480p probe ladder."
-    },
     "seedance-shot-design": {
       "kind": "leaf",
       "description": "Plan requested shot coverage, camera paths, spatial or lighting relationships, or a repair for an observed readability problem. Use for planning and prompt wording.",
@@ -522,24 +495,6 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in. Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
-    },
-    "seedance-vfx-pipeline": {
-      "kind": "orchestrator",
-      "description": "End-to-end pipeline for Seedance video-to-video VFX shot production. Composes seedance-vfx-prompt, seedance-object-swap, seedance-motion-recast, seedance-restyle, source-subject-map, the ark-mcp tools, ffmpeg-side-by-side-comparison, and the project's Studio review surface to take a source clip and change description through a reviewed, saved, manifested asset. Routes each shot to a VFX edit, an Object Swap (character, outfit, product, prop, object, or location swap), a Motion Transfer recast (keep source motion, rebuild cast and world), or a Restyle (redraw the clip in a new medium), and runs batch variants that turn one approved take into N market, talent, or product variants. Invoke when the user wants to run a full VFX, swap, or recast shot \u2014 write prompt, submit task, poll, download, compare, and review \u2014 rather than just write a prompt. Supports both Seedance 2.0 and 2.5; default to 2.5 (omni_reference_task_type=edit) for full-duration edits.",
-      "readme_summary": "Run a complete Seedance video-to-video VFX, Object Swap, Motion Transfer or Restyle shot, or batch variants of one take, and keep source, prompt, outputs, comparison and QA synchronized in the project manifests and Studio project.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
-    },
-    "seedance-vfx-prompt": {
-      "kind": "leaf",
-      "description": "Write prompts for edits to existing footage: background replacement, creature or object integration, world changes, relighting, weather, dialogue, and timed camera effects. Default to Seedance 2.5 structured edit-goal grammar; retain legacy 2.0 headings and compact VFX recipes for explicitly selected supported paths. Use source inspection, ordered @Video N/@Image N bindings, a declared may-change/must-preserve contract, physical lighting, layered space, timing, audio, and face-fidelity QA. Exclude single-element swaps (seedance-object-swap), whole-frame restyles (seedance-restyle), new T2V/I2V shots, still-image creation, whole-cast motion recasts, and task submission; the caller owns the generation lifecycle.",
-      "readme_summary": "Write Seedance 2.5 video-to-video edit prompts for background replacement, object integration, relighting, weather and timed effects, with a may-change/must-preserve contract.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
     },
     "seedance-virtual-portrait": {
       "kind": "leaf",
@@ -666,15 +621,6 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
-    },
-    "source-subject-map": {
-      "kind": "leaf",
-      "description": "Analyze an existing source clip into an auditable subject map before recasting, swapping, or VFX-editing footage with several subjects or objects. Records source hash and probe data, cuts, subjects with observable descriptors (screen position, clothing, action), swappable objects with per-cut counts, occlusions, hand/object contact windows, speakers with speech windows, on-screen text and logos, and open ambiguities, confirmed by a per-cut keyframe spot-check. Observable descriptors only; never identifies real people. Open ambiguities block downstream prompt writing. Analysis only; excludes media generation and prompt writing.",
-      "readme_summary": "Map a source clip's cuts, subjects, objects, contacts, speakers and on-screen text into a hash-bound subject_map.json before recast, swap or VFX edits; open ambiguities block prompt writing.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
     },
     "static-ad-batch": {
       "kind": "leaf",
@@ -828,6 +774,15 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": "Reviewed staged ZIP updater with known-base conflict handling, protected local preferences, safe aliases and explicit apply/execution gates."
+    },
+    "seed-genjutsu": {
+      "kind": "orchestrator",
+      "description": "Orchestrator for transforming existing footage with Seedance: replace one character, outfit, product, prop or location; rebuild cast and world around source motion; restyle the same content; or add VFX, weather, relighting and scoped dialogue edits. Also use for source-subject analysis and batch variants. Supports analysis-only, prompt-only and explicitly authorized production through review, registration, recovery and local persistence. Character swaps, restyles and motion transfers include default-on Seedream 5.5 visual preparation. Not for character-sheet creation, portrait management, template adaptation or general new-shot prompts.",
+      "readme_summary": "Analyze and transform footage; character swaps, restyles and motion transfers add default-on Seedream 5.5 preparation, with explicit opt-out, frame-first visual references for restyle/recast, and registered QA/selection before video.",
+      "dependencies": [],
+      "source_revision": "workspace",
+      "upstream_hash": null,
+      "overlay_notes": "Consolidated source transformation modes; preserves historical payloads, stable rule IDs, source timing/audio scope, direct inputs and independent marketing/review/approval gates. Character swaps retain identity-first scene preparation. Restyle/motion transfer adds default-on actual-frame-first Seedream 5.5 visual preparation with optional declared refs, complete prechecks including frame-only synthesis, immutable upstream selection lineage and supplied-then-generated downstream order. Explicit off/words-only/no-image-generation wins; absent user imagery is not opt-out. Other swap classes/VFX unchanged."
     }
   }
 }

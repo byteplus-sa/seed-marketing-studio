@@ -11,7 +11,7 @@ description: >-
   a version count, reports available costs, and tracks per-segment refinements. Use for
   "make this edit with my product", aura-farming, fashion and product-launch
   formats. Planning only. Not for direct-reference adaptations (template-factory), recasting
-  one clip (seedance-motion-recast), one-element swaps (seedance-object-swap)
+  one clip (seed-genjutsu (motion-recast)), one-element swaps (seed-genjutsu (object-swap))
   or single shot prompts (seedance-prompt).
 ---
 
@@ -46,9 +46,9 @@ generator. Composition hints below are prose for the caller.
 | --- | --- |
 | Same edit structure and motion design, new subjects, per-segment control and targeted fixes | this skill |
 | Authorized source-video adaptation, direct reference or explicit storyboard | `template-factory` |
-| One clip, keep performance and camera, rebuild cast and world | `seedance-motion-recast` |
-| One clip, replace one named element, keep source pixels | `seedance-object-swap` |
-| One clip, same cast in a new medium | `seedance-restyle` |
+| One clip, keep performance and camera, rebuild cast and world | `seed-genjutsu` (motion-recast) |
+| One clip, replace one named element, keep source pixels | `seed-genjutsu` (object-swap) |
+| One clip, same cast in a new medium | `seed-genjutsu` (restyle) |
 | One static exact graphic | `html-graphic-render` |
 | Animated composition, timeline, keyframes, render | `hyperframes` skills (this skill plans, they build) |
 | One shot prompt | `seedance-prompt` |

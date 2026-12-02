@@ -137,7 +137,34 @@ the registry or the approval mode. Load only specialists needed for the current 
 
 All general Seedance prompt writing, edits and extensions route to the single
 `seedance-prompt` capability, independent of the selected exact model.
-Specialized dialogue and editing leaves remain available. Preserve the supplied exact model and saved
+Specialized dialogue guidance remains available. Source transformations route
+to the single `seed-genjutsu` orchestrator: source-analysis, object-swap,
+motion-recast, restyle and VFX edit modes share internal references, with
+execution enabled only by explicit production scope. Analysis-only and
+prompt-only do not upload, generate or create production state. Character
+sheets, portrait management and template adaptations remain separate.
+Character-class swaps add default-on Seedream 5.5
+[scene-image preparation](.agents/skills/seed-genjutsu/references/scene-image.md);
+explicit off wins and other swap classes/VFX stay unchanged. Announce the
+necessary still stage when existing production authorization covers it; honor
+no-image limits and explicit image pins without new financial/per-stage approval.
+Precheck the image operation and original-video plus all-images combination
+before dependent assets. Prompt-only returns two blocks with a pending scene
+slot; analysis writes no image prompt. Production registers/persists/QA/selects
+the still, then rebinds video for native Draft and unchanged-input promotion.
+Restyle and motion transfer also use default-on
+[visual preparation](.agents/skills/seed-genjutsu/references/visual-reference.md):
+actual full source-frame Image1, optional supplied Image2+ with declared
+style/identity/scene roles, Seedream 5.5, then original video with supplied
+refs Image1..N and selected generated still ImageN+1 (Image1 if none).
+The raw frame is not added downstream. Absent choice means `scene_image: on`;
+explicit off, words-only/no-image-generation wins, not a missing user image.
+Precheck both complete combinations, including frame-only synthesis, before
+dependent assets. Approved brief defines targets without invented canon/brand
+facts; original video owns motion/camera/timing, never the appearance-only still.
+Keep character recipe/order, other swap classes and VFX unchanged; reuse the
+existing registry/immutable upstream selection lifecycle with mode-bound lineage.
+Preserve the supplied exact model and saved
 defaults. The project [execution profile](.agents/contracts/seedance-execution-profiles.md)
 binds provider, model, operation, transport and schema revision independently
 of capability evidence; unknown support remains unresolved. Audio-only and

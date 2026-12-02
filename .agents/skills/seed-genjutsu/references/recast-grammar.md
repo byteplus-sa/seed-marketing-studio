@@ -1,0 +1,168 @@
+# Recast Grammar
+
+Focused reference for [motion-recast guide](motion-recast.md). Read [the entrypoint](../SKILL.md)
+for mode selection, gates and caller responsibilities.
+
+Apply default-on [visual preparation](visual-reference.md). Image stage uses
+actual full-frame Image1, then optional supplied refs Image2+ by declared role.
+Video keeps original Video1, supplied Image1..N, then selected still ImageN+1
+(Image1 if none). Include the adapter's generated-role block in either route;
+prompt-only has two blocks with pending still, production waits for selection.
+Explicit off, words-only/no-image-generation uses direct templates with no
+still. A missing supplied image is not off: approved text-defined targets
+replace missing reference clauses, never invented identity/canon/brand facts.
+
+- [Authority split](#authority-split)
+- [Core template](#core-template)
+- [Mapping syntax](#mapping-syntax)
+- [Plan B: full-frame edit variant](#plan-b-full-frame-edit-variant)
+- [Worked example: two dancers, new cast, new location](#worked-example-two-dancers-new-cast-new-location)
+
+## Authority split
+
+State authority by attribute. Each input owns only what is listed for it.
+
+| Input | Owns | Supplies none of |
+| --- | --- | --- |
+| `@Video 1` source clip | Body motion, pose sequence, screen positions, camera path, framing changes, hard cuts, timing | People, faces, hair, clothing, props, products, location, colors, grade, text |
+| Character `@Image N` | Identity, hair, build, wardrobe shown on that view | Pose, background, panel layout, lighting of the sheet |
+| Product or prop `@Image N` | Shape, materials, color, markings | Hands, table, background |
+| Location `@Image N` | Layout, materials, light direction, time of day | People or vehicles in the image |
+| Selected generated `@Image N+1` when on | Approved mapped-target scene appearance | First-frame, editing master, mask, motion, camera or timing authority |
+| Text | Style, guards, dispositions, end states | Motion already defined by `@Video 1` |
+
+Inherit, do not restate. The source already defines the motion, so describe
+motion in text only to name who does what (the descriptor) or to fix a known
+failure. Retelling every move can conflict with the reference video.
+
+## Core template
+
+```text
+[Recast Goal]
+Rebuild @Video 1 with a new cast and world. Keep its motion; replace its
+appearance.
+
+[Motion Authority]
+@Video 1 defines only body motion, pose sequence, screen positions, camera path,
+framing changes, hard cuts, and timing. Use none of its people, faces, clothing,
+props, location, colors, or on-screen text.
+
+[Subject Mapping]
+<descriptor of source subject 1> becomes <Name 1>: @Image 1 (front) and
+@Image 2 (profile) define <Name 1>'s face, hair, build, and outfit.
+<descriptor of source subject 2> becomes <Name 2>: @Image 3 defines ...
+<descriptor of source subject 3> is removed; the space they occupied shows
+<location detail>.
+<descriptor of source group> remain as background extras dressed for <new world>.
+<source object descriptor> becomes <Product>: @Image 5 defines its shape,
+materials, and markings.
+@Image 6 defines the location: <layout, materials, light direction, time>.
+
+[Guards]
+Each new character wears only the outfit in their reference.
+Target anatomy and wardrobe win over donor silhouette and outfit, unless
+the brief explicitly locks source clothing for that named subject.
+Adapt joints and outline to target proportions; retain overall camera distance,
+contact anchors and coherent occlusions without stretching limbs.
+Exactly <N> people appear in every shot; <per-cut presence if it varies>.
+<Name 1> and <Name 2> keep their own faces and outfits through every turn,
+crossing, and cut.
+<residual-original guard for replaced objects>.
+
+[Style]
+<preset fragment or free text, in lighting -> lens -> grade -> sensor order>
+
+[Audio]
+<Requested sound intent; preserve native audio without a finishing pass.>
+```
+
+Rules for the blocks:
+
+- **Recast Goal** is one or two sentences. It names the whole-frame rebuild.
+- **Motion Authority** always lists both what the video supplies and that its
+  appearance is excluded. This is the one necessary exclusion in every recast.
+- **Subject Mapping** has one line per disposition, in the order subjects first
+  appear. Group multiple views of one subject on one line. For text-defined
+  targets, name approved identity/anatomy/wardrobe and scene choices instead of
+  inventing an image binding. State precisely which source content is kept.
+- **Guards** hold observable counts and ownership, not a list of fears. Pick
+  from the guard catalog only for risks present in this source.
+- **Style** never contradicts the location or character references. If the
+  preset changes the medium, it applies to every mapped element.
+- **Audio** follows the brief and verified operation support. Native audio
+  suffices unchanged; silence and post audio require explicit scope.
+
+## Mapping syntax
+
+A mapping line has three parts: **descriptor → name → reference role**.
+
+```text
+The dancer on the left in the red windbreaker who starts the arm wave becomes
+Mara: @Image 1 (front) and @Image 2 (left profile) define Mara's face, hair,
+build, and outfit.
+```
+
+- The descriptor is observable in the source: screen position, clothing,
+  action. Never a real name, and never inferred identity.
+- The name is a neutral production label for the new character, used in every
+  later block and cut.
+- Each image states which view it is and which attributes it defines.
+- Products and props belong to a named character when they are held:
+  `The phone in Mara's right hand, frame-left, becomes the Lumen X phone from
+  @Image 5.` The model reads left and right as the character's own side, so
+  name the hand by anatomy and add the frame side.
+- For a subject map, append the ID in review metadata rather than in the prompt
+  (`subj-01 -> Mara`), so the prompt stays readable.
+
+Do not write "@Images 1 through 4 define the four dancers." It never says which
+image maps to which dancer.
+
+## Plan B: full-frame edit variant
+
+Propose this only when the current reviewed output shows R2V keeps replaced
+source appearance; an additional probe is not required. After an explicit
+route choice, recheck both complete combinations and rebind/review/register. Edit
+mode treats `@Video 1` as the editing master, locks duration and aspect ratio
+to the source, and prefers 1–5 reference images.
+
+```text
+[Edit Goal]
+Edit @Video 1. Replace <approved mapped subjects, objects and environment>
+across the entire video, following the subject mapping below.
+Keep the motion, camera and <explicitly kept elements>.
+
+[Source Video Role]
+@Video 1 is the sole editing master for body motion, pose sequence, screen
+positions, camera path, framing changes, hard cuts, occlusion order, and timing.
+Use none of its people, faces, clothing, props, location, colors, or on-screen
+text.
+
+[Subject Mapping]
+<same mapping lines as the core template>
+
+[Guards]
+<same guard lines as the core template>
+
+[Edit Scope]
+Replace each mapped person's face, hair, build and clothing, each mapped object,
+and <approved location replacement>. Preserve explicitly kept elements.
+The entire video contains exactly <N> people with the stated per-cut presence.
+
+[Timeline Inheritance]
+Each new character inherits every appearance, movement, occlusion, and exit of
+the source subject mapped to them, including timing, path, and speed changes.
+
+[Style]
+<preset fragment>
+
+[Audio]
+<Requested sound intent; preserve native audio without a finishing pass.>
+```
+
+Whole-frame replacement wording is valid only when the approved mapping replaces
+all subjects and scenery; otherwise name only approved replacements.
+
+## Worked example: two dancers, new cast, new location
+
+Optional: read the [worked example](recast-example.md) only when a complete
+example is needed; it is not required for ordinary prompt assembly.
