@@ -307,7 +307,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-motion-design/SKILL.md",
-      "computedHash": "2d3cedbf5b35c208d346017b1130840707e74a31431d22d23e7c0bf06b4b2ccc"
+      "computedHash": "045e0f26f5fa8cd56c3c77c6042d76d3d708a23d282f4ee6a80fc9c35adb0b54"
     },
     "seedance-motion-recast": {
       "source": "./local",
@@ -331,7 +331,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-pacing-presets/SKILL.md",
-      "computedHash": "3143d01779839a2f9ba6d3712cedd7bfd2ca5da7ddd437d69c1ba98c81a0dbc9"
+      "computedHash": "05642353a03fad0cf9c4f0e2137a667bef613bfb4e1818ce043fe43343b62494"
     },
     "seedance-prompt": {
       "source": "./local",
@@ -362,7 +362,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-shot-design/SKILL.md",
-      "computedHash": "412302529562dd50ef2739f18fd8b3f18078cd3b63e6ccfad07d306bfd1f86e8",
+      "computedHash": "aacbc1b828db341f252db1c6420f2f0569a8b9c0d02e58882a51014d8539d3ea",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "seedance-vfx-pipeline": {

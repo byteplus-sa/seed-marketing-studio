@@ -435,8 +435,8 @@
     },
     "seedance-motion-design": {
       "kind": "leaf",
-      "description": "Write text-free Seedance motion-design prompts for product motion, explainers, animated plates and launch footage. Use for prompt wording. Route exact UI, typography or end-card animation execution to ad-motion-graphics.",
-      "readme_summary": "Write Seedance 2.5 motion-design prompts while routing exact typography and UI to deterministic post graphics and synthesized visual layers to Seedream.",
+      "description": "Write Seedance motion-design prompts for marketing footage, animated plates and explainers. Describe movement and identify exact graphic layers for deterministic finishing.",
+      "readme_summary": "Compose motion-design prompts and reserve exact marketing copy, charts, logos and UI for deterministic post graphics.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -471,8 +471,8 @@
     },
     "seedance-pacing-presets": {
       "kind": "leaf",
-      "description": "Turn a named pacing or rhythm preset \u2014 speed ramp, slow motion, slow-mo, bullet time, ramp up, flash in/out, impact moment, montage, montage pacing, cut rhythm, time-lapse, freeze frame, progressive or partial change (an outfit or material changing part by part), named cuts or transitions, timing, or speed up \u2014 into a canonical, timestamped motion, cut, and pacing block for a selected Seedance prompt. Use when the user or a shot plan asks to direct a scene's rhythm, tempo, or editing energy rather than only its content. Bullet time here is the freeze/slow-mo speed ramp; the camera-orbit technique belongs to seedance-camera-presets. Single Shot here is no-cuts pacing; the one-take pass-through camera path belongs to seedance-camera-presets.",
-      "readme_summary": "Compose prompt-only rhythm, speed ramps, time-lapse, freeze frame, progressive part-by-part changes and named picture/audio transitions, including match cuts, dissolves, wipes and J/L cuts.",
+      "description": "Describe shot timing, rhythm, speed ramps, progressive changes, named transitions and montage pacing for a Seedance prompt. Use for plain timings or an explicitly chosen technique.",
+      "readme_summary": "Describe plain timing, changing rhythms or requested speed ramps and transitions for a Seedance prompt.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -516,8 +516,8 @@
     },
     "seedance-shot-design": {
       "kind": "leaf",
-      "description": "Design Seedance coverage for requested shot lists, camera paths, hard spatial or lighting relationships, and observed readability failures. Return the relevant shot facts. Ordinary shots can go directly to the prompt writer.",
-      "readme_summary": "Plan intent-led Seedance coverage with readable performance, purposeful moves or holds, declared lighting and optional contrast heuristics.",
+      "description": "Plan requested shot coverage, camera paths, spatial or lighting relationships, or a repair for an observed readability problem. Use for planning and prompt wording.",
+      "readme_summary": "Plan requested coverage or resolve a specific readability problem while preserving source locks.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

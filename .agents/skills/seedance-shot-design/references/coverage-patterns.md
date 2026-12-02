@@ -1,10 +1,10 @@
 # Coverage patterns
 
 Focused reference for `seedance-shot-design`. Read [the entrypoint](../SKILL.md)
-for the procedure and the variety rules.
+for its scope.
 
 Each pattern is an optional artistic technique and a starting structure, not a
-guarantee of an outcome. Adapt the sizes and moves to the energy level, then
+guarantee of an outcome. Adapt the sizes and moves to the brief, then
 check the take. Wording for a named move belongs to the camera preset skill;
 wording for a named light setup belongs to the lighting preset skill.
 
@@ -119,7 +119,7 @@ Use when a subject moves through space.
 Use when a moment must land.
 
 - Shots: one or two moving shots, then a locked hold on the payoff.
-- What changes: the move stops. Record `contrast_hold` as the `static_reason`.
+- What changes: the move stops. A legacy plan may label this `contrast_hold`.
 - Watch for: a hold without readable intent. A `performance_hold` needs no
   preceding motion and may last throughout the scene.
 
@@ -217,7 +217,7 @@ kneeling, a child and an adult) and the height gap is the story.
 | Shape to investigate | Evidence needed | Scoped repair |
 | --- | --- | --- |
 | Wide, medium, two-shot, wide at equal length with no move | The intended beat is unreadable, not merely regular or still | Adjust framing, timing or staging only where needed; preserve purposeful repetition |
-| "Hold steady" as the default camera line | The static choice is unrecorded and applied everywhere | Record a `static_reason` or give the shot a move |
+| "Hold steady" as the default camera line | A locked frame hides an intended event | Reframe to expose that event while preserving intentional stillness |
 | One global lighting sentence for a multi-shot clip | Source and direction are unclear in individual shots | Name source and direction per shot; unchanged lighting is valid |
 | A project axis promising dolly and crane work that no shot line uses | The plan was written but never carried | Copy the axis into the shot lines or record the override |
 | Many unrelated beats in a long source | New framings do not create development | Refine hook, progression and payoff; separate internal shots from provider source count rather than prescribing more generations |

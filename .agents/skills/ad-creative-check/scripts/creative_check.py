@@ -246,6 +246,8 @@ def reveal_errors(check: dict[str, Any], document: dict[str, Any]) -> list[str]:
         return []
     if check["status"] == "not_applicable":
         return ["product_reveal: a brief requiring product identity cannot be not_applicable"]
+    if check["status"] == "pass" and not check["evidence"].strip():
+        return ["product_reveal: describe the observed product identity for a passing check"]
     if "reveal_time_s" in document:
         return timing_errors(check, document["reveal_time_s"])
     return []

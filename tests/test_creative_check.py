@@ -186,6 +186,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(self.run_report(dict(document, reveal_time_s=12.0))[0], 0)
         self.assert_invalid(dict(document, reveal_time_s=11.9), "at or before 11.9")
         self.assert_invalid(replace_check(document, "product_reveal", frames=[]), "needs frame paths")
+        self.assert_invalid(replace_check(document, "product_reveal", evidence="  "), "observed product identity")
         self.assert_invalid(replace_check(document, "product_reveal", status="not_applicable"), "not_applicable")
 
     def test_service_brief_can_omit_the_product_with_a_documented_reason(self) -> None:

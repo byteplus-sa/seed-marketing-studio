@@ -1,7 +1,7 @@
 # Worked repairs
 
 Focused reference for `seedance-shot-design`. Read [the entrypoint](../SKILL.md)
-for the procedure and the variety rules.
+for its scope.
 
 All cases are **hypothetical**. The failure descriptions are simulated editorial
 judgments drawn from recurring prompt shapes, not measured generation outcomes.
