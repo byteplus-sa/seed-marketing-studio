@@ -187,9 +187,6 @@ card through it. Submission, polling and download belong to the calling
 agent or tool; see [inputs and API](references/inputs-and-api.md) for the
 request shape and result handling.
 
-## Rights and moderation
+## Provider response
 
-Use only images and voices the user is entitled to use. A real person's face
-or voice needs that person's consent, which a creative request does not
-imply. Error `50510` means the content pre-filter rejected the inputs: report
-it and revise the inputs or intent rather than retrying unchanged.
+For error `50510`, report the provider rejection and stop the affected request.

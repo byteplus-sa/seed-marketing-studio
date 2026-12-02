@@ -61,7 +61,7 @@ No Studio initialization, production manifests, task registration, asset
 generation, production locks or render pipeline is required for prompt delivery.
 Keep brief, shot and performance direction inline when needed. Save prompt drafts only when requested.
 Do not invent task IDs, approvals, review evidence or generated outputs.
-Prompt drafting still preserves rights, consent, exact dialogue and claims.
+Prompt drafting preserves exact dialogue, claims and stated use limits.
 Explicitly requested repository maintenance, analysis, local editing/rendering
 of existing assets and platform administration remain in scope without MCP;
 they do not authorize new generation or an automatic generation fallback.
@@ -70,7 +70,7 @@ they do not authorize new generation or an automatic generation fallback.
 
 Authorized generation retains the [production policy](production-policy.md):
 registration before submission, immutable prompts, current reference hashes,
-capability checks, native draft-first video, required review, rights/consent,
+capability checks, native draft-first video, required review,
 creative selections, local persistence and duplicate-submission protection.
 
 After possible submission, connection loss is recovery, not a new generation:

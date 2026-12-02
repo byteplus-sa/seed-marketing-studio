@@ -28,8 +28,7 @@ Correct model boundaries to the measured cuts and record every correction.
     "duration_s": 12.48,
     "fps": 30,
     "aspect_ratio": "9:16",
-    "has_audio": true,
-    "rights": "owned | permitted | unknown"
+    "has_audio": true
   },
   "segments": [
     {

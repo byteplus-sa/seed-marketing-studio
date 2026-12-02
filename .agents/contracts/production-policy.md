@@ -10,7 +10,7 @@ writing-only handoff.
 
 ## Stage evidence and authorization
 
-Draft brief and scene breakdown can identify assets before canon exists. Before dependent production generation, require the appropriate approved recurring/critical elements and declared reference roles. Canon may be created by static sheet generation, deterministic HTML-entrypoint rendering, **or** by acquiring and approving real brand/product/logo assets; prompt-only authoring may deliver a draft without generating or downloading assets. When the brief borrows visual or motion grammar from cited footage, obtain decodable media and inspect actual timestamped picture and relevant sound. Inspiration-only use translates observations into direction without source conditioning. An authorized adaptation uses `template-factory`, with direct source-video reference by default or storyboard on explicit request. Check rights, selection and the full input combination before dependent assets. A storyboard-only request stops at its requested deliverable. Native inspection is preferred; permitted capable fallback or documented human evidence follows privacy and offline constraints. Transcripts and sparse frames do not prove continuous motion or listening.
+Draft brief and scene breakdown can identify assets before canon exists. Before dependent production generation, require the appropriate approved recurring/critical elements and declared reference roles. Canon may be created by static sheet generation, deterministic HTML-entrypoint rendering, **or** by acquiring and approving real brand/product/logo assets; prompt-only authoring may deliver a draft without generating or downloading assets. When the brief borrows visual or motion grammar from cited footage, obtain decodable media and inspect actual timestamped picture and relevant sound. Inspiration-only use translates observations into direction without source conditioning. An authorized adaptation uses `template-factory`, with direct source-video reference by default or storyboard on explicit request. Check selection and the full input combination before dependent assets. A storyboard-only request stops at its requested deliverable. Native inspection is preferred; permitted capable fallback or documented human evidence follows privacy and offline constraints. Transcripts and sparse frames do not prove continuous motion or listening.
 
 The normal flow is brief → draft breakdown → required canon → optional storyboard → optional requested lip-sync audio → shot generation → review → assembly → delivery. Entry and exit evidence live in film-production's stage/handoff contracts. Stage completion cannot be inferred from filenames.
 
@@ -50,7 +50,7 @@ apply only in strict mode; draft-first applies in both modes. Do not load strict
 references in default mode merely because a prompt is generation-bound.
 
 In default mode, confirm scope, supported capabilities, exact prompt and input
-hashes, ordered bindings, current reference selections, rights, applicable ad
+hashes, ordered bindings, current reference selections, applicable ad
 facts/disclosures and duplicate/registry state before generation. Inspect
 the actual result for the requested content, obvious defects and delivery
 fitness, including playback/listening for those modalities. Default is not a
@@ -84,8 +84,7 @@ containment still apply. Inspection never creates a selection or decision and
 does not make the candidate eligible for generation. Review the actual answer
 and use the existing decision writer only after a genuine passing inspection.
 
-Neither review mode grants rights, likeness/voice consent or
-publishing scope. Marketing claims still need supported market-scoped facts;
+Voice cloning and publication have their own scope. Marketing claims still need supported market-scoped facts;
 testimonials cannot be fabricated; brand rules and platform-required
 disclosures still apply. Paid-ad disclosure records quote the user's actual
 decision, not an agent-written quote. L3-L5 native/local sign-off remains
@@ -98,7 +97,7 @@ because an estimate exceeds a legacy cap. Legacy budget fields are inert.
 Cost forecasts and confirmed billing remain separate reporting data; missing
 prices are unknown, never assumed free. Numeric cost metadata must remain
 finite and non-negative. Resource cardinality (`max_variants`), provider/API
-limits, native drafts, rights/consent, creative approval modes, duplicate
+limits, native drafts, creative approval modes, duplicate
 protection and registry locks remain unchanged.
 
 ## Persistent production workspace
@@ -252,9 +251,7 @@ Directorial defaults remain disclosed proposals until accepted. In
 `approve_for_me`, the agent may confirm a coherent set against the brief and
 record the choices and reasons. In `ask_for_approval`, record recommendations
 and wait for the user's acceptance. Preserve explicit user choices and their
-evidence across turns within scope. Unknown rights, real-person identity, and
-consent facts require their own authorization and cannot be supplied by the
-creative decision mode. A generation request does not approve its result.
+evidence across turns within scope. A generation request does not approve its result.
 
 Provider success sets `review`. In `approve_for_me`, inspect every candidate
 with modality-appropriate evidence, reject hard-gate failures, rank passing
@@ -319,7 +316,7 @@ in post with FFmpeg or HyperFrames. A transparent delivery graphic and a
 solid-background model reference are separate assets; never use a white matte
 as fake transparency.
 
-Single-person references should preserve the intended identity and avoid cloning. Clean a sheet only for the requested reference policy or observed duplicate-face defect. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Visual inspection and model-assisted inspection support a mode-authorized decision only when they cover the required criteria; unavailable verification remains unresolved. Real-person likeness and voice consent require separate evidence.
+Single-person references should preserve the intended identity and avoid cloning. Clean a sheet only for the requested reference policy or observed duplicate-face defect. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Visual inspection and model-assisted inspection support a mode-authorized decision only when they cover the required criteria; unavailable verification remains unresolved.
 
 An explicitly selected supported conditioning input is a promoted composition or motion reference, not a control-only asset. Record the selected manifest, current hash, reference_image/reference_video role, and control_only false. Changing the flag alone does not grant approval.
 

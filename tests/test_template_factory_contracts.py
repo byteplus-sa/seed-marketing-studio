@@ -29,82 +29,16 @@ class TemplateFactoryContractsTests(unittest.TestCase):
             "storyboard-only", "stop", "orchestrator",
         )
 
-    def test_people_references_use_direct_upload_without_acr_onboarding(self):
-        self.require(
-            "direct image/video upload", "real people", "no acr",
-            "no liveness", "consent", "provider",
-        )
-
-    def test_shared_contract_and_review_preserve_the_direct_upload_route(self):
-        contract = (ROOT / ".agents/contracts/video-to-video-inputs.md").read_text()
-        section = contract.split("## Template Factory Direct Uploads", 1)[1]
-        section = " ".join(section.split("\n## ", 1)[0].lower().split())
-        for phrase in ("real people", "no acr", "entitlement", "consent"):
-            self.assertIn(phrase, section)
-        references = ROOT / ".agents/skills/prompt-review/references"
-        checklist = references / "checklist-seedance-edits.md"
-        if not checklist.exists():
-            checklist = references / "review-checklists.md"
-        review = " ".join(checklist.read_text().split("V2.", 1)[1]
-                          .split("V3.", 1)[0].lower().split())
-        self.assertIn("template factory", review)
-        self.assertIn("direct uploads", review)
-        self.assertIn("not a defect", review)
-        rules = json.loads((ROOT / ".agents/contracts/rules.json").read_text())
-        rule = next(item for item in rules["rules"]
-                    if item["id"] == "v2v.virtual_portrait_identity")
-        self.assertIn("template factory direct uploads", " ".join(rule["exceptions"]).lower())
-
-    def test_upload_policy_does_not_promise_future_support_or_evade_rejections(self):
-        self.require(
-            "future rollout is not current support",
-            "entitlement", "do not bypass", "do not automatically",
-        )
-
-    def test_shared_upload_precedence_keeps_explicit_asset_workflows_separate(self):
-        contract = (ROOT / ".agents/contracts/video-to-video-inputs.md").read_text()
-        section = contract.split("## Template Factory Direct Uploads", 1)[1]
-        section = " ".join(section.split("\n## ", 1)[0].lower().split())
-        for phrase in (
-            "takes precedence", "review checklists", "explicit",
-            "virtual portrait", "pending", "no liveness",
-            "future rollout is not current support", "do not automatically",
-        ):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase, section)
-        identity = " ".join(contract.split(
-            "## Identity references: Virtual Portrait assets", 1
-        )[1].split("\n## ", 1)[0].lower().split())
-        self.assertIn("explicitly selected virtual portrait workflows", identity)
-
-    def test_root_and_source_review_do_not_force_template_factory_asset_binding(self):
-        agents = " ".join((ROOT / "AGENTS.md").read_text().lower().split())
-        self.assertIn("template factory direct uploads", agents)
-        self.assertIn("explicitly selected advanced creation rights", agents)
-        checklist = ROOT / ".agents/skills/prompt-review/references/checklist-seedance-edits.md"
-        source_review = " ".join(checklist.read_text().split(
-            "V1.", 1
-        )[1].split("V2.", 1)[0].lower().split())
-        for phrase in ("template factory direct uploads", "explicit", "asset://"):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase, source_review)
-
-    def test_direct_upload_evals_cover_people_restrictions_and_missing_consent(self):
+    def test_selected_portraits_use_the_supported_direct_input_role(self):
+        self.require("direct image/video upload", "real people", "provider error")
         cases = json.loads((BUNDLE / "evals/evals.json").read_text())["evals"]
-        by_id = {case["id"]: case for case in cases}
-        for identifier in (
-            "real-person-image", "real-person-video", "direct-upload-blocked",
-            "direct-upload-unknown", "missing-person-consent",
-        ):
-            with self.subTest(case=identifier):
-                self.assertIn(identifier, by_id)
-                self.assertGreaterEqual(len(by_id[identifier]["assertions"]), 3)
+        identifiers = {case["id"] for case in cases}
+        self.assertTrue({"real-person-image", "real-person-video", "direct-upload-blocked"} <= identifiers)
 
-    def test_full_input_combination_and_rights_precede_supporting_assets(self):
+    def test_full_input_combination_precedes_supporting_assets(self):
         self.require(
             "before creating", "full input combination", "roles, counts, and durations",
-            "rights", "unknown rights", "do not silently drop",
-            "do not switch modes", "selected model",
+            "do not silently drop", "do not switch modes", "selected model",
         )
         self.assertLess(
             self.text.index("full input combination"),

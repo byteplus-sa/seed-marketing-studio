@@ -4,9 +4,9 @@
     {
       "skill": "seedance-prompt",
       "before_lines": 1336,
-      "after_lines": 202,
+      "after_lines": 200,
       "before_bytes": 62913,
-      "entry_bytes": 11654,
+      "entry_bytes": 11578,
       "references": [
         ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
         ".agents/skills/seedance-prompt/references/keyframes-storyboards-blockouts.md",
@@ -30,16 +30,16 @@
           ".agents/skills/seedance-prompt/SKILL.md",
           ".agents/skills/seedance-prompt/references/scene-action.md"
         ],
-        "loaded_bytes": 22785,
+        "loaded_bytes": 22709,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seedance-vfx-prompt",
       "before_lines": 1044,
-      "after_lines": 245,
+      "after_lines": 234,
       "before_bytes": 51833,
-      "entry_bytes": 13234,
+      "entry_bytes": 12710,
       "references": [
         ".agents/skills/seedance-vfx-prompt/references/compact-legacy.md",
         ".agents/skills/seedance-vfx-prompt/references/fidelity-and-continuity.md",
@@ -57,7 +57,7 @@
           ".agents/skills/seedance-vfx-prompt/SKILL.md",
           ".agents/skills/seedance-vfx-prompt/references/seedance-25-edit.md"
         ],
-        "loaded_bytes": 21693,
+        "loaded_bytes": 20994,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },

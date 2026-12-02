@@ -192,8 +192,8 @@ records each element's level and lets one element sit below the default.
 | --- | --- |
 | L1 subtitles and text, L2 dubs | Follow the project `approval_mode`. Under `approve_for_me` the agent may accept target text for production (`agent_accepted`) and select passing takes; the text stays **unverified** in every report until a native speaker confirms it (`native_checked`). |
 | L3 casting, L4 cultural changes, L5 new scripts | **Require** a native-speaker or local reviewer sign-off decided by the reviewer or the user (never the agent) and quoting their words, bound to the SHA-256 of `inventory.md`, `translation.md` and the reviewed card fields, before final-resolution generation and before delivery. 480p drafts may run before it. A change to any of them makes the sign-off stale. Record format: [native review](references/native-review.md). |
-| Talent | Only authorized, `Active` Virtual Portraits or approved `library/talent` entries pinned and accepted for this campaign. Casting follows the user's `casting_notes`, never a stereotype of the market. |
-| Real voices | Cloning or keeping a real person's voice needs that person's recorded consent; prefer voices of invented characters. |
+| Talent | Use selected direct references or approved `library/talent` entries pinned and accepted for this campaign. Casting follows the user's `casting_notes`, never a stereotype of the market. |
+| Real voices | For voice cloning, retain the speaker’s scoped voice authorization. Preserve existing source audio when requested. |
 | Paid delivery | One disclosure decision record per deliverable, listing every target jurisdiction it covers, asked and recorded per [ad compliance](../../contracts/ad-compliance.md#disclosure-decision-per-paid-deliverable). The source market's decision never carries over. Internal reels stay label-free. |
 
 ## QA checklist

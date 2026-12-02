@@ -68,8 +68,8 @@ requiring new acting. A market row delegates scope to `ad-localize`.
    hook IDs from the `seedance-ugc-ads` hook library, element IDs for talent,
    product, outfit and location, language codes, market IDs (kebab-case, the
    folder name of the market card), ratios.
-3. **Approved references for every new value**: Virtual Portrait `asset://`
-   views for talent, official or authorized packshots for products, garment
+3. **Approved references for every new value**: selected photos, clips or explicitly selected library assets
+   for talent, official or authorized packshots for products, garment
    and location sheets. A missing or unapproved reference blocks only the rows
    that need it.
 4. **Optional unit cost per axis** in USD from current pricing for the route and
@@ -343,8 +343,7 @@ full table is in [axis routing](references/axis-routing.md#project-paths).
   beat only; a language row translates the locked script; no row invents a
   claim, offer or testimonial. Check rows against
   `.agents/contracts/ad-compliance.md`.
-- **Real people stay authorized.** Talent rows use Virtual Portrait or
-  authorized `asset://` references per `seedance-virtual-portrait`.
+- Bind each talent row to its selected reference in a supported input role.
 - **Text stays in post.** Supers, captions and CTAs are added per ratio in
   Studio, never prompted into generated footage.
 

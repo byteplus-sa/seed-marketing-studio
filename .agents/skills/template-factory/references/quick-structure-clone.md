@@ -11,7 +11,7 @@ the storyboard, the per-beat motion breakdown and the reusable recipe.
 | --- | --- |
 | One ad for one product, structure is what matters | Authorized source conditioning is wanted (direct-reference factory mode) |
 | A compact inspected beat sheet is sufficient | Longer or denser edits need bounded inspection with source offsets and continuity notes |
-| Motion can be re-staged freely | Source motion must carry through with rights and compatible inputs (direct-reference factory mode) |
+| Motion can be re-staged freely | Source motion must carry through using compatible inputs (direct-reference factory mode) |
 | Product, CTA and supported facts are known | A music-led montage whose cut grid must be rebuilt shot by shot (compose with `reference-edit-rebuild`) |
 
 A quick structure clone **is** a reference-ad recreation: the reference's own
@@ -34,7 +34,7 @@ top of it.
 
 ## Steps
 
-1. **Rights check first.** The reference supplies structure only. Keep analysis
+1. **Use for structure only.** The reference supplies structure only. Keep analysis
    in de-identify mode; follow
    [scope and evidence](../SKILL.md#scope-and-evidence):
    never bind the reference video or its frames, never carry over its
@@ -102,7 +102,7 @@ top of it.
 
 | Work | Stage | Exit evidence |
 | --- | --- | --- |
-| Reference intake, rights check, product card | `brief-development` | reference hash, product card, CTA |
+| Reference intake and product card | `brief-development` | reference hash, product card, CTA |
 | Beat sheet, product mapping and shot plan | `scene-breakdown` | `beat-sheet.md` with reference hash and every beat mapped or flagged; one `shot.md` per clip with its shot plan |
 | Product reference | `canon-elements` | approved product reference with hash |
 | Storyboard | `storyboard-visual-plan` | skip with a reason only when pending/review, out of scope, and prerequisites are complete; preserve completed/skipped decisions |
@@ -111,7 +111,7 @@ top of it.
 
 ## Still required
 
-Skipping stages never skips gates: rights and de-identification checks,
+Skipping stages never skips gates: source-role and de-identification checks,
 mode-appropriate preflight and required review, registry entries before any
 paid submission, draft-first review, hash-bound selections, and the Studio
 stage-exit checks all apply as in the full factory.

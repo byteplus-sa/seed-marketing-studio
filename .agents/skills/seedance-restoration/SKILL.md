@@ -48,20 +48,14 @@ lifecycle, use the `ark-mcp` tools.
 
 Input: a source clip prepared per the
 [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)
-(rights decision, probe data, SHA-256, source with its soundtrack), the
+(probe data, SHA-256, source with its soundtrack), the
 requested cleanup targets, and the may-change / must-preserve contract.
 
 Output: a Seedance 2.5 structured-edit prompt with the selected source bound as
 `@Video 1`, the parameters, the ladder rung, and audio scope. The caller
 owns prompt review, the task registry and submission.
 
-**People in the footage.** Archival footage usually shows real people. The
-provider rejects a realistic person in a video input with `PrivacyInformation`;
-the only route is the contract's `asset://` video, registered under the
-depicted people's authorization. Without that authorization the generative
-route is closed: never crop, blur, stylize or re-encode the footage to pass the
-check, and offer the deterministic route (VOD enhancement or FFmpeg filters)
-instead. Footage without people binds normally.
+Use the selected footage as the video reference, including footage that shows people. If the provider rejects the input, report the error and stop that request.
 
 ## Source timing
 
@@ -303,7 +297,7 @@ direction.
   direction"), and face protection ("never waxy, plastic, or warped") belong in
   every prompt that preserves people.
 - **Submission.** `omni_reference_task_type="edit"`, the selected source as
-  `@Video 1` (an `asset://` video when people are visible), explicit
+  `@Video 1`, explicit
   `resolution: "480p"`, boolean `draft: true`, audio controls matching verified support,
   `watermark: false` only when the tool supports the parameter. Duration and
   ratio lock to the input — do not set them.
@@ -329,8 +323,7 @@ direction.
 10. Full fractional source timing, frame timestamps, cuts and audio tails are
     preserved; any derivative has current requirement evidence and explicit
     adaptation approval, with separate measurements, spans and hashes.
-11. Rights recorded; the selected source is bound, as an `asset://` video when
-    people are visible; the prompt preserves the requested audio scope.
+11. The selected source is bound and the prompt preserves the requested audio scope.
 12. Full-span native Draft first; any additional partial probe is optional,
     explicitly approved and not delivery. Grain is judged at final resolution.
 13. The Seedance output was **verified by direct inspection** (defect gone,

@@ -14,13 +14,13 @@ flowchart TD
   B -- yes --> C{Exact text, UI, logo or<br/>counter only?}
   C -- yes --> G[deterministic_graphic]
   C -- no --> L[motion_layout]
-  B -- no --> D{User-owned footage<br/>that stays as is?}
+  B -- no --> D{Selected footage<br/>that stays as is?}
   D -- yes --> K[keep]
   D -- no --> E{Only timing, speed or<br/>transition changes?}
   E -- yes --> P[post_effect]
-  E -- no --> F{Rights cover source footage<br/>and one element changes?}
+  E -- no --> F{Source footage is selected for editing<br/>and one element changes?}
   F -- yes --> S[object_swap]
-  F -- no --> H{Rights cover source footage<br/>and motion must be kept?}
+  F -- no --> H{Source footage is selected for editing<br/>and motion must be kept?}
   H -- yes --> M[motion_recast]
   H -- no --> N[fresh_generation]
 ```
@@ -34,8 +34,8 @@ flowchart TD
 | `keep` | Place the user's own footage unchanged | Record the source hash |
 | `post_effect` | FFmpeg or HyperFrames | Speed ramps, flashes, freezes, zooms, transitions |
 | `fresh_generation` | Seedream first frame with the locked identity references, then Seedance 2.5 image-to-video (no `ratio` with a first frame), prompt per `seedance-prompt` | Default for people-led edits: 5-8 distinct setups, each generated once and cut into many short appearances. Elsewhere, needs a recorded reason |
-| `motion_recast` | `seedance-motion-recast` | Source clip, rights recorded, cast and world rebuilt around the same performance |
-| `object_swap` | `seedance-object-swap` | One named element changes, rest preserved; footage owned or permitted |
+| `motion_recast` | `seedance-motion-recast` | Selected source clip, cast and world rebuilt around the same performance |
+| `object_swap` | `seedance-object-swap` | One named element changes, rest preserved; footage selected for the edit |
 
 ## Reasons that justify generation
 
@@ -78,7 +78,7 @@ substitute for a moving shot.
 ## Reference footage as input
 
 Binding the reference itself as a video input is allowed only for
-`motion_recast` and `object_swap` with recorded rights, the selected source
+`motion_recast` and `object_swap` with the selected source
 and the [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 For layered and generated routes, describe the reference's structure and motion
 in text and measurements; do not bind its frames.

@@ -298,7 +298,7 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 | **seedance-product-demo-ads** | Design product demonstrations with supported mechanisms, visible action and result, continuity records and honest evidence boundaries. |
 | **seedance-drama-ads** | Create beautiful, original stories around any product with an open creative approach, preserving product facts and the user's scope. |
 | **ad-motion-graphics** | Orchestrate agent-authored HyperFrames explainers and motion-graphics ads with exact UI, copy and data, optional Seedance plates and hypermotion inserts. |
-| **seedance-testimonial-ads** | Adapt authorized customer testimony into ads while preserving quotations, consent, qualifiers and the distinction between evidence and illustration. |
+| **seedance-testimonial-ads** | Adapt supplied customer testimony into ads while preserving exact quotations, qualifiers and the distinction between evidence and illustration. |
 | **seedance-musical-ads** | Design musical and sound-led ads around a sonic product motif, authorized soundtrack, cue map and picture/audio handoff. |
 | **seedance-match-cut-ads** | Design match-cut ad sequences with paired endpoints, explicit cut versus morph intent, source handles and deterministic edit timing. |
 | **seedance-fashion-ads** | Design editorial fashion ads with garment-led coverage, silhouette and fit continuity, material movement and identity constraints. |
@@ -354,10 +354,10 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **seedance-ai-avatar** | Authorized real-presenter AI avatar: consent gate, Seedream character sheet, isolated voice clip, sheet-only lip-synced Seedance talking-head takes and QA. |
+| **seedance-ai-avatar** | Builds a presenter avatar from selected portraits, a character sheet and voice reference, with lip-sync and take review. |
 | **seedance-avatar-news** | Creator-style news shorts hosted by an AI avatar: sourced script, official B-roll with provenance, and a deterministic split/full/card caption edit. |
 | **omnihuman-prompt-20** | Writes OmniHuman 2.0 lip-sync prompts from one image and one audio track: camera, emotion, speaking state, ordered actions, speaker choice in group shots, added effects, segmenting long audio, input checks and symptom-based fixes. |
-| **seedance-virtual-portrait** | Prepares authorized face and voice references for Seedance Advanced Creation Rights, reuses completed onboarding and active assets without repeating verification, binds asset:// references, and resolves Seedance privacy and guardrail flags on real-person inputs through the registered asset route. |
+| **seedance-virtual-portrait** | Prepares direct portrait inputs and reusable ModelArk character assets, and diagnoses provider reference errors. |
 
 ### Seedream images
 
@@ -455,7 +455,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 - **Cost:** lowest suitable cost within the requested target; default uses one image, strict uses three samples, and both use selected 480p video drafts before final generation (native `draft: true` for Seedance 2.5).
 - **No monetary gates:** budgets, known prices and spending approvals are not prerequisites. Legacy budget fields are inert; missing forecasts stay unknown. Variant-count guards and provider limits remain.
 - **Reproducibility:** every element, scene and shot has a manifest with the prompt snapshot, references, model, parameters, task IDs, hashes and cost.
-- **Rights:** real people, voices, brands and logos need authorization; creative approval never implies it.
+- **Portrait inputs:** use the supplied image or clip in the supported role. See [video-to-video inputs](.agents/contracts/video-to-video-inputs.md).
 - **Local-first:** `projects/`, `library/`, `docs/`, `plans/` and `specs/` stay local and are never committed.
 
 ---

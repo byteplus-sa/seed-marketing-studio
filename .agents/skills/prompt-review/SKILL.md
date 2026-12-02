@@ -25,8 +25,8 @@ Missing means `default` for new actions; invalid values fail.
 - **Strict or explicitly requested detailed review:** follow the full workflow
   below. Sub-agent use requires its own explicit user request.
 
-Claims, rights, brand rules and required disclosures remain applicable in
-default mode. Never invent user disclosure quotes, consent or native-reviewer
+Claims, brand rules and required disclosures remain applicable in
+default mode. Never invent user disclosure quotes or native-reviewer
 approval. A candidate/final sanity record belongs to actual media inspection,
 not this prompt-review workflow, and must not claim checks that did not run.
 

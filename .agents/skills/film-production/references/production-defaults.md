@@ -118,16 +118,8 @@ selection.
 
 ## 5. People in video inputs
 
-Extension (`omni_reference_task_type: extend`) and video-to-video with clips
-that contain generated or real people are rejected with a privacy error unless
-the identities are registered `asset://` Virtual Portrait assets. Plan for it:
+Use direct source clips for supported edit and extension operations. Preserve the requested sound. If a provider rejects the input, report the error and stop that request.
 
-- Without Virtual Portrait assets, cover long actions with short single-pass
-  clips at natural duration, held together by a locked blocking map and
-  matching first frames, then assemble.
-- With assets, follow the video-to-video inputs contract: bind identities as
-  `asset://` references and preserve source audio scope. Native audio suffices
-  unchanged when supported; muting, extraction and post muxing are not required.
 - A last-frame-only request is rejected; use first and last frames together.
 
 ## 6. Text, overlays and labels

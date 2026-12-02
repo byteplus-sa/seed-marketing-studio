@@ -56,7 +56,7 @@ are not platform rules and carry no measured conversion evidence.
 | Brand palette | Optional. Hex values and roles from the approved brand kit. Backdrop colors come only from the kit or the brief, never invented. |
 | Brand imagery sentence | Optional. The kit's imagery style sentence goes into Style word for word. |
 | Supported facts | Required for `in-use`: the shown operation must be a supported fact. |
-| People | `in-use`, `faceless-hands` and `lifestyle` may show people. The brief sets who; a recurring person needs an approved character reference; real people follow the workspace rights rules. |
+| People | `in-use`, `faceless-hands` and `lifestyle` may show people. The brief sets who; a recurring person needs an approved character reference. |
 
 ## Choose the route
 

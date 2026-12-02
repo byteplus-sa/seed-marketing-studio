@@ -83,11 +83,7 @@ inputs stay unresolved rather than invented.
 
 Check these before writing, because no wording fixes them:
 
-- **People in the source clip.** Edit and extend reject a source video that
-  shows a realistic person, generated or real, with `PrivacyInformation`
-  before any cost, unless each person is bound as an `asset://` Virtual
-  Portrait or authorized asset. Name that binding in the package or stop and
-  say the clip needs assets (compose with `seedance-virtual-portrait`). Preserve source audio for visual edits. Prepare a separate audio derivative only for a verified operation requirement with authorization.
+- Bind the selected source clip in the supported video role. Preserve source audio for visual edits and stop on a provider rejection.
 - **Storyboards and boards.** Never bind a storyboard grid, board panel or
   sketch as `@Image N`: panel numbers and the sketch or watercolour look leak
   into the video and output-copyright rejections rise. Boards plan the shot;
@@ -225,8 +221,6 @@ do not impose legacy headings or 4K parameters on that branch.
       faces require output QA rather than an automatic switch to 4K
 - [ ] **`@tag` references** — project elements referenced by tag and bound to
       `@Image N`, not re-described; no storyboard or board image is bound
-- [ ] **People in the source** — each visible person is an `asset://` binding,
-      or the package stops before submission
 - [ ] **Positive shapes** — wanted shapes and night states described positively,
       not by negation
 - [ ] **Creature realism demanded** — wildlife-doc realism, species behavior,

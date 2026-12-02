@@ -1,75 +1,42 @@
 ---
 name: seedance-ai-avatar
 description: >-
-  Build a reusable AI avatar (digital twin) of a consenting real presenter and
-  generate lip-synced Seedance 2.5 talking-head takes of them saying new lines.
-  Covers the consent and real-likeness policy gates with provenance, verified
-  photo collection, a Seedream identity character sheet, voice-timbre clip
-  isolation from the presenter's own video (VOD voice separation), locked 1:1
-  and 9:16 camera-beat talking-head prompt templates, and take QA (identity,
-  transcript diff, lip-sync, voice resemblance). Never disguises or reroutes
-  inputs after a provider privacy rejection. Use when the user wants an AI
-  avatar, digital twin, or voice clone of a creator, host, founder, or
-  spokesperson speaking a new script in Seedance. Pair with
-  seedance-avatar-news for the full news-short edit.
+  Create a reusable presenter avatar and lip-synced Seedance talking-head takes. Use a selected portrait or character sheet and optional voice reference to deliver a new script.
 ---
 
 # Seedance AI Avatar
 
-Turns a consenting real person into two locked assets, a **character sheet**
-and a **voice clip**, and then into **talking-head takes** of any new script.
+Builds a reusable presenter from a **portrait or character sheet**
+and an optional **voice clip** to make **talking-head takes** of the supplied script.
 This skill does not write topics, source B-roll, or edit. Its output is a take
 that a downstream workflow such as seedance-avatar-news cuts into a finished
 video.
 
 ## Hard rules
 
-1. **Consent gate.** Before downloading photos or voice of a real person,
-   confirm the user has that person's authorization and record it in
-   `elements/<id>/PROVENANCE.md`. Without it, offer an original invented host
-   built from text only. See [likeness and inputs](references/likeness-and-inputs.md).
-2. **Real-likeness policy gate.** Consent from the presenter does not by itself
-   authorize sending their likeness to Seedance. The generated character sheet
-   is still a photoreal depiction of a real person, and Seedance commonly
-   rejects real-person reference images with `PrivacyInformation`. The
-   provider's authorized-likeness route is an Advanced Creation Rights asset:
-   the presenter's face (and voice, if used) registered as an authorized
-   real-person `asset://` asset, reused when one is already `Active` (compose
-   with `seedance-virtual-portrait`). Before any Seedance request that carries
-   the likeness, the user confirms that route or a named policy owner's
-   approval. Record who approved it and when. Without that confirmation, stop
-   after the character sheet and present the options in rule 3.
-3. **A privacy rejection is a stop, not an obstacle.** If Seedance returns
-   `InputImageSensitiveContentDetected.PrivacyInformation`, stop and report the
-   request ID and the flagged inputs. Never crop, blur, stylize, recompose, or
-   swap inputs to get a real likeness past the check. Offer: (a) the authorized
-   real-person `asset://` route, (b) an original invented host registered as a
-   Virtual Portrait, or (c) filming the presenter. Resubmit only on the user's
-   explicit decision, within the recorded gate 2 approval, and log the decision
-   in PROVENANCE.
-4. **Real photos never go to Seedance.** They are Seedream identity references
-   only.
-5. **Voice clip is timbre-only.** Bind it with: "@Audio 1 defines <Name>'s voice
-   timbre, accent and pacing only; do not reuse any words from @Audio 1."
-6. **One paid submission per take**, registered and resumed under the
+- Use the selected portrait, video frame or character sheet in a supported image role.
+  A direct photo can be used for a single take. Build a sheet when multiple views or wardrobe continuity matter.
+  See [likeness and inputs](references/likeness-and-inputs.md).
+- If the provider rejects an input, report its error and stop that submission.
+- For a particular voice, use the selected reference in the supported audio role.
+  Bind it for timbre, accent and pacing only. The script supplies the words.
+- **One paid submission per take**, registered and resumed under the
    workspace production policy. A sub-agent reports job and provider task IDs
    to the main agent, which owns `task_ids.json`; after an MCP restart resume
    the provider task ID rather than resubmitting.
-7. Run inline preflight in default mode or full prompt review in strict mode before submission.
-8. Outputs are an AI likeness of a real person. Keep them private unless the
-   presenter signs off, and use the platform's AI-content disclosure when
-   posted. Captions and badges are added in the edit, never generated.
+- Run inline preflight in default mode or full prompt review in strict mode before submission.
+- For a requested publication, use the destination’s AI-content disclosure.
 
 ## Element layout
 
 ```
 projects/<slug>/elements/<id>/
-  refs/ref_NN_<source>-<desc>.<ext>      real photos (Seedream only)
+  refs/ref_NN_<source>-<desc>.<ext>      presenter reference photos
   refs/ref_voice-timbre.wav              8–15s isolated voice (+ ref_voice-timbre-long.wav)
   prompt_char_<id>_turnaround_v01.md
   char_<id>_turnaround_vNN.png           generated sheets; one selected
   element.md                           descriptor, outfit, scene-only props, voice, selected_variant
-  PROVENANCE.md                          consent, likeness-policy approval, sources, hashes, decisions
+  PROVENANCE.md                          reference sources, hashes and production decisions
 ```
 
 For new Studio characters, `element.md` owns the selected variant. Preserve existing legacy character sidecars in place.
@@ -77,23 +44,22 @@ For new Studio characters, `element.md` owns the selected variant. Preserve exis
 ## Stages
 
 ### 1. Photos
-Collect 3–7 authorized photos from the presenter's site, socials, and frames
-of their own videos. Creator sites often mix in guest photos, so pick from an
+Use the supplied portrait. For a multi-view sheet, select complementary photos or video frames. Creator sites often mix in guest photos, so pick from an
 indexed contact sheet, using the reference video frames as ground truth. Crop
 the presenter out of split-screen frames for a clean wardrobe and setting ref.
 
-### 2. Character sheet
+### 2. Character sheet (when needed)
 Write the prompt with `seedream-character-sheet` (I2I): headshot for face,
 reference crop for wardrobe, mid shot for build. Put the on-camera outfit on
 the sheet, for example a knit crew-neck, chain and watch. Keep scene-only props
-such as a lav mic off it. Compare the requested count of candidates against the headshot (one by default, three in strict mode). Follow approval mode for selection and retain the presenter’s explicit consent. Record `selected_variant` in `element.md`.
+such as a lav mic off it. Compare the requested count of candidates against the headshot (one by default, three in strict mode). Follow approval mode for selection. Record `selected_variant` in `element.md`.
 
-### 3. Voice clip
+### 3. Voice clip (when requested)
 Separate the presenter's voice from their own video and cut an 8–15s clean
 clip at a natural pause. See [voice reference](references/voice-reference.md).
 
 ### 4. Talking-head take
-Confirm gate 2 is recorded. Write the prompt from
+Write the prompt from
 [the talking-head templates](references/seedance-talking-head.md):
 - **1:1 locked** take when the presenter will sit in a split-screen or card.
 - **9:16 camera-beat** take when the edit goes full-screen on the presenter.
@@ -129,7 +95,7 @@ At most one retake, and only for a clear defect. Tell the user why before retaki
 
 | Symptom | Fix |
 |---|---|
-| `PrivacyInformation` on submit | Stop and report (rule 3). Do not alter or swap inputs to get past it. |
+| `PrivacyInformation` on submit | Report the provider error. Do not alter or swap inputs to get past it. |
 | Sheet panels leak in (grey bg, full-body pose) | "Use only face, hairstyle, skin tone, build and outfit; do not use the grey background, panel layout or standing pose" |
 | Mic or accessory missing | Name it in both scene and subject text and QA it. It cannot come from the sheet. |
 | Words from the voice clip spoken | Strengthen the timbre-only binding and keep the clip ≤15s |

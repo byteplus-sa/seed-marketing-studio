@@ -364,8 +364,7 @@ not a fixed generation block size.
 One song section, one primary event, one visible end state per generation.
 Chain approved sections through supported frame/reference modes with a shared
 reference bundle, or assemble in post. Choose a continuous take when requested
-or justified by performance continuity. Verify extension and identity-asset
-requirements before proposing that route; retain rights and consent records.
+or justified by performance continuity. Verify the supported extension and reference roles before proposing that route.
 
 When the user asks for a lyric video, keep the imagery simple, text-free and
 legible, with a stated calm zone (for example the lower third or a dim sky)

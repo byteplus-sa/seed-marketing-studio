@@ -159,7 +159,7 @@ Read [execution constraints](references/execution-constraints.md) for parameter
 notes, edit/extension inputs, chains, counts and flagged presets. The caller
 verifies current capability support; this leaf never claims a submission ran.
 Existing-footage variants inherit source action, occlusion, duration and ratio,
-not a fresh-generation timeline. Missing authorized people references remain
+not a fresh-generation timeline. Missing selected identity references remain
 unresolved; a fresh-generation alternative is a proposal, never a silent rewrite.
 
 ## Join Persuasion and Motion
@@ -265,7 +265,7 @@ actions only; invalid values need correction.
   `ask_for_approval` waits for the user's explicit selection in either review mode.
 
 This leaf performs none of those production operations and never turns a
-recommendation into approval. Rights, consent, reference locks, generation scope, supported
+recommendation into approval. Reference locks, generation scope, supported
 claims and required human evidence remain independent boundaries.
 Paid-ad disclosure is the user's per-deliverable decision before delivery,
 not implied by creative approval. Do not burn an "AI-generated" or "fictional"

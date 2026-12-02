@@ -104,10 +104,6 @@ rather than relying on "no aura" constraints.
   same detail. If its landing gear is down but the brief locks it retracted,
   surface the conflict and propose an authorized reference correction rather
   than promise that adjectives override it.
-- **People in video inputs.** Keep likeness, face and voice authorization
-  independent. Follow the applicable provider asset rules and workspace
-  portrait policy; never disguise an input to evade a restriction. The caller
-  may compose the authorized asset route with `seedance-virtual-portrait`.
 - **Face/body crops and frame roles.** Verify eligibility for the exact
   operation. Do not replace an unsupported crop with a first frame, or promote
   a last-frame-only input into a different mode, without selection and support.

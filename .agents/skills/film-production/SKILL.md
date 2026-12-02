@@ -74,10 +74,10 @@ between modalities.
 | Production need | Primary skill |
 | --- | --- |
 | Brief intake, directorial defaults, audio route, look intent | `brief-intake` |
-| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify rights and the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
+| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
 | Character identity asset | `seedream-character-sheet` |
 | Character sheet cleanup | `seedream-character-sheet-cleanup` |
-| Authorized face or voice asset (`asset://` Virtual Portrait) | `seedance-virtual-portrait` |
+| Explicitly selected registered portrait asset | `seedance-virtual-portrait` |
 | Location identity asset | `seedream-location-asset` |
 | Prop or product identity asset (acquire an authorized real brand or product first) | `seedream-prop-asset` |
 | Exact static typography, poster, title/end card, UI, product grid, price/CTA treatment, or transparent overlay | `html-graphic-render` |
@@ -137,9 +137,8 @@ paid video submission and again at assembly. In short:
    generation scope. Add optics, movement or light when a shot needs them.
 4. **Storyboards plan; they are never bound** as Seedance references. Bind
    element references and write staging in the prompt.
-5. **People in video inputs** (extension, video-to-video) need `asset://`
-   Virtual Portrait identities; otherwise use short single passes and a
-   blocking map.
+5. Use the selected source clip in its supported role for extension and video edits.
+   Report any provider rejection and stop the affected request.
 6. **Text-free footage.** Overlays, end cards and any required labels are added
    in post; no AI or fictional labels by default.
 7. **Ungraded assembly** in original colours, exact-length intermediates, one
@@ -212,7 +211,7 @@ production policy. The orchestration-specific rules are:
   in-scope generation. Promote only selected drafts.
 - A tie between passing candidates uses stable operation ID and
   variation-index order. Do not promote the least-bad output merely to advance.
-- Rights, real-person likeness or voice consent, external delivery and
+- Voice cloning, external delivery and
   publishing need their own scope in
   either mode. An approval to generate never approves its result.
 - Record estimated and confirmed cost separately; report unknown when

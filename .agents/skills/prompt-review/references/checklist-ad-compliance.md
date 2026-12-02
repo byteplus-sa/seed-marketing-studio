@@ -66,8 +66,7 @@ evidence). Do not infer facts from the prompt itself.
    or demonstration, not as a real customer's history. An invented customer
    name, age, location, review count, star rating or "verified buyer" badge is
    CRITICAL. Pass when the line describes only what the performer does on
-   screen, or when the testimonial is supplied, authorized, real and quoted
-   verbatim with consent recorded.
+   screen, or when the testimonial quotes the supplied customer account accurately and in context.
 
 ## Brand copy
 

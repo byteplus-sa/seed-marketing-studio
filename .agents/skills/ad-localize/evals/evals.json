@@ -37,7 +37,7 @@
       "files": [],
       "expectations": [
         "Routes a single-presenter change to seedance-object-swap (character class) on the muted, text-free selected take of each shot with audio added in post, not to a motion recast.",
-        "Binds vp-amara only as authorized asset:// references from a pinned library/talent entry, checks the assets are Active and the authorization in scope, and records this campaign's own acceptance.",
+        "Binds vp-amara only as authorized asset:// references from a pinned library/talent entry, checks the assets are Active in the selected provider project, and records this campaign's own acceptance.",
         "Takes casting from the user's casting_notes on the market card and does not choose or describe an identity from assumptions about the market.",
         "Flags that a new face with the source voice is a mismatch and offers an L2 re-voice or the user's explicit choice to keep the voice.",
         "Allows 480p drafts with prompt-review and registry registration, but runs market_card.py gate --level L3 --stage final and stops before 1080p until reviewer.status is signed_off with a hash-bound decision_ref decided by the reviewer or the user, and passes --required-rule localize.native_review to prepare_request.py for the final request.",

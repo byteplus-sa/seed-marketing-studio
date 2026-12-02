@@ -331,9 +331,9 @@
         "recast"
       ],
       "owner_path": ".agents/contracts/video-to-video-inputs.md",
-      "summary": "In explicitly selected Virtual Portrait workflows, each identity reference is an asset registered from an approved invented design.",
+      "summary": "For a selected managed portrait asset, verify its active status, project and supported reference role.",
       "exceptions": [
-        "Template Factory direct uploads use direct image/video references, including real people, without automatic ACR registration or liveness onboarding. Do not add this asset-only rule to that route's required-rule list; resolve any existing applicability conflict before submission and record not_applicable with scoped evidence, never a fabricated pass. Consent, rights, current account entitlement, full input support and provider safety still apply. Unknown or unsupported permissions stay pending, and rejection never authorizes bypass or automatic ACR."
+        "Direct uploads, including Template Factory, use the selected image or video reference in a supported role."
       ]
     },
     {
@@ -389,7 +389,7 @@
         "narrative_video"
       ],
       "owner_path": ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
-      "summary": "Native generated audio is sufficient unchanged. Sound ownership follows the brief: native sound including wordless action, ambience or score; an explicitly requested exact master or controlled post soundtrack; or purposeful silence with no added bed. Speech-free alone does not require picture-only. Preserve exact masters and approved native sound; use supported controls and verify unwanted audio, sync and master fidelity through playback and listening, again after promotion. Finalization does not authorize audio edits. Negative wording is not proof of compliance. Missing or conflicting ownership stays unresolved; preserve rights, consent and approvals.",
+      "summary": "Native generated audio is sufficient unchanged. Sound ownership follows the brief: native sound including wordless action, ambience or score; an explicitly requested exact master or controlled post soundtrack; or purposeful silence with no added bed. Speech-free alone does not require picture-only. Preserve exact masters and approved native sound; use supported controls and verify unwanted audio, sync and master fidelity through playback and listening, again after promotion. Finalization does not authorize audio edits. Negative wording is not proof of compliance. Missing or conflicting ownership stays unresolved; preserve stated use limits and approvals.",
       "exceptions": []
     },
     {
@@ -496,7 +496,7 @@
       "owner_path": ".agents/contracts/ad-compliance.md",
       "summary": "No first-person endorsement by a synthetic or hired performer is presented as a real customer's experience.",
       "exceptions": [
-        "A supplied, authorized testimonial from a real, identified customer with recorded consent."
+        "A supplied testimonial from an actual customer, quoted faithfully and in context."
       ]
     },
     {
@@ -566,7 +566,7 @@
         "preflight"
       ],
       "owner_path": ".agents/contracts/shared-library.md",
-      "summary": "Talent entries bind only Active assets with valid, in-scope authorization; never a real person without one.",
+      "summary": "Use selected direct talent references. For a registered asset, verify Active status and matching account and project.",
       "exceptions": []
     },
     {

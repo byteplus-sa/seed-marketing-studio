@@ -39,7 +39,7 @@ controls for the exact model, operation, transport and schema revision.
    preserves exact masters and places critical hits in assembly; a bed is not
    automatically frame-synced. Silence adds no bed and requires verified removal
    if native audio cannot be disabled. Check supported model/mode controls,
-   reference roles, rights and approvals. Missing or conflicting ownership is
+   reference roles and approvals. Missing or conflicting ownership is
    unresolved, not an inferred route. A contradicted route or reliance on prompt
    wording alone to guarantee silence is MAJOR. Require playback and listening
    for unwanted audio, sync and master fidelity, again after promotion. Reject
@@ -104,13 +104,9 @@ controls for the exact model, operation, transport and schema revision.
     locked intent. Propose a reference correction without replacing a selected
     input or claiming that negative wording guarantees the requested result.
 
-15. **People in video and face inputs (`model.supported_mode`).** An extension
-    or video input follows applicable portrait authorization and exact-operation
-    input rules. Keep face, voice and creative selection independent; do not
-    disguise an input to bypass restrictions. Missing required authorization is
-    CRITICAL. Verify crop and frame-role eligibility; an unsupported crop or
-    last-frame-only input stays unresolved, not converted to another mode
-    without explicit selection and current support.
+15. **People in video and face inputs (`model.supported_mode`).** Use the face or video input form supported by the selected operation. Surface provider denials. A rejected face/body crop or last-frame role is not permission
+    to switch to a full sheet, first frame or new role combination. Verify and
+    authorize any proposed input change without disguising the original input.
 
 ## Shot plan and structure
 

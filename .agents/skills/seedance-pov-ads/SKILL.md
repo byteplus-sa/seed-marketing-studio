@@ -21,7 +21,7 @@ Resolve the following before calling a package complete:
 - Available workspace, product starting position and reachable destination.
 - Runtime, ratio, placement, reveal deadline, exact copy and audio intent.
 - Explicit source generation count, native cuts or continuous-take requirement.
-- Approved directorial axes, authorized likeness and permitted revision span.
+- Approved directorial axes, selected cast and permitted revision span.
 
 Ask about missing viewpoint or operating steps when they determine the action.
 Offer a provisional observation-only treatment if operation is unknown. Never
@@ -53,7 +53,7 @@ Choose one owner per continuous take. Label intentional viewpoint changes at
 cuts; never glide from eyes into a product or detach a chest camera without a
 declared change of treatment. Selfie direct address is not eye POV.
 For mirrors, distinguish physical reflection from an intentionally mirrored
-delivery image. Account for any reflected wearer and authorization scope.
+delivery image. Account for any reflected wearer’s placement.
 
 ## 2. Build a Perception-Action Loop
 
@@ -181,7 +181,7 @@ Promote only selected native Drafts. Surface source-count conflicts before
 generation; never bypass drafts or silently expand scope. Prompt-only work
 generates nothing. Inspected in-scope agent selection is permitted under
 `approve_for_me`; `ask_for_approval` waits for the user's choice.
-Neither grants consent, generation scope or publication. Paid-ad disclosure remains a
+Generation and publication have their own scope. Paid-ad disclosure remains a
 user-recorded decision. This prompt-only leaf does not demand production locks.
 
 Acceptance checks cover viewpoint attachment, reachable action, stable anatomy,
@@ -189,7 +189,7 @@ counted objects, contact and support, recognition and supported claims.
 Playback, not just frames, establishes temporal continuity; audio needs listening.
 Unknowns stay untested. Never claim actual first-person capture, user experience,
 efficacy, sales ranking, conversion gain or platform acceptance from generated
-imagery. Preserve consenting likeness when a reflection or body reference is used.
+imagery. Preserve the selected likeness when a reflection or body reference is used.
 
 ## Composition Hints
 

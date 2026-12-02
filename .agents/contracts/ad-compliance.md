@@ -4,10 +4,7 @@ This contract covers what an ad may say and show, and what a paid ad must
 record before delivery: claims, comparatives, testimonials, synthetic-performer
 and platform AI disclosure, and brand copy rules. It applies to ad scripts,
 generation prompts, on-screen supers, voiceover and the finished cut of every
-ad deliverable. Rights and real-person authorization stay with the
-[production policy](production-policy.md) and
-[element identification](element-identification.md); this contract adds no
-exception to them.
+ad deliverable.
 
 **Not legal advice.** The legal and platform facts below are working data
 verified on 2026-10-17 from the listed sources. Laws, platform policies and
@@ -22,7 +19,6 @@ counsel rather than deciding it. The
 - [Disclosure decision per paid deliverable](#disclosure-decision-per-paid-deliverable)
 - [Brand copy rules](#brand-copy-rules)
 - [Placement safe zone](#placement-safe-zone)
-- [Rights and real people](#rights-and-real-people)
 - [Legal and platform reference data](#legal-and-platform-reference-data)
 - [Rule IDs](#rule-ids)
 
@@ -79,9 +75,7 @@ unchecked and say so.
   "verified buyer" badge or review count. An obviously fictional dramatization
   is not a testimonial under the FTC rule Q&A; a performer portraying a
   customer whose underlying testimonial is fake or false is.
-- Real testimonials are used only from supplied, authorized sources, with the
-  speaker's consent recorded, and keep the speaker's wording and typical-result
-  context.
+- Real testimonials are used only from supplied sources. Preserve the speaker’s wording, attribution and typical-result context.
 - An AI avatar or synthetic performer is allowed as a presenter, demonstrator
   or dramatized user. It is not allowed as evidence that a real person had the
   experience. When the format is creator-style, the script states what the
@@ -181,13 +175,6 @@ person. Copy is laid out per ratio, never cropped
 from another master, and stays readable with the sound off. The
 [ad creative check](../skills/ad-creative-check/SKILL.md) records the frame
 evidence.
-
-## Rights and real people
-
-Real people, voices, likeness, logos, music, footage and testimonials keep the
-existing authorization rules in the [production policy](production-policy.md)
-and [element identification](element-identification.md). A creative selection
-or disclosure decision never grants rights or consent by inference.
 
 ## Legal and platform reference data
 

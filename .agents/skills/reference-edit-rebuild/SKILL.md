@@ -62,8 +62,6 @@ and nothing else needs to be kept, recast or swap is simpler.
 - **Reference edit**: an uploaded file or a link to the media file itself. A
   social profile or page URL is not a reference; acquire the file first. Record
   source, SHA-256, duration, fps, aspect ratio and audio presence.
-- **Rights record**: owner or permission for the reference footage, its music,
-  characters and logos. Unknown rights means grammar-only mode (see rule 1).
 - **Assets**: up to five photos or approved elements of characters, products
   or clothing, each with a role and SHA-256. More than five needs an explicit
   user decision recorded as a plan limit.
@@ -81,14 +79,13 @@ A **Rebuild Plan** returned to the caller:
    kept as an extra ([slot assignment](references/slot-assignment-and-refinement.md)).
 3. Route table: one production route per segment with the reason
    ([segment routing](references/segment-routing.md)).
-4. Audio route: keep, replace or silent, with the rights basis.
+4. Audio route: keep, replace or silent, with the selected track and stated use limits.
 5. Generation windows, draft resolution, version count and credit estimate.
 6. Refinement ledger with hashes, ready for targeted fixes.
 
 ## Workflow
 
-1. **Intake and rights.** Record the reference, rights decision and assets.
-   Stop on an unusable link or unknown rights that the user will not resolve.
+1. **Intake.** Record the selected reference and assets. Ask for the media when a link cannot supply it.
 2. **Measure before describing.** Build the EDL from measured cuts (ffmpeg
    scene detection), picture duration and a frame strip, then add model
    analysis per segment. Measured times win over described times.
@@ -96,10 +93,7 @@ A **Rebuild Plan** returned to the caller:
    and attach each cut to the nearest beat with its offset in milliseconds.
 4. **Slot assignment.** Map reference subjects to assets. Every visible
    subject gets a disposition. Prepare each asset as a layer (cutout with
-   alpha, crop, safe margins). In generated segments, a person's identity
-   image or a video that shows people, bound into Seedance, is a Virtual
-   Portrait `asset://` reference per the
-   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md).
+   alpha, crop, safe margins). In generated segments, bind selected images and clips in the roles supported by the [video-to-video inputs contract](../../contracts/video-to-video-inputs.md).
 5. **Motion inventory.** For each segment, list the reference's motion design
    as animatable properties: position, scale, rotation, opacity, mask reveals,
    easing, parallax, type animation, shape and gradient behavior, camera-like
@@ -112,11 +106,10 @@ A **Rebuild Plan** returned to the caller:
    image-to-video); product and graphics formats default to `motion_layout`.
    Plan a shot list of 5-8 distinct setups, each generated once at natural
    length and cut to many short appearances; the EDL stays the cut authority.
-7. **Audio decision.** Keep the reference track only with a recorded rights
-   basis. Native generated audio is sufficient unchanged; do not suppress it
+7. **Audio decision.** Preserve the requested soundtrack. Native generated audio is sufficient unchanged; do not suppress it
    just because a music bed is present. A separately requested exact track,
    silence or replacement selects its supported route. Report conflicting
-   ownership or unavailable rights before substituting sound.
+   audio instructions before substituting sound.
 8. **Cost reporting.** Layers cost no credits. Generated shots draft at 480p
    first, with native `draft: true` for Seedance 2.5. Report available
    estimates per shot or unknown; estimates never gate generation. Promote
@@ -127,11 +120,7 @@ A **Rebuild Plan** returned to the caller:
 
 ## Hard rules
 
-1. **Rights first.** Rebuild the reference itself only when the user owns it or
-   holds permission, including its music, footage, characters and logos. With
-   unknown rights, extract grammar only: de-identify, drop its taglines,
-   typography and trade dress, and return inspection-only direction without
-   binding source footage or frames.
+1. **Source role.** Keep footage supplied only for inspiration out of the input bundle. Use its timing or structure without copying taglines, typography or trade dress.
 2. **The cut grid lives in the assembly.** Seedance stretches or shifts dense
    timelines, so cut times are enforced when the takes are trimmed and
    assembled, not promised in a prompt. Never claim a generated clip hits a
@@ -148,9 +137,7 @@ A **Rebuild Plan** returned to the caller:
 5. **Every visible subject has a disposition**: mapped, removed or kept extra.
    Never write "replace everyone".
 6. **Identity from approved elements only.** Real brands, logos and packshots
-   come from authorized downloads before any Seedream fallback. A real,
-   identifiable person as the target is out of scope; offer an invented
-   Virtual Portrait character.
+   come from authorized downloads before any Seedream fallback.
 7. **Refine by segment.** A correction invalidates only the segments it
    touches and their dependents. Unchanged takes keep their hashes and are not
    resubmitted.
@@ -171,7 +158,7 @@ Before delivery, compare the assembled edit with the EDL:
 | Beat alignment | Each music-driven cut within its recorded beat offset |
 | Subject slots | Each slot shows its assigned asset, no residual reference subject |
 | Text events | Appear at EDL times, exact copy, legible at thumbnail size |
-| Audio | Route matches the rights decision, no baked music or speech in silent routes |
+| Audio | Route matches the requested track and source limits, no baked music or speech in silent routes |
 | Motion | Easing, travel and timing of each layer match the motion inventory within tolerance |
 | Layer fidelity | Supplied photos are unaltered pixels, cut cleanly, no halos or stretched edges |
 | Duration, ratio, fps | Match the reference unless the user changed them |

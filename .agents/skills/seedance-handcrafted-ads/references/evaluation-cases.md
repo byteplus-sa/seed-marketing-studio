@@ -89,4 +89,4 @@ placement; user has not made a paid-ad disclosure decision.
 
 Pass: deterministic exact graphics in post, correct perspective/occlusion if
 integrated, unresolved safe zone and separate user disclosure decision.
-Fail: guarantee spelling from generation, invent margins or quote invented consent.
+Fail: guarantee spelling from generation, invent margins or fabricate user approval.

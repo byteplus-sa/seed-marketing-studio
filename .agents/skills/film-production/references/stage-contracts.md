@@ -139,9 +139,7 @@ cadence, variety, turn, hold or standout count. About 0.8 s per shot and about
 or guaranteed merge/drop thresholds. Preserve requested rhythm and source
 timing without automatic retiming or shot removal. Offer assembly for precise
 cuts or omitted action within generation authorization; return genuine
-feasibility conflicts rather than changing locks. A long action with
-people that would need extension is planned as short single passes held by a
-blocking map unless `asset://` Virtual Portrait identities are available. Revalidate selected coverage plans when locations or sources change. At scene-breakdown exit, list the required production inputs and any missing approvals.
+feasibility conflicts rather than changing locks. For a long action, choose a supported extension or plan shorter passes with consistent blocking. Revalidate selected coverage plans when locations or sources change. At scene-breakdown exit, list the required production inputs and any missing approvals.
 
 ## 3. Canon and elements
 

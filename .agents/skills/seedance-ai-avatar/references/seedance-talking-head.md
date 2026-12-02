@@ -1,14 +1,12 @@
 # Seedance talking-head templates
 
-Inputs: the likeness binding approved at gate 2 (an authorized `asset://`
-reference, or the character sheet as `reference_image` where that route is
-sanctioned), `audios: [voice clip URL]`, `generate_audio: true`,
+Inputs: bind the selected portrait or sheet and any selected voice reference in the supported roles.
+Use `generate_audio: true`,
 `resolution: "480p"` with `draft: true` for the first take, `watermark: false`,
 and `duration` from measured or language-aware speech timing, including onset
 and final-word tail, within current tool limits. Submit the `seedance_create_task` tool through
 `ark_job_submit`, poll with `gen_task_get`, and promote the selected draft
-by `draft_task_id`. Only send the likeness after the consent and real-likeness
-gates are recorded.
+by `draft_task_id`.
 
 These are optional framing recipes, not a default market or performance.
 Resolve language, accent, setting, wardrobe, delivery, gestures and final
