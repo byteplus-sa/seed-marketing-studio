@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seed Genjutsu"
+  short_description: "Analyze footage, swap an element, recast motion, restyle or edit VFX"
+  default_prompt: "Use $seed-genjutsu to select the source-analysis, object-swap, motion-recast, restyle or VFX mode for this footage. Keep analysis and prompt work offline; execute only within explicitly authorized production scope."

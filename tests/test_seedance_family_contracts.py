@@ -42,7 +42,7 @@ class MarketingContractTests(unittest.TestCase):
                 self.assertIn("verified operation profile", text.lower())
 
     def test_vfx_preserves_fractional_timing_and_denied_probe_scope(self):
-        text = (ROOT / "seedance-vfx-pipeline/references/recast-and-variants.md").read_text()
+        text = (ROOT / "seed-genjutsu/references/recast-and-variants.md").read_text()
         self.assertIn("fractional duration", text)
         self.assertIn("Optional probe", text)
         self.assertNotIn("Set to the whole-second source length", text)

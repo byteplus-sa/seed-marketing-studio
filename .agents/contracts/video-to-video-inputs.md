@@ -1,9 +1,8 @@
 # Video-to-Video Inputs
 
 This contract covers identity references, source footage and audio scope
-for Seedance video-to-video work: Motion Transfer
-(`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
-(`seedance-restyle`) and the shot runner (`seedance-vfx-pipeline`).
+for `seed-genjutsu`: its Motion Transfer, Object Swap, Restyle, VFX edit and
+authorized execution modes.
 
 Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
 

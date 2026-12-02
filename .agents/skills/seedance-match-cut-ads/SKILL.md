@@ -221,7 +221,7 @@ silently expand scope.
 Rights, supported claims, generation scope and paid-ad disclosure remain separate.
 
 Optional prose hints for the caller: `seedance-kinetic-ads` covers a broader
-fast-cut sequence; `seedance-object-swap` covers a kept source with one
+fast-cut sequence; `seed-genjutsu` (object-swap) covers a kept source with one
 replacement; `seedance-motion-design` covers graphic-led explanation;
 `film-production` and installed HyperFrames capabilities cover execution.
 These hints never require loading or invoking sibling skills.

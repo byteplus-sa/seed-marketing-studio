@@ -104,7 +104,7 @@ changes, what stays and QA per level.
 | --- | --- | --- | --- |
 | L1 Captions and text | Subtitle sidecars, burned captions, supers, CTA, end card, price, currency, legal lines, written with the market's values | `ad-captions`, `html-graphic-render`, HyperFrames overlays in Studio | none |
 | L2 Voice | Dub keeping voices, or new voice-over or line-scoped re-voice; source soundtrack kept; plus L1 | `audio-dubbing`, `seed-audio-prompt`, `ark-mcp` | audio per line or segment |
-| L3 Talent | Presenter or cast replaced; plus L2 or L1 as chosen | `seedance-object-swap` (one character), `seedance-motion-recast` (whole cast), `seedance-virtual-portrait` | one edit per shot, 480p draft then final |
+| L3 Talent | Presenter or cast replaced; plus L2 or L1 as chosen | `seed-genjutsu` (object-swap for one character, motion-recast for whole cast), `seedance-virtual-portrait` when a managed asset is selected | one edit per shot, 480p draft then final |
 | L4 Cultural | Settings, props, wardrobe, product SKU or packaging, soundtrack | swaps or recast, `product-intake`, `seed-audio-prompt` | one edit per changed element per shot |
 | L5 Transcreation | New script, angle and shots from the same brand and product facts | `brief-intake`, `seedance-ugc-ads`, `seedance-prompt`, `seedance-prompt-25-dialogue` | a full new production, draft first |
 
@@ -236,7 +236,7 @@ and is where L2 audio routes check Seed Audio language support;
 `seed-audio-prompt` writes Seed Audio 1.0 voice-over and re-voice prompts;
 `seedance-prompt-25-dialogue` checks native language support for L3 and L5
 shots where Seedance speaks and writes dialogue direction, and its market pack
-template describes optional language-specific packs; `seedance-object-swap` and `seedance-motion-recast`
+template describes optional language-specific packs; `seed-genjutsu` swap and recast modes
 replace talent, props, products and settings; `seedance-virtual-portrait`
 binds authorized identities; `product-intake` sources the market's facts;
 `brief-intake`, `seedance-ugc-ads` and `seedance-prompt` write an L5 ad;

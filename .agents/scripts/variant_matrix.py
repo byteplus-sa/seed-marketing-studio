@@ -51,8 +51,8 @@ PLACEHOLDER = re.compile(r"\{([a-z]+)\}")
 TAKE = re.compile(r"^t\d{2}$")
 RESOLUTION = re.compile(r"^\d{3,4}p$")
 STEP_SKILLS = {
-    "object-swap": ["source-subject-map", "seedance-object-swap"],
-    "motion-recast": ["seedance-motion-recast"],
+    "object-swap": ["seed-genjutsu"],
+    "motion-recast": ["seed-genjutsu"],
     "hook-opening": ["seedance-ugc-ads", "seedance-prompt"],
     "language-dub": ["audio-dubbing", "seedance-prompt-25-dialogue", "ad-captions"],
     "market-adapt": [LOCALIZE_SKILL],

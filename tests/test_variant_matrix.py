@@ -1062,13 +1062,20 @@ class VariantMatrixTests(unittest.TestCase):
         self.assertEqual(dub["route"], "language-dub")
         self.assertIn("audio-dubbing", dub["skills"])
 
-    def test_object_swap_maps_source_subjects_before_the_swap(self):
+    def test_transform_routes_use_one_orchestrator_and_keep_distinct_modes(self):
         _, result = self.run_cli("plan", self.write(swap_matrix()))
         row = next(r for r in result["rows"] if r["changed_axes"] == ["product"])
-        skills = row["steps"][0]["skills"]
-        self.assertLess(
-            skills.index("source-subject-map"), skills.index("seedance-object-swap")
-        )
+        step = row["steps"][0]
+        self.assertEqual(step["skills"], ["seed-genjutsu"])
+        self.assertEqual(step["route"], "object-swap")
+        recast = next(r for r in result["rows"]
+                      if r["changed_axes"] == ["talent", "location"])
+        self.assertEqual(recast["steps"][0]["skills"], ["seed-genjutsu"])
+        self.assertEqual(recast["steps"][0]["route"], "motion-recast")
+        guide = (ROOT / ".agents/skills/seed-genjutsu/references/execution.md").read_text()
+        self.assertIn("[source-analysis guide](source-analysis.md)", guide)
+        self.assertLess(guide.index("Route selection precedes Step 1"),
+                        guide.index("## Step 1"))
 
     def test_combined_talent_and_location_cost_one_recast_not_two_swaps(self):
         path = self.write(swap_matrix(budget_usd=1000))

@@ -18,7 +18,7 @@ Use the workspace video-to-video input contract. Outside an explicit audio edit,
 Preserve source sound with verified support; no mandatory mute, extraction or mux.
 This leaf does not mute, upload or probe a source. Preserve denied probes and
 words-only scope; unknown support stays unresolved. The caller may compose
-specialized `seedance-object-swap`, `seedance-motion-recast` or `seedance-restyle`
+specialized `seed-genjutsu` object-swap, motion-recast or restyle modes
 direction when applicable; this leaf does not load them.
 
 ### General editing pattern
@@ -114,4 +114,4 @@ ambience, and visuals from @Video 1.
 
 For the full language-swap pattern (English ⇄ Chinese/Japanese, re-lip-sync with
 visuals locked), see the "Language swap / audio edit (re-lip-sync)" subsection
-of `seedance-vfx-prompt`.
+of `seed-genjutsu` (vfx-edit).

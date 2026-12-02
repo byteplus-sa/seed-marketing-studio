@@ -137,7 +137,13 @@ the registry or the approval mode. Load only specialists needed for the current 
 
 All general Seedance prompt writing, edits and extensions route to the single
 `seedance-prompt` capability, independent of the selected exact model.
-Specialized dialogue and editing leaves remain available. Preserve the supplied exact model and saved
+Specialized dialogue guidance remains available. Source transformations route
+to the single `seed-genjutsu` orchestrator: source-analysis, object-swap,
+motion-recast, restyle and VFX edit modes share internal references, with
+execution enabled only by explicit production scope. Analysis-only and
+prompt-only do not upload, generate or create production state. Character
+sheets, portrait management and template adaptations remain separate.
+Preserve the supplied exact model and saved
 defaults. The project [execution profile](.agents/contracts/seedance-execution-profiles.md)
 binds provider, model, operation, transport and schema revision independently
 of capability evidence; unknown support remains unresolved. Audio-only and
