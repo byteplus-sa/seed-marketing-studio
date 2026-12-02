@@ -16,7 +16,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "deliverable_id": {
       "type": "string",
@@ -75,6 +78,9 @@
       "items": {
         "$ref": "#/$defs/check"
       }
+    },
+    "product_reveal_required": {
+      "type": "boolean"
     }
   },
   "$defs": {
@@ -149,5 +155,28 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "product_reveal_required"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "product_reveal_required"
+          ]
+        }
+      }
+    }
+  ]
 }

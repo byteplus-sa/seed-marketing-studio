@@ -278,7 +278,7 @@ Identify assets using [element-identification.md](element-identification.md). Co
 
 Narrative shots need events, intent, blocking and observable end states. Static character/prop sheets need clear composition and visible design; music/SFX/ambience need a sound arc appropriate to the requested artifact. Do not force story tactics into a static-image or sound-bed prompt.
 
-Narrative, ad, micro-drama, music-video and showcase shots also need a recorded shot plan before prompt authoring: for each shot, duration, size, angle, camera move, lens intent, and a named light source with its key side, produced by `seedance-shot-design` and stored with the scene. A static camera or an unchanging light needs a recorded `static_reason`. Exemptions are recorded, never assumed: a user lock, a static-by-design format (a preset or mode whose camera block explicitly fixes the frame; a selfie, review or unboxing label alone leaves the camera open), an explicit per-shot camera plan from another skill (a pin plan; a music-video genre lock is vocabulary, not an exemption), a plate for cutdown, a source-preserving edit, an extension continuation, or no video shot at all. A confirmed (`agent_confirmed` or `user_confirmed`) camera, lens, lighting, pacing or energy axis recorded in `directorial_axes` or the `locked` block must reach the shot prompts, or the scene records an override with its reason; `proposed` and `defaulted` axes may be revised freely. A user-confirmed lock is never replaced by the plan.
+Send ordinary shots directly to `seedance-prompt` once the intended event, references and source locks are clear. Add a shot plan when requested coverage, a difficult relationship or observed readability warrants it. Preserve confirmed axes and record authorized changes. A hold needs no exemption or energy tier.
 
 Inspect each take against its plan. In strict mode, record missing planned
 cuts, moves or light cues against the approved intent; a failure is critical
@@ -433,6 +433,38 @@ Record estimated cost separately from confirmed billing and provider usage. Do n
 
 The manifest is authoritative; selection.json is derived and selection.log is an audit. HTTP and CLI selections use one validated writer with variant membership, project containment, expected revision, writer lock and recoverable batch changes. A validation error cannot modify state. A partially committed batch must recover or report its exact state, not claim success.
 
+## Ready shot dispatch
+
+On an authorized batch, the caller preflights each shot when its own inputs are
+ready. A shot that needs a selected reference or an earlier matrix row waits for
+that dependency. Once its exact prompt, selections and review pass, register
+that operation and read its returned `registered` ID. Immediately before
+calling the verified provider tool, claim that ID:
+
+```bash
+uv run python .agents/scripts/operation_store.py transition --project PROJECT --operation-id REGISTERED_ID --expected-status prepared --new-status submitting --max-in-flight PROJECT_SLOTS
+```
+
+Allocate the project its share of available provider capacity. All workers in
+the batch use the same positive allocation and the same project registry.
+The command rechecks current inputs under the registry lock. Only the caller
+that successfully claims the operation invokes the provider. Exit 3 leaves it
+prepared while its slots are occupied. Poll or reconcile existing operations
+and try the claim again after capacity frees. A stale ID or state error is
+reconciled, never interpreted as permission to send again. Record the provider
+acknowledgment immediately. Unknown acceptance still occupies a slot until
+reconciled. Independent shots need not wait for a batch-wide preflight.
+
+Python batch callers can use `operation_store.dispatch_ready(project, preflights,
+project_slots, submit)`. Map each bounded worker future to its operation ID.
+The worker returns after registration and its required provider preflight.
+The caller’s foreground `submit(operation_id)` sends that exact operation through
+its verified transport and returns the acknowledged task ID and provider status.
+Iterate the results to poll or reconcile. A `preflight_failed` result leaves that operation unsubmitted; inspect its cancelled or failed future while independent work continues. A `prepared` result stays queued for a
+later claim when active tasks finish. If provider acceptance is uncertain,
+reconcile the stored operation before resuming. An error leaves other unclaimed
+operations available for recovery.
+
 ## Local preflight tooling
 
 Run `validate_request.py` with `--project`, `--request` and `--capabilities`.
@@ -442,10 +474,7 @@ Strict mode or any `--required-rule <id>` requires a real complete report.
 Supplied failing, stale, malformed or incomplete reports always block, including
 a supplied JSON `null`; omission is not a synthetic pass.
 
-In strict mode, for a generation-bound narrative, ad, micro-drama, music-video
-or showcase shot with no recorded exemption, pass `shot.plan_bound`,
-`shot.variety` and `shot.axis_carry`. Default mode does not add these blanket
-craft rules. Explicitly requested checks and applicable compliance evidence
+In strict mode, pass `shot.plan_bound`, `shot.variety` and `shot.axis_carry` when a specialist coverage plan applies. The ordinary direct route still receives the required strict prompt review. Explicitly requested checks and applicable compliance evidence
 remain required. Do not force an inapplicable rule and invent a pass to fill
 it. The variant planner retains four focused required compliance records in
 default mode: `ad.claims_supported`, `ad.no_fabricated_testimonial`,

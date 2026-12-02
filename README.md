@@ -64,7 +64,7 @@ implicit. Slash-command discovery depends on the host agent.
 | Editorial fashion films and first-person ads | `seedance-fashion-ads`, `seedance-pov-ads` |
 | Handcrafted animation and practical-illusion ads | `seedance-handcrafted-ads`, `seedance-practical-illusion-ads` |
 | Match-cut transformations and connected product worlds | `seedance-match-cut-ads` |
-| Cinematic TVCs and brand films | `brief-intake`, `film-production`, `seedance-shot-design` |
+| Cinematic TVCs and brand films | `brief-intake`, `film-production`. Use `seedance-shot-design` for requested or difficult coverage. |
 | Cinematic product montages and lifestyle B-roll ads | `seedance-cinematic-broll-ads` |
 | Fast-cut, multi-angle product ads, cinematic, CGI or hybrid | `seedance-kinetic-ads` |
 | Agent-authored explainers and motion-graphics ads, including hypermotion inserts | `ad-motion-graphics` |
@@ -179,7 +179,7 @@ repository in your agent and ask for prompts; skip credentials and Studio setup.
 2. Build or pin a brand kit (`brand-kit`), add the product card (`product-intake`), then create `projects/<campaign>/project.md` with the brief (or ask the agent to run `brief-intake`).
 3. Run `uv run python .agents/scripts/studio_project.py init <campaign>` and `stage <campaign> start brief-development`.
 4. Build canon: acquire brand assets, render exact graphics with `html-graphic-render`, and lock Seedream sheets with `studio_project.py lock-element`.
-5. Plan applicable character work with `acting-direction`, then coverage with `seedance-shot-design` and cues with `seedance-acting-console`. Write prompts, run mode-appropriate preflight with applicable `acting.plan_bound` evidence, register the request, and submit through `ark-mcp`.
+5. Plan applicable character work with `acting-direction`, optionally plan requested or difficult coverage with `seedance-shot-design`, and encode cues with `seedance-acting-console`. Write prompts, run mode-appropriate preflight with applicable `acting.plan_bound` evidence, register the request, and submit through `ark-mcp`.
 6. Place selected takes, supers and audio in Studio, then `studio_project.py render` and `stage <campaign> complete delivery`.
 
 ### Review and approval modes
@@ -306,7 +306,7 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 | **seedance-deadpan-ads** | Write understated comedy and fictional mockumentary ads with sincere objectives, documentary camera logic and controlled reaction timing. |
 | **seedance-handcrafted-ads** | Design material-led stop-motion-look ads with coherent construction, pose cadence, product fidelity and finishing instructions. |
 | **seedance-practical-illusion-ads** | Design practical-looking ad illusions through viewpoint, scale, parallax, occlusion and a planned reveal without claiming real capture. |
-| **seedance-motion-design** | Write Seedance 2.5 motion-design prompts while routing exact typography and UI to deterministic post graphics and synthesized visual layers to Seedream. |
+| **seedance-motion-design** | Compose motion-design prompts and reserve exact marketing copy, charts, logos and UI for deterministic post graphics. |
 | **seedance-cgi-advertising** | Design product-led CGI worlds, camera moves, transition endpoints and sound cues, with exact-packaging boundaries and scoped repair guidance. |
 | **seedance-cinematic-broll-ads** | Design cinematic B-roll ads through product detail, lifestyle, craft or voiceover-led coverage, with complete source prompts and edit/sound handoffs. |
 | **seedance-kinetic-ads** | Design generalized kinetic ads with cinematic realism, CGI or hybrid treatments, varied coverage, product continuity, and explicit edit/sound handoffs. |
@@ -327,11 +327,11 @@ The workspace ships **92 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **seedance-shot-design** | Plan intent-led Seedance coverage with readable performance, purposeful moves or holds, declared lighting and optional contrast heuristics. |
+| **seedance-shot-design** | Plan requested coverage or resolve a specific readability problem while preserving source locks. |
 | **seedance-camera-presets** | Compose prompt-only camera moves and framing, including optical zoom, Dutch angle, dolly, orbit, FPV, rack focus, whip pan, and single, two-shot, over-the-shoulder, point-of-view and insert framing. |
 | **seedance-lens-presets** | Translates a lens, focal length, aperture, focus or sensor request into a canonical visible-result phrase for Seedance prompts or Seedream style, and routes unreliable focus pulls and tape looks to post. |
 | **seedance-lighting-presets** | Translates a named lighting setup (rim light, backlight, golden hour, night and moonlight, soft/hard light, three-point, Rembrandt, practicals, silhouette, contre-jour) into a Seedream `Lighting:` recipe and a matching Seedance phrase, and words timed light cues inside a shot. |
-| **seedance-pacing-presets** | Compose prompt-only rhythm, speed ramps, time-lapse, freeze frame, progressive part-by-part changes and named picture/audio transitions, including match cuts, dissolves, wipes and J/L cuts. |
+| **seedance-pacing-presets** | Describe plain timing, changing rhythms or requested speed ramps and transitions for a Seedance prompt. |
 | **color-grade-palettes** | Compose requested or delegated custom looks as prompt palettes or high-bit-depth-safe post grades, preserving ungraded conform and source locks. |
 | **acting-direction** | Plan source-bound character intentions, listening and performance beats before coverage, preserving approved copy and campaign scope. |
 | **seedance-acting-console** | Encode supplied performance intent as concise shot-ready cues, preserving listening, source locks and intentional stillness. |

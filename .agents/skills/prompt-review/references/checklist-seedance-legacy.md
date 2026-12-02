@@ -67,11 +67,7 @@ evidence stays unresolved. General creative structure remains flexible.
     or a sustained state. Numbered headings are aids, not acceptance criteria.
 
 12a. **Shot plan carried (`shot.plan_bound`, `shot.variety`, `shot.axis_carry`).**
-    The Seedance 2.5 shot-plan items (`shot.plan_bound`, `shot.variety`, `shot.axis_carry` in [the 2.5 checklist](checklist-seedance-25.md#shot-plan-and-structure)) apply to a 2.0 prompt: each shot line carries
-    its size, angle, camera move (or a recorded static reason) and a declared
-    light source with its key side. Contrast, cadence, turns and standout images
-    are optional; repeated framing, constant light and sustained holds pass
-    when they serve the approved intent and readability.
+    When a specialist plan was selected, check the requested coverage and source locks. For an ordinary shot, judge whether the intended event is readable. Preserve repeated framing, constant light and sustained holds when they serve the brief.
 
 13. **Reference continuity.** Each shot unambiguously identifies the relevant
     subjects and inherited reference authority; a clear shared mapping suffices.

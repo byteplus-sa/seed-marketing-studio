@@ -2,8 +2,9 @@ import json
 import subprocess
 import sys
 import unittest
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
+from threading import Event, Thread
 from unittest.mock import patch
 
 import test_request_validation as fixtures
@@ -71,6 +72,136 @@ class OperationStoreTests(unittest.TestCase):
         self.assertEqual(
             len(json.loads((self.root / "task_ids.json").read_text())["tasks"]), 1
         )
+
+    def test_ready_shot_submits_while_an_unrelated_preflight_is_waiting(self):
+        ready_submitted = Event()
+        calls = []
+
+        def preflight(name, waits=False):
+            if waits:
+                self.assertTrue(ready_submitted.wait(timeout=5))
+            request = dict(self.request, asset_id=name, operation_id=name)
+            operation_store.prepare_operation(self.root, request, self.caps, self.review, [])
+
+        def provider(name):
+            calls.append(name)
+            if name == "ready":
+                ready_submitted.set()
+            return f"task-{name}", "accepted"
+
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            preflights = {workers.submit(preflight, "slow", True): "slow",
+                          workers.submit(preflight, "ready"): "ready"}
+            results = list(operation_store.dispatch_ready(self.root, preflights, 2, provider))
+        self.assertEqual(results, [("ready", "acknowledged"), ("slow", "acknowledged")])
+        self.assertEqual(calls, ["ready", "slow"])
+        with self.assertRaisesRegex(ValueError, "stale"):
+            operation_store.transition_operation(self.root, "ready", "prepared", "submitting", max_in_flight=2)
+
+    def test_failed_preflight_does_not_consume_capacity_or_block_a_ready_peer(self):
+        failed, ready = Future(), Future()
+        failed.set_exception(ValueError("required shared reference missing"))
+        self.prepare()
+        ready.set_result(None)
+        calls = []
+        def provider(name):
+            calls.append(name)
+            return "task-one", "accepted"
+        results = dict(operation_store.dispatch_ready(self.root, {failed: "missing-input", ready: "fixture-operation"},
+                                                      1, provider))
+        self.assertEqual(results, {"missing-input": "preflight_failed", "fixture-operation": "acknowledged"})
+        self.assertEqual(calls, ["fixture-operation"])
+
+    def test_previously_cancelled_preflight_finishes_alongside_ready_peer(self):
+        self.check_queued_cancellation(already_cancelled=True)
+
+    def test_preflight_cancelled_while_dispatching_finishes_alongside_ready_peer(self):
+        self.check_queued_cancellation(already_cancelled=False)
+
+    def check_queued_cancellation(self, already_cancelled):
+        release_worker, worker_started = Event(), Event()
+
+        def hold_worker():
+            worker_started.set()
+            release_worker.wait(timeout=5)
+
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            executor.submit(hold_worker)
+            self.assertTrue(worker_started.wait(timeout=3))
+            queued = executor.submit(lambda: None)
+            if already_cancelled:
+                executor.shutdown(wait=False, cancel_futures=True)
+            ready = Future()
+            ready.set_result(None)
+            operation = "ready-peer"
+            operation_store.prepare_operation(
+                self.root, dict(self.request, asset_id=operation, operation_id=operation),
+                self.caps, self.review, [],
+            )
+            calls = []
+
+            def provider(name):
+                calls.append(name)
+                if not already_cancelled:
+                    executor.shutdown(wait=False, cancel_futures=True)
+                return f"task-{name}", "accepted"
+
+            result = Future()
+
+            def collect():
+                try:
+                    result.set_result(dict(operation_store.dispatch_ready(
+                        self.root, {queued: "queued", ready: operation}, 2, provider
+                    )))
+                except (OSError, ValueError) as error:
+                    result.set_exception(error)
+
+            Thread(target=collect, daemon=True).start()
+            try:
+                self.assertEqual(result.result(timeout=3),
+                                 {"queued": "preflight_failed", operation: "acknowledged"})
+                self.assertEqual(calls, [operation])
+            finally:
+                release_worker.set()
+
+    def test_lost_acknowledgment_holds_for_reconciliation_and_cannot_submit_twice(self):
+        ready = Future()
+        ready.set_result(None)
+        self.prepare()
+        calls = []
+        def provider(name):
+            calls.append(name)
+            raise TimeoutError("reply lost")
+        work = {ready: "fixture-operation"}
+        with self.assertRaises(TimeoutError):
+            list(operation_store.dispatch_ready(self.root, work, 1, provider))
+        record = json.loads((self.root / "task_ids.json").read_text())["tasks"][0]
+        self.assertEqual(record["submission_status"], "submission_unknown")
+        with self.assertRaisesRegex(ValueError, "stale"):
+            list(operation_store.dispatch_ready(self.root, work, 1, provider))
+        self.assertEqual(calls, ["fixture-operation"])
+
+    def test_competing_claims_share_one_slot_and_uncertain_work_keeps_its_slot(self):
+        for name in ("alpha", "bravo"):
+            operation_store.prepare_operation(self.root, dict(self.request, asset_id=name, operation_id=name),
+                                              self.caps, self.review, [])
+        def claim(name):
+            try:
+                operation_store.transition_operation(self.root, name, "prepared", "submitting", max_in_flight=1)
+            except operation_store.CapacityUnavailable:
+                return False
+            return True
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            wins = list(workers.map(claim, ("alpha", "bravo")))
+        self.assertEqual(sum(wins), 1)
+        first, other = ("alpha", "bravo") if wins[0] else ("bravo", "alpha")
+        operation_store.transition_operation(self.root, first, "submitting", "submission_unknown")
+        self.assertFalse(claim(other))
+        operation_store.transition_operation(self.root, first, "submission_unknown", "terminal",
+                                             provider_task_id="known", provider_status="succeeded")
+        (self.root / "image.png").write_bytes(b"changed selection")
+        with self.assertRaisesRegex(ValueError, "hash|changed"):
+            claim(other)
 
     def test_invalid_preflight_never_creates_registry(self):
         self.request["references"][0]["sha256"] = "0" * 64

@@ -164,10 +164,7 @@ flowchart LR
    - **Required rules.** Strict steps carry `--required-rule` for
      `ad.claims_supported`, `ad.no_fabricated_testimonial`,
      `brand.copy_rules`, `library.pin_current`, `ad.variant_one_axis` and
-     `ad.variant_count_gate`; video steps add `video.text_free`. Hook steps
-     add `shot.plan_bound`, `shot.variety` and `shot.axis_carry` unless
-     `--static-by-design <format> --static-camera-reason "<brief, source or preset lock>"`
-     records the camera constraint. A format label alone leaves the shot plan active.
+     `ad.variant_count_gate`; video steps add `video.text_free`. Ordinary hook steps use the prompt writer directly. When the brief requests coverage or the spatial task needs it, pass `--coverage-plan`. Strict specialist steps include `shot.plan_bound`, `shot.variety` and `shot.axis_carry`. An explicit `--static-by-design <format> --static-camera-reason "<brief, source or preset lock>"` records the camera constraint.
      Swap and Motion Transfer steps record the source-preserving-edit
      exemption and dub steps the no-video-shot exemption in
      `shot_rule_exemption`; the reviewer cites that exemption. Default retains
@@ -189,7 +186,7 @@ flowchart LR
    evidence (full `prompt-review` in strict) bound to that hash, resolve
    failing or incomplete evidence, run the register
    command, then submit. Steps within a row run in their `after` order;
-   independent rows may run in parallel with explicit file ownership.
+   independent rows may run in parallel with explicit file ownership. Claim each ready registered operation under the allocated limit using [ready shot dispatch](../../contracts/production-policy.md#ready-shot-dispatch). Wait only for its own selected source and other prerequisites.
 7. **QA and select** the actual output under the approval mode with a
    hash-bound decision. Default needs short actual candidate/final sanity,
    not a full craft checklist. For other models without native Draft, run

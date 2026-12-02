@@ -52,8 +52,7 @@ inspect actual artifacts and report stochastic variation and generation costs.
 
 For shot planning, `tests/fixtures/creative_quality_shot_design_cases.json` holds
 matched briefs (family drama, restrained brand, kinetic chase, dialogue argument
-and a locked selfie frame) scored on intent, camera and light, variety and
-preservation; run it through the same `pack` and `summarize` commands.
+and a locked selfie frame) scored on the decisive event, any requested camera and light, readability and preservation. A direct prompt can earn full marks without an optics inventory. For actual take review, verify each decisive event at playback speed and listen to sound-led events; separate technical or visual polish from a missed outcome. Run it through the same `pack` and `summarize` commands.
 
 `tests/fixtures/creative_quality_defaults_cases.json` covers quiet polished
 holds, energetic dialogue, legacy repeated bursts, missing premise, scoped

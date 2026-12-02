@@ -708,15 +708,17 @@ def operation_commands(
         if selected is not None and not audio:
             params = final_params(selected["source"], options)
         exemption = shot_rule_exemption(route, options.static_by_design, options.static_camera_reason)
-        rules = step_rules(route, exemption, options.review_mode, options.hook_performance)
         performance = route == "hook-opening" and options.hook_performance == "character"
         skills = list(step["skills"])
-        if performance:
+        if route == "hook-opening":
+            if not exemption and not options.coverage_plan:
+                exemption = "ordinary shot: carry the event and confirmed axes directly into the prompt"
             skills = [
-                skills[0], "acting-direction",
+                skills[0], *(["acting-direction"] if performance else []),
                 *([] if exemption else ["seedance-shot-design"]),
-                "seedance-acting-console", *skills[1:],
+                *(["seedance-acting-console"] if performance else []), *skills[1:],
             ]
+        rules = step_rules(route, exemption, options.review_mode, options.hook_performance)
         base = [
             "uv",
             "run",
@@ -1168,6 +1170,7 @@ def parser() -> argparse.ArgumentParser:
     register.add_argument("--stage", choices=("production", "draft", "final"))
     register.add_argument("--final-resolution")
     register.add_argument("--take", default="t01")
+    register.add_argument("--coverage-plan", action="store_true", help="Use specialist coverage for requested or difficult hook shots")
     register.add_argument("--static-by-design", choices=STATIC_BY_DESIGN)
     register.add_argument("--static-camera-reason", default="", help="Brief, source or selected preset camera lock")
     register.add_argument(

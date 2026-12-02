@@ -1,7 +1,7 @@
 # Framing
 
 Focused reference for `seedance-shot-design`. Read [the entrypoint](../SKILL.md)
-for the procedure and the variety rules, and [shot plan
+for its scope, and [shot plan
 format](shot-plan-format.md) for the `framing` field.
 
 - [Source and status](#source-and-status)

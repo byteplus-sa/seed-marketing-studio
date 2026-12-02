@@ -173,7 +173,7 @@ for the project or specific generation. General delegation guidance and
 - Give every agent explicit, non-overlapping ownership of files, assets,
   document sections and provider operations.
 - Begin succeeding work as soon as its required inputs are stable; do not wait
-  for unrelated workstreams to finish.
+  for unrelated workstreams to finish. For authorized batches, each worker registers and claims its own ready operation under the allocated limit in [Production policy](.agents/contracts/production-policy.md#ready-shot-dispatch).
 - Keep the main agent responsible for scope, shared-state coordination,
   integration, final verification and user communication.
 - A sub-agent remains responsible for reviewing and integrating the work of any
@@ -312,14 +312,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   (or fresh `perishable`) product facts for the target market, and shared brand
   kits and talent are used only through a current `project.md` pin with the
   campaign's own acceptance (`library.pin_current`).
-- Static assets use visible-design criteria. Narrative, ad, UGC,
-  music-video and showcase shots need action and intent, and a recorded shot
-  plan (per-shot duration, size, angle, camera move, lens intent and named light
-  source) unless exempt; a static camera or constant light carries a recorded
-  reason, and a confirmed project axis must reach the shot prompts. Audio uses
-  its requested sound arc. Do not apply narrative tactics to every static sheet
-  or ambience prompt. Deterministic HTML/CSS/SVG is a first-class static
-  production route, not merely a repair step.
+- For ordinary narrative, ad and UGC shots, send the observable event, selected references and locks directly to `seedance-prompt`. Add specialist coverage for a named technique, difficult relationship or observed failure. A sustained two-shot needs no energy tier, lens or lighting inventory. Static assets use visible-design criteria. Audio follows its requested arc. Deterministic HTML/CSS/SVG remains available for static production.
 - Lock exact copy/layout with a deterministic reference before video when
   typography, logos, UI, title cards, posters, product lineups, or simple
   geometry carry the design. Preserve editable source, local input/font hashes,

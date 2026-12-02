@@ -7,11 +7,13 @@ import os
 import subprocess
 import sys
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator, Mapping
+from concurrent.futures import Future
 from contextlib import contextmanager
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
+from queue import SimpleQueue
 from typing import Any
 
 from ruamel.yaml.error import YAMLError
@@ -32,6 +34,10 @@ TRANSITIONS = {
     "acknowledged": {"acknowledged", "terminal"},
     "terminal": set(),
 }
+
+
+class CapacityUnavailable(ValueError):
+    pass
 
 
 @contextmanager
@@ -281,7 +287,13 @@ def transition_operation(
     *,
     existing_submission: bool = False,
     provider_completed_at: str | None = None,
+    max_in_flight: int | None = None,
 ) -> None:
+    if max_in_flight is not None and (
+        type(max_in_flight) is not int or max_in_flight < 1
+        or (expected_status, new_status) != ("prepared", "submitting") or existing_submission
+    ):
+        raise ValueError("A positive max_in_flight is valid only when claiming a new submission")
     reconciling_completion = (
         expected_status == new_status == "terminal" and provider_completed_at is not None
     )
@@ -307,6 +319,11 @@ def transition_operation(
         ):
             raise ValueError("Completion reconciliation cannot change provider task identity or status")
         if new_status == "submitting":
+            if max_in_flight is not None:
+                active = sum(item["submission_status"] in {"submitting", "submission_unknown", "acknowledged"}
+                             for item in registry["tasks"])
+                if active >= max_in_flight:
+                    raise CapacityUnavailable("Project submission capacity is occupied; reconcile active operations")
             evidence_findings = prepared_evidence_findings(
                 root, record, existing_submission=existing_submission
             )
@@ -332,6 +349,44 @@ def transition_operation(
         replace_registry(path, registry)
 
 
+def dispatch_ready(
+    root: Path,
+    preflights: Mapping[Future[None], str],
+    max_in_flight: int,
+    submit: Callable[[str], tuple[str, str]],
+) -> Iterator[tuple[str, str]]:
+    """Submit independently registered operations in the order their preflights finish."""
+    if type(max_in_flight) is not int or max_in_flight < 1:
+        raise ValueError("max_in_flight must be a positive project allocation")
+    finished: SimpleQueue[Future[None]] = SimpleQueue()
+    for preflight in preflights:
+        preflight.add_done_callback(finished.put)
+    for _ in preflights:
+        completed = finished.get()
+        operation_id = preflights[completed]
+        if completed.cancelled() or completed.exception() is not None:
+            yield operation_id, "preflight_failed"
+            continue
+        try:
+            transition_operation(root, operation_id, "prepared", "submitting", max_in_flight=max_in_flight)
+        except CapacityUnavailable:
+            yield operation_id, "prepared"
+            continue
+        try:
+            task_id, status = submit(operation_id)
+        except Exception:
+            transition_operation(root, operation_id, "submitting", "submission_unknown")
+            raise
+        try:
+            transition_operation(root, operation_id, "submitting", "acknowledged", task_id, status)
+        except (OSError, ValueError, TypeError) as error:
+            raise ValueError(
+                f"Could not persist acknowledgment for {operation_id}; "
+                f"reconcile provider task {task_id} without resubmitting"
+            ) from error
+        yield operation_id, "acknowledged"
+
+
 def main(argv: list[str] | None = None) -> int:
     cli = argparse.ArgumentParser(description="Record local operation transitions; never calls a provider")
     commands = cli.add_subparsers(dest="command", required=True)
@@ -343,6 +398,7 @@ def main(argv: list[str] | None = None) -> int:
     transition.add_argument("--provider-task-id")
     transition.add_argument("--provider-status")
     transition.add_argument("--provider-completed-at")
+    transition.add_argument("--max-in-flight", type=int, help="Allocated concurrent project slots for a new submission")
     args = cli.parse_args(argv)
     try:
         root = args.project.resolve()
@@ -351,8 +407,11 @@ def main(argv: list[str] | None = None) -> int:
         transition_operation(
             root, args.operation_id, args.expected_status, args.new_status,
             provider_task_id=args.provider_task_id, provider_status=args.provider_status,
-            provider_completed_at=args.provider_completed_at,
+            provider_completed_at=args.provider_completed_at, max_in_flight=args.max_in_flight,
         )
+    except CapacityUnavailable as error:
+        print(json.dumps({"ok": False, "capacity_available": False, "error": str(error)}))
+        return 3
     except (OSError, ValueError, TypeError, UnicodeError, YAMLError) as error:
         print(json.dumps({"ok": False, "error": str(error)}))
         return 1
