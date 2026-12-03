@@ -37,10 +37,10 @@ class AudioFinalizationPolicyTests(unittest.TestCase):
     def test_native_source_route_is_not_an_exception_or_mute_recipe(self):
         paths = [
             ROOT / ".agents/contracts/video-to-video-inputs.md",
-            SKILLS / "seedance-motion-recast/SKILL.md",
-            SKILLS / "seedance-motion-recast/references/audio-and-lipsync.md",
-            SKILLS / "seedance-object-swap/SKILL.md",
-            SKILLS / "seedance-restyle/SKILL.md",
+            SKILLS / "seed-genjutsu/references/motion-recast.md",
+            SKILLS / "seed-genjutsu/references/audio-and-lipsync.md",
+            SKILLS / "seed-genjutsu/references/object-swap.md",
+            SKILLS / "seed-genjutsu/references/restyle.md",
             SKILLS / "seedance-restoration/SKILL.md",
         ]
         for path in paths:

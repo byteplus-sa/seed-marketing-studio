@@ -41,6 +41,25 @@ class PromptContractResourceTests(unittest.TestCase):
                     self.assertLess(len(path.read_text().splitlines()), 350, reference)
                     self.assertEqual(path.parents[1], entry.parent)
 
+    def test_genjutsu_disclosure_measurements_and_reference_inventory_match_files(self):
+        skill = next(
+            item for item in self.inventory['skills'] if item['skill'] == 'seed-genjutsu'
+        )
+        entry = ROOT / '.agents/skills' / skill['skill'] / 'SKILL.md'
+        payload = entry.read_bytes()
+        self.assertEqual(skill['after_lines'], len(payload.splitlines()))
+        self.assertEqual(skill['entry_bytes'], len(payload))
+        self.assertEqual(
+            skill['representative_path']['loaded_bytes'],
+            sum((ROOT / name).stat().st_size
+                for name in skill['representative_path']['files']),
+        )
+        self.assertEqual(
+            skill['references'],
+            sorted(path.relative_to(ROOT).as_posix()
+                   for path in (entry.parent / 'references').glob('*.md')),
+        )
+
     def test_mode_reference_links_resolve_without_loading_a_sibling_skill(self):
         for skill in self.inventory['skills']:
             entry = ROOT / '.agents/skills' / skill['skill'] / 'SKILL.md'

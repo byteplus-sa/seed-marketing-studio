@@ -86,9 +86,15 @@ def timing_contract_errors(document: object) -> list[str]:
 class SourceTimingContractsTests(unittest.TestCase):
     def documents(self) -> list[Path]:
         return [
-            SKILLS / "seedance-motion-recast" / "SKILL.md",
+            SKILLS / "seed-genjutsu" / "references" / "motion-recast.md",
             SKILLS / "seedance-restoration" / "SKILL.md",
         ]
+
+    def evaluations(self, path: Path) -> tuple[dict, str]:
+        bundle = path.parent if path.name == "SKILL.md" else path.parents[1]
+        data = json.loads((bundle / "evals" / "evals.json").read_text())
+        self.assertEqual(data["skill_name"], bundle.name)
+        return data, "motion-recast-" if bundle.name == "seed-genjutsu" else ""
 
     def test_shipped_instructions_cover_all_timing_and_approval_branches(self) -> None:
         for path in self.documents():
@@ -143,15 +149,14 @@ class SourceTimingContractsTests(unittest.TestCase):
 
     def test_evals_cover_fractional_tails_approval_and_failure_paths(self) -> None:
         for path in self.documents():
-            eval_path = path.parent / "evals" / "evals.json"
-            data = json.loads(eval_path.read_text())
-            self.assertEqual(data["skill_name"], path.parent.name)
+            data, prefix = self.evaluations(path)
             cases = {case["id"]: case for case in data["evals"]}
             self.assertEqual(len(cases), len(data["evals"]))
             for case_id, clauses in EVAL_CLAUSES.items():
                 with self.subTest(skill=path.parent.name, case=case_id):
-                    self.assertIn(case_id, cases)
-                    case = cases[case_id]
+                    identifier = f"{prefix}{case_id}" if prefix else case_id
+                    self.assertIn(identifier, cases)
+                    case = cases[identifier]
                     self.assertTrue(case["prompt"].strip())
                     self.assertEqual(case["files"], [])
                     assertions = " ".join(" ".join(case["assertions"]).lower().split())
@@ -162,8 +167,10 @@ class SourceTimingContractsTests(unittest.TestCase):
 
     def test_legacy_evals_no_longer_reward_destructive_recipes(self) -> None:
         for path in self.documents():
-            data = json.loads((path.parent / "evals" / "evals.json").read_text())
+            data, prefix = self.evaluations(path)
             for case in data["evals"]:
+                if prefix and not str(case["id"]).startswith(prefix):
+                    continue
                 text = " ".join(
                     (case["expected_output"] + " " + " ".join(case["assertions"])).lower().split()
                 )

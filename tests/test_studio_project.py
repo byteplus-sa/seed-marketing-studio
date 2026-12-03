@@ -1,9 +1,11 @@
+import ast
 import contextlib
 import datetime
 import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -2291,6 +2293,210 @@ class StudioElementLockTests(unittest.TestCase):
             self.decision("mira", names[2], decision_id="select_mira_again"),
         )
         self.assertEqual(self.locked_files(), ["LOCKED_mira_v03.png"])
+
+    def genjutsu_element_id(self, guide_name, shot_id):
+        guide = (
+            Path(__file__).resolve().parents[1]
+            / ".agents/skills/seed-genjutsu/references"
+            / guide_name
+        )
+        text = guide.read_text()
+        template = re.search(r"`elements/([^/`]+)/element.md`", text).group(1)
+        element_id = ""
+        if "<element-id>" in template:
+            assignment = re.search(r"`(element_id = [^`]+)`", text).group(1)
+            statement = ast.parse(assignment).body[0]
+            self.assertEqual(ast.unparse(statement.targets[0]), "element_id")
+            expression = statement.value
+            self.assertIsInstance(expression.op, ast.Add)
+            self.assertEqual(ast.unparse(expression.left.func), "shot_id.replace")
+            self.assertEqual(expression.left.keywords, [])
+            old, new = [ast.literal_eval(argument) for argument in expression.left.args]
+            suffix = ast.literal_eval(expression.right)
+            element_id = shot_id.replace(old, new) + suffix
+        return template.replace("<shot-id>", shot_id).replace(
+            "<element-id>", element_id
+        )
+
+    def add_genjutsu_still(self, guide_name, shot_id, mode, element_id=None):
+        element_id = element_id or self.genjutsu_element_id(guide_name, shot_id)
+        directory = self.project / "elements" / element_id
+        directory.mkdir(parents=True)
+        shot = self.project / "scenes" / "scene-01" / shot_id / "shot.md"
+        shot.parent.mkdir(parents=True, exist_ok=True)
+        if not shot.exists():
+            shot.write_text(f"---\nshot_id: {shot_id}\n---\n")
+        descriptor = "swap-scene" if guide_name == "scene-image.md" else "visual-reference"
+        name = f"ref_01_{descriptor}_t01_v01.png"
+        (directory / name).write_bytes(b"synthetic still fixture")
+        manifest = directory / "element.md"
+        manifest.write_text(
+            f"---\nelement_id: {element_id}\ntype: location\nsource: generated\n"
+            f"status: review\nvariants: [{name}]\n---\n"
+        )
+        self.write_review(element_id, name)
+        lineage = directory / "lineage_v01.md"
+        lineage.write_text(
+            f"shot_id: {shot_id}\n"
+            f"shot_manifest: {shot.relative_to(self.project).as_posix()}\n"
+            f"mode: {mode}\nelement_id: {element_id}\n"
+            "source/frame: synthetic fixture\nbrief: approved fixture\n"
+        )
+        decision = self.decision(element_id, name)
+        decision["upstream_sha256"] = {
+            str(path.relative_to(self.project)): sha(path.read_bytes())
+            for path in (lineage, shot)
+        }
+        return element_id, manifest, lineage, decision
+
+    def test_genjutsu_guide_ids_lock_standard_underscore_shots(self):
+        for guide_name, mode in (
+            ("scene-image.md", "object-swap"),
+            ("visual-reference.md", "restyle"),
+        ):
+            for shot_id in ("s01_sh010", "s02_sh020", "s99_sh990"):
+                with self.subTest(guide=guide_name, shot_id=shot_id):
+                    element_id, manifest, lineage, decision = self.add_genjutsu_still(
+                        guide_name, shot_id, mode
+                    )
+                    original_manifest = manifest.read_bytes()
+                    original_lineage = lineage.read_bytes()
+                    result = studio.record_element_lock(self.project, element_id, decision)
+                    self.assertTrue(result["ok"])
+                    self.assertIn(f"LOCKED_{element_id}_v01.png", self.locked_files())
+                    self.assertNotEqual(original_manifest, manifest.read_bytes())
+                    self.assertEqual(original_lineage, lineage.read_bytes())
+                    self.assertIn(f"shot_id: {shot_id}\n", lineage.read_text())
+                    self.assertNotIn(
+                        str(manifest.relative_to(self.project)), decision["upstream_sha256"]
+                    )
+                    for relative, digest in decision["upstream_sha256"].items():
+                        self.assertEqual(sha((self.project / relative).read_bytes()), digest)
+                    self.assertIn(
+                        f"LOCKED_{element_id}_v01.png",
+                        studio.sync_elements(self.project)["locked"],
+                    )
+
+    def test_genjutsu_old_and_invalid_derived_ids_remain_rejected_without_writes(self):
+        before = self.locked_files()
+        for guide_name, suffix in (
+            ("scene-image.md", "swap-scene"),
+            ("visual-reference.md", "visual-reference"),
+        ):
+            invalid = [f"s01_sh010-{suffix}"]
+            invalid.extend(
+                self.genjutsu_element_id(guide_name, shot_id)
+                for shot_id in ("", " ", "S01_sh010", "../s01_sh010", "s01__sh010", "s01/")
+            )
+            for element_id in invalid:
+                with (
+                    self.subTest(guide=guide_name, element_id=element_id),
+                    self.assertRaisesRegex(studio.StudioError, "Invalid element id"),
+                ):
+                    studio.record_element_lock(self.project, element_id, {})
+        self.assertEqual(self.locked_files(), before)
+        self.assertFalse((self.project / "elements").exists())
+
+    def test_genjutsu_collision_resolution_preserves_existing_element_and_lineage(self):
+        cases = (
+            ("scene-image.md", "s01_sh010", "object-swap", "s01-sh010", "object-swap"),
+            ("visual-reference.md", "s01_sh010", "restyle", "s01-sh010", "restyle"),
+            ("visual-reference.md", "s02_sh020", "restyle", "s02_sh020", "motion-recast"),
+        )
+        for guide_name, shot_id, mode, other_shot, other_mode in cases:
+            with self.subTest(guide=guide_name, shot_id=shot_id, mode=other_mode):
+                element_id, manifest, lineage, decision = self.add_genjutsu_still(
+                    guide_name, shot_id, mode
+                )
+                studio.record_element_lock(self.project, element_id, decision)
+                self.assertEqual(
+                    element_id, self.genjutsu_element_id(guide_name, other_shot)
+                )
+                original = {
+                    path: path.read_bytes() for path in manifest.parent.iterdir()
+                }
+                resolved_id, _, _, resolved_decision = self.add_genjutsu_still(
+                    guide_name, other_shot, other_mode,
+                    element_id=f"{element_id}-alternate",
+                )
+                studio.record_element_lock(self.project, resolved_id, resolved_decision)
+                self.assertEqual(original, {
+                    path: path.read_bytes() for path in manifest.parent.iterdir()
+                })
+                self.assertIn(f"mode: {mode}\n", lineage.read_text())
+                self.assertIn(f"LOCKED_{element_id}_v01.png", self.locked_files())
+                self.assertIn(f"LOCKED_{resolved_id}_v01.png", self.locked_files())
+
+    def test_genjutsu_changed_shot_association_invalidates_immutable_decision(self):
+        for guide_name in ("scene-image.md", "visual-reference.md"):
+            with self.subTest(guide=guide_name):
+                element_id, manifest, lineage, decision = self.add_genjutsu_still(
+                    guide_name, "s01_sh010", "object-swap" if guide_name == "scene-image.md"
+                    else "restyle",
+                )
+                original_manifest = manifest.read_bytes()
+                lineage.write_text(lineage.read_text().replace("s01_sh010", "s01-sh010"))
+                with self.assertRaises((studio.StudioError, ValueError)):
+                    studio.record_element_lock(self.project, element_id, decision)
+                self.assertEqual(original_manifest, manifest.read_bytes())
+                self.assertEqual(self.locked_files(), [])
+                self.assertFalse(
+                    (self.project / f"decisions/{decision['decision_id']}.json").exists()
+                )
+
+    def test_visual_reference_immutable_upstream_survives_selection_manifest_write(self):
+        element_id = "s01-sh010-visual-reference"
+        names = self.add_element(element_id)
+        lineage = self.project / f"elements/{element_id}/lineage_v01.md"
+        lineage.write_text("mode: restyle\nsource/frame: fixture\nbrief: watercolor\n")
+        decision = self.decision(element_id, names[2])
+        decision["upstream_sha256"] = {
+            str(lineage.relative_to(self.project)): sha(lineage.read_bytes())
+        }
+        manifest = self.project / f"elements/{element_id}/element.md"
+        before = manifest.read_bytes()
+        studio.record_element_lock(self.project, element_id, decision)
+        self.assertNotEqual(before, manifest.read_bytes())
+        report = studio.sync_elements(self.project)
+        self.assertEqual(report["locked"], [f"LOCKED_{element_id}_v03.png"])
+        self.assertEqual(self.locked_files(), [f"LOCKED_{element_id}_v03.png"])
+        self.assertEqual(
+            decision["upstream_sha256"][str(lineage.relative_to(self.project))],
+            sha(lineage.read_bytes()),
+        )
+        self.assertNotIn(str(manifest.relative_to(self.project)), decision["upstream_sha256"])
+
+    def test_changed_visual_reference_upstream_blocks_asset_and_decision_writes(self):
+        element_id = "s01-sh010-visual-reference"
+        names = self.add_element(element_id)
+        for field in (
+            "mode", "source-frame", "brief", "refs", "roles", "prompt",
+            "params", "model-operation-transport-schema", "upstream-selection",
+        ):
+            with self.subTest(field=field):
+                upstream = self.project / f"elements/{element_id}/{field}_v01.md"
+                upstream.write_text("approved fixture\n")
+                decision = self.decision(
+                    element_id, names[2], decision_id=f"visual-{field}"
+                )
+                decision["upstream_sha256"] = {
+                    str(upstream.relative_to(self.project)): sha(upstream.read_bytes())
+                }
+                upstream.write_text("changed fixture\n")
+                before = {
+                    str(path.relative_to(self.project)): path.read_bytes()
+                    for path in self.project.rglob("*")
+                    if path.is_file() and path.name != ".selection.lock"
+                }
+                with self.assertRaises((studio.StudioError, ValueError)):
+                    studio.record_element_lock(self.project, element_id, decision)
+                after = {
+                    str(path.relative_to(self.project)): path.read_bytes()
+                    for path in self.project.rglob("*")
+                    if path.is_file() and path.name != ".selection.lock"
+                }
+                self.assertEqual(before, after)
+                self.assertEqual(self.locked_files(), [])
 
     def test_page_and_index_show_locked_and_other_samples_without_a_script(self):
         names = self.add_element()

@@ -177,7 +177,7 @@ evidence stays unresolved. General creative structure remains flexible.
 
 ## Seedance VFX (video-to-video)
 
-Source skill: `seedance-vfx-prompt`
+Source skill: `seed-genjutsu` (vfx-edit)
 
 ### Core principle
 

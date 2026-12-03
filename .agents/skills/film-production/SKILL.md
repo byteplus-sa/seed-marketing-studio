@@ -92,8 +92,8 @@ between modalities.
 | Per-shot coverage, camera, lens intent and light for a scene | `seedance-shot-design` |
 | General Seedance video prompt, reference, edit or extension brief | `seedance-prompt`; preserve the selected exact model |
 | Requested non-English or multilingual video dialogue refinement | `seedance-prompt-25-dialogue` with `seedance-prompt`; verify support for the selected exact model |
-| Footage-driven VFX prompt | `seedance-vfx-prompt` |
-| End-to-end Seedance 2.0 VFX shot | `seedance-vfx-pipeline` |
+| Footage-driven VFX prompt | `seed-genjutsu` (vfx-edit) |
+| End-to-end Seedance 2.0 VFX shot | `seed-genjutsu` (execution) |
 | Model submission, polling, artifact access, speech-to-text | `ark-mcp` |
 | Animated exact graphics or timed overlays | appropriate HyperFrames skill |
 | Requested assembly, media transforms, captions or explicit audio edits | appropriate HyperFrames or FFmpeg skill; the result is placed in Studio and rendered with `studio_project.py render` |

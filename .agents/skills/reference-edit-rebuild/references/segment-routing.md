@@ -34,8 +34,8 @@ flowchart TD
 | `keep` | Place the user's own footage unchanged | Record the source hash |
 | `post_effect` | FFmpeg or HyperFrames | Speed ramps, flashes, freezes, zooms, transitions |
 | `fresh_generation` | Seedream first frame with the locked identity references, then Seedance 2.5 image-to-video (no `ratio` with a first frame), prompt per `seedance-prompt` | Default for people-led edits: 5-8 distinct setups, each generated once and cut into many short appearances. Elsewhere, needs a recorded reason |
-| `motion_recast` | `seedance-motion-recast` | Selected source clip, cast and world rebuilt around the same performance |
-| `object_swap` | `seedance-object-swap` | One named element changes, rest preserved; footage selected for the edit |
+| `motion_recast` | `seed-genjutsu` (motion-recast) | Selected source clip, cast and world rebuilt around the same performance |
+| `object_swap` | `seed-genjutsu` (object-swap) | One named element changes, rest preserved; footage selected for the edit |
 
 ## Reasons that justify generation
 

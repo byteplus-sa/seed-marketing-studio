@@ -50,7 +50,7 @@ Fail: rebuild the whole ad or silently change both endpoints.
 Input: "Replace the bottle in this existing clip and preserve all motion,
 cuts and timing. No new transition."
 
-Expected: recognize the `seedance-object-swap` boundary in prose, without
+Expected: recognize the `seed-genjutsu` (object-swap) boundary in prose, without
 forcing an endpoint sequence or requiring sibling invocation.
 Fail: create a match-cut treatment for an unchanged source-edit request.
 

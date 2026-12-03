@@ -18,8 +18,35 @@ Use the workspace video-to-video input contract. Outside an explicit audio edit,
 Preserve source sound with verified support; no mandatory mute, extraction or mux.
 This leaf does not mute, upload or probe a source. Preserve denied probes and
 words-only scope; unknown support stays unresolved. The caller may compose
-specialized `seedance-object-swap`, `seedance-motion-recast` or `seedance-restyle`
+specialized `seed-genjutsu` object-swap, motion-recast or restyle modes
 direction when applicable; this leaf does not load them.
+
+For character-class swaps, the caller uses default-on
+[scene-image preparation](../../seed-genjutsu/references/scene-image.md):
+explicit off wins. Enabled assigns original @Video1 sole motion/camera/timeline
+authority, approved individual @Image1 identity/anatomy/clothing and selected
+generated @Image2 scene appearance only; extra views follow @Image2 and count
+together. No first_frame/mask/master substitution or board-origin references.
+Prompt-only returns two blocks/pending scene, analysis no image prompt.
+The orchestrator owns supported two-stage precheck, necessary preparation within
+existing authorization, scene registration/persistence/QA/selection and video
+rebinding before Draft. This leaf never starts an image stage, changes a pin,
+omits the enabled scene or adds per-stage approval. Other swap classes/VFX unchanged.
+
+Restyle/motion-transfer callers use default-on frame-first
+[visual preparation](../../seed-genjutsu/references/visual-reference.md).
+Absent choice is on; explicit off, words-only/no-image-generation wins, not
+missing supplied images. Actual full frame Image1 and optional supplied Image2+
+with declared roles feed Seedream 5.5; video uses original Video1, supplied
+Image1..N, selected generated ImageN+1 (Image1 if none), never raw frame.
+The caller prechecks both complete combinations including frame-only synthesis,
+registers/persists/QA/selects the still, then rebinds/reviews/registers video.
+Prompt-only returns two prompts with pending still; analysis no image prompt.
+This leaf writes only requested video wording, never starts the prep stage.
+The original owns motion/camera/timing; restyle keeps people/place/layout,
+style refs only medium; recast maps targets explicitly with target anatomy/
+wardrobe over donor, contacts coherent and no replaced donor identity/scenery.
+Retain independent marketing gates, model pins, no-image limits and native audio.
 
 ### General editing pattern
 
@@ -114,4 +141,4 @@ ambience, and visuals from @Video 1.
 
 For the full language-swap pattern (English ⇄ Chinese/Japanese, re-lip-sync with
 visuals locked), see the "Language swap / audio edit (re-lip-sync)" subsection
-of `seedance-vfx-prompt`.
+of `seed-genjutsu` (vfx-edit).
