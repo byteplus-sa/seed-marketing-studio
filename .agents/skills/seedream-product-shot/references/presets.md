@@ -13,7 +13,7 @@ References:
 ```
 
 The Constraints tail matches the preset's actual output. Pick the tail for what
-the prompt draws:
+the selected route draws:
 
 **Empty plate** (plate + composite route; the generation draws no product),
 `plate tail`:
@@ -42,6 +42,11 @@ For a **plate** (plate + composite route), replace the Subject with the plate
 Subject shown in the preset, drop `@Image 1` from the shape binding and keep it
 only as a scale and light reference: "Use @Image 1 only for the product's size
 and the light direction; do not draw the product."
+
+A mixed preset lists both a plate Subject and a generated Subject. Pair the plate
+Subject with the plate tail (plate + composite route) and the generated Subject
+with the whole-product tail (generated I2I route); do not apply one preset-wide
+tail to both forms.
 
 - [studio-white](#studio-white)
 - [color-pop](#color-pop)
@@ -87,7 +92,7 @@ Setting: A saturated [color name] seamless backdrop and floor, hex [#RRGGBB from
 Style: Bold commercial product photography, clean graphic shapes, [brand imagery sentence].
 Lighting: One hard key light from [upper left], a defined shadow cast to the [right], gentle fill so the product's own colors stay true.
 Composition: Product centered in the lower two thirds, [upper third left clear for copy], generous margin.
-Constraints: plate tail; backdrop is one flat color with no texture or gradient.
+Constraints: plate tail for the plate Subject; whole-product tail for the generated Subject; backdrop is one flat color with no texture or gradient.
 ```
 
 QA extra: measure the backdrop with `--target '#RRGGBB'`; confirm product colors
@@ -165,7 +170,7 @@ Setting: [surface from the brief or brand palette color, hex if used].
 Style: Overhead flat-lay photography, orderly spacing, [brand imagery sentence].
 Lighting: Soft, even overhead light, short soft shadows.
 Composition: Straight-down camera, product at center, companions balanced with consistent spacing, nothing touching the frame edge.
-Constraints: plate tail; companions plain, nothing printed on them.
+Constraints: plate tail for the plate Subject; whole-product tail for the generated Subject; companions plain, nothing printed on them.
 ```
 
 ## lifestyle
@@ -195,7 +200,7 @@ Setting: [backdrop color from the brand kit, hex] with a soft gradient falloff b
 Style: Premium product hero photography, sculpted forms, [brand imagery sentence].
 Lighting: Soft key from [front left], a clean rim light outlining the product's edge, gentle falloff into the background.
 Composition: Plinth centered low, product top-center, [copy area above or beside], generous margin.
-Constraints: plate tail; plinth plain with nothing printed.
+Constraints: plate tail for the plate Subject; whole-product tail for the generated Subject; plinth plain with nothing printed.
 ```
 
 ## marketplace-dark

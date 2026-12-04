@@ -400,7 +400,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-product-shot/SKILL.md",
-      "computedHash": "105ca5423c00e9a5bfc6f6b0e145bd0973bae4136e75b246e6c48f7e0cb0bdd0"
+      "computedHash": "0e66a2b3d0bc2730a34b01f76257fcea9f67ef62c20fe6ce75fe0d266b5f3e0b"
     },
     "seedream-prompt": {
       "source": "./local",
