@@ -266,7 +266,7 @@ human sign-off before final generation and delivery.
 
 ## Skills
 
-The workspace ships **88 skills** locally. Leaf skills are independent; declared orchestrators compose them. Edit project skills only under `.agents/skills/`; Ark MCP guidance uses the global skill.
+The workspace ships **86 skills** locally. Leaf skills are independent; declared orchestrators compose them. Edit project skills only under `.agents/skills/`; Ark MCP guidance uses the global skill.
 
 ### Orchestration and review
 
@@ -368,7 +368,6 @@ The workspace ships **88 skills** locally. Leaf skills are independent; declared
 | **seedream-storyboard** | Create, revise, and optionally generate production-ready cinematic storyboards—from one hero panel with alternatives to a multi-panel continuity sequence—with BytePlus Seedream. Boards are planning and review artifacts, never Seedance references. |
 | **seedream-handcrafted-3d** | Write handcrafted painterly 3D character and wardrobe prompts from the current brief, with reusable material techniques and no historical project gallery. |
 | **seedream-product-shot** | Preset Seedream product shots (studio white, color pop, lifestyle, plinth, marketplace backgrounds) bound to the approved product, with label, brand-color and white-background QA. |
-| **seedream-woodblock-poster** | Write engraved woodblock-style poster and series prompts for requested subjects and cultures, with optional folklore guidance and no historical project gallery. |
 
 ### Deterministic graphics
 
@@ -418,7 +417,6 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 | **hyperframes-creative** | Non-animation creative direction — design specs, palettes, typography, narration, beat planning, audio-reactive visuals, and brand style. |
 | **hyperframes-audio** | Mixing audio already placed in a composition — fades, crossfades, ducking, effect chains, automation envelopes, and submix buses. |
 | **hyperframes-registry** | Search, install, and wire hosted registry blocks and components into compositions before hand-building named visuals. |
-| **general-video** | Custom HyperFrames compositions when no specialized workflow fits — multi-scene pieces, reels, montages, footage remixes, static title cards, and freeform builds. |
 
 ### Review surfaces and maintenance
 
@@ -438,7 +436,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 |---|---|---|
 | **User-supplied prompting bundle** | `local` | `seed-tts-3`; consolidated speech-authoring guidance with portable catalogue snapshots, maintained manually outside automated sync allowlists |
 | **Project-authored** | `local` | All `seedance-*`, `seedream-*`, `seed-audio-*`, `ugc-*`, `ad-*` and `audio-*` skills, plus `acting-direction`, `scene-craft`, `blocking-map`, `brand-kit`, `product-intake`, `static-ad-batch`, `brief-intake`, `film-production`, `template-factory`, `prompt-review`, `reference-edit-rebuild`, `omnihuman-prompt-20`, `html-graphic-render`, `color-grade-palettes`, `seed-genjutsu` (source-analysis), `ffmpeg-scene-transitions`, `ffmpeg-side-by-side-comparison`, `lark-showcase-aigc`, `showcase-html`, `media-review`, `update` |
-| **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes`, `hyperframes-*` and `general-video`; never installed globally or on demand |
+| **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes`, `hyperframes-*`; never installed globally or on demand |
 | **FFmpeg (vendored)** | `github: digitalsamba/claude-code-video-toolkit` | `ffmpeg` |
 
 `skills-lock.json` records each source; `.agents/catalog/integrity.json` records reviewed bundle hashes.

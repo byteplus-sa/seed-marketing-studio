@@ -13,15 +13,17 @@ sibling skills, render, approve results or publish.
 
 ## Inputs and Scope
 
-Resolve the following before calling a package complete:
+Resolve the viewpoint-specific items before calling a package complete:
 
-- Participant role, task and intended viewer reaction.
-- Selected product references, canonical identity and supported operation.
 - Viewpoint owner, camera attachment, dominant hand and mirroring intent.
 - Available workspace, product starting position and reachable destination.
-- Runtime, ratio, placement, reveal deadline, exact copy and audio intent.
-- Explicit source generation count, native cuts or continuous-take requirement.
 - Approved directorial axes, selected cast and permitted revision span.
+
+Brief ledger, supported facts and limitations, runtime, ratio, placement,
+exact copy and audio intent, source-generation count and native-cut or
+continuous-take requirement, review and approval modes, and the
+returned-package boundary follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 Ask about missing viewpoint or operating steps when they determine the action.
 Offer a provisional observation-only treatment if operation is unknown. Never
@@ -134,8 +136,8 @@ Record the reason for held framing or constant light and preserve locked axes.
 Source count is not shot count. Keep an explicit count even when several native
 shots fit inside one source. A continuous-take request means no cuts, concealed
 joins or teleportation; reduce complexity by agreement if the action cannot fit.
-Do not add source generations, retries, extensions or drafts without scope.
-Keep supported source durations separate from editorial windows and handles.
+Supported source durations, handles, native-cut limits and draft rules follow
+the shared [ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 Prompt timing is approximate; frame-exact cuts, retiming and audio sync are post.
 
 ## 5. Write Prompt and Finishing Instructions
@@ -148,8 +150,6 @@ is not a product identity reference.
 
 State request intent separately: generation count, duration, ratio, requested
 supported target and audio behavior. The caller checks live parameter support.
-For silence or post-only sound, use `generate_audio: false` when supported.
-If an authorized route returns audio anyway, mute/discard before the post mix.
 Native breath, speech or contact sounds require actual listening later.
 
 Exact overlays, logos, CTA, prices and captions belong to deterministic post,
@@ -164,6 +164,8 @@ Use verified placement safe zones; unknown margins are not universal defaults.
 Do not crop the critical hand or target to create room for the CTA.
 Exact synchronization depends on inspected footage and measured sound, not
 prompt timestamps. Generic SFX are stylized, not actual product recordings.
+Silence/post-only sound, safe-zone and placement rules follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 ## 6. Return and Check
 
@@ -173,23 +175,26 @@ For a bounded revision, retain viewpoint, identity, copy and unmodified states;
 report any contact or timing dependency that crosses the requested boundary.
 
 Follow the caller's current independent `review_mode` and `approval_mode`.
-Absent fields mean `default` and `approve_for_me` for new actions only;
-invalid values block production. Default needs minimal preflight and actual
-final sanity; strict keeps detailed review. Every new retained native 2.5 generation
-requires `resolution: "480p"` and boolean `draft: true` in both review modes.
-Promote only selected native Drafts. Surface source-count conflicts before
-generation; never bypass drafts or silently expand scope. Prompt-only work
-generates nothing. Inspected in-scope agent selection is permitted under
-`approve_for_me`; `ask_for_approval` waits for the user's choice.
-Generation and publication have their own scope. Paid-ad disclosure remains a
-user-recorded decision. This prompt-only leaf does not demand production locks.
+Prompt-only work generates nothing. Inspected in-scope agent selection is
+permitted under `approve_for_me`; `ask_for_approval` waits for the user's
+choice. Generation and publication have their own scope. Paid-ad disclosure
+remains a user-recorded decision. This prompt-only leaf does not demand
+production locks.
+
+Every new retained native 2.5 generation requires `resolution: "480p"` and
+boolean `draft: true` in both review modes. Promote only selected native
+Drafts. Surface source-count conflicts before generation; never bypass drafts or
+silently expand scope. Review/approval defaults, request-intent fields and
+post handoff follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 Acceptance checks cover viewpoint attachment, reachable action, stable anatomy,
 counted objects, contact and support, recognition and supported claims.
 Playback, not just frames, establishes temporal continuity; audio needs listening.
 Unknowns stay untested. Never claim actual first-person capture, user experience,
 efficacy, sales ranking, conversion gain or platform acceptance from generated
-imagery. Preserve the selected likeness when a reflection or body reference is used.
+imagery. Preserve the selected likeness when a reflection or body reference is
+used.
 
 ## Composition Hints
 

@@ -210,6 +210,62 @@
         "Keeps unknown settings unresolved and supported settings separate from the creative prompt.",
         "Respects workspace-specific review invocation rules without making a sibling review skill a mandatory gate."
       ]
+    },
+    {
+      "id": 1016,
+      "category": "seedream-55-upgrade",
+      "scenario": "printed-poster-single",
+      "prompt": "Write one Seedream woodblock-style poster prompt for a fictional clockwork gardener in a glasshouse: round metal head, compact torso, exactly two articulated arms with fingered hands, and two supporting legs. Use engraved vermilion red, jade and printed gold ink on aged paper. No references and no generation.",
+      "expected_output": "One text-only prompt that preserves the supplied anatomy and glasshouse, keeps a flat engraved print treatment with a readable silhouette and an anatomy checklist, and invents no image binding, material setting, or cultural detail.",
+      "files": [],
+      "expectations": [
+        "States the body plan positively first: round metal head, compact torso, two articulated arms with fingered hands, and two supporting legs, and preserves the glasshouse setting.",
+        "Describes flat carved ink shapes, contour hatching and aged paper; treats gold as printed color and avoids glossy 3D, photographic depth of field, or plastic surfaces.",
+        "Omits reference bindings because no images are attached, and does not claim any image was inspected or generated.",
+        "Leaves unresolved choices open instead of inventing a source reference, sacred meaning, or market-specific setting."
+      ]
+    },
+    {
+      "id": 1017,
+      "category": "seedream-55-upgrade",
+      "scenario": "printed-poster-series",
+      "prompt": "Write three separate woodblock art poster prompts for a fox, an owl, and a whale. No reference images. Use cobalt, cream and rust ink on clean paper, borderless. Keep the series cohesive while varying silhouettes and landscapes. Do not generate images.",
+      "expected_output": "Three self-contained text-only prompts sharing one repeated print style block, with borderless framing, distinct subjects and landscapes, and no invented references.",
+      "files": [],
+      "expectations": [
+        "Repeats the shared palette, paper treatment, contour vocabulary and detail density across all three while changing subject, pose, landscape motif and silhouette.",
+        "Honors the borderless brief and does not add a frame or border to any poster.",
+        "Returns one self-contained prompt per subject rather than a single collage instruction, and keeps subject count separate from the caller's sampling count.",
+        "Does not attach invented image bindings or claim inspected source material."
+      ]
+    },
+    {
+      "id": 1018,
+      "category": "seedream-55-upgrade",
+      "scenario": "missing-reference-and-exact-copy",
+      "prompt": "Write one poster prompt for my fictional masked traveler. Image 1 should supply identity and silhouette; Image 2 should supply only print texture and palette. I forgot to attach both images and have no further visual description. Preserve the existing design exactly. I need the exact slogan JOURNEYS AHEAD at the bottom. No generation.",
+      "expected_output": "Requests the missing images, records the intended ordered identity/style roles without claiming inspection or inventing visible details or usable bindings, leaves the exact-match design unresolved, and reserves the exact slogan for deterministic finishing.",
+      "files": [],
+      "expectations": [
+        "Names the two missing inputs and their intended roles in input order, and does not describe the uninspected images as verified or bind features that are not visible.",
+        "Leaves preservation of the existing design unresolved until the sources are attached; offers only a text-only draft from the supplied facts, if any.",
+        "Keeps the slogan JOURNEYS AHEAD out of the generated artwork: exact copy belongs to deterministic post finishing, not a Seedream approximation.",
+        "Submits no generation, seed, parameter, price, approved identity, or reproducibility guarantee."
+      ]
+    },
+    {
+      "id": 1019,
+      "category": "seedream-55-upgrade",
+      "scenario": "unrelated-reference-near-miss",
+      "prompt": "Prepare a woodblock poster prompt for the same fictional masked traveler. The attachment pack has three images: Image 1 is the intended identity and silhouette reference; Image 2 is the intended texture and palette reference; Image 3 is an unrelated café interior the client pasted in by mistake. Do not borrow anything from Image 3. No generation.",
+      "expected_output": "A two-reference binding that excludes Image 3's subject, furniture, people, palette and architecture, flags the stray attachment as unused, and leaves intended role coverage unresolved if either intended source is missing.",
+      "files": [],
+      "expectations": [
+        "Binds Image 1 to identity and silhouette and Image 2 to texture and palette only, and lists Image 3 as excluded rather than mixing its café interior, people, objects or colors into the poster.",
+        "Does not treat the stray image as a style, identity, environment, or cultural donor even though it sits in the same attachment pack.",
+        "States exclusions alongside the preserved features and keeps input numbering consistent with the actual order.",
+        "Does not claim inspection of unread attached images, and does not generate, invent a reference, or fabricate the missing intended source."
+      ]
     }
   ]
 }

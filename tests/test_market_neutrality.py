@@ -57,7 +57,6 @@ RESTRICTED_FIRST_WORD_HASHES = frozenset(
 )
 LONGEST_RESTRICTED_TERM = 4
 EXAMPLE_SERIES = (
-    SKILLS / "seedream-woodblock-poster" / "examples",
     SKILLS / "seedream-handcrafted-3d" / "examples",
 )
 LANGUAGE_DATA = {

@@ -15,22 +15,25 @@ publish. The caller verifies capabilities, rights, approvals and outputs.
 
 ## Inputs and reference loading
 
-Resolve from the brief and existing locks:
+Resolve the correspondence-specific items from the brief and existing locks:
 
-- Product, selected identity references and available views.
-- Audience reaction, supported proposition, exact copy and next action.
-- Runtime, aspect, fps, placement, reveal deadline and finishing hold.
 - Desired correspondence: shape, action, camera motion or literal morph.
 - Which identities, materials, settings and physical rules may change.
-- Native generation count, allowed native cuts, source durations and handles.
 - Permitted editorial trims, crops, retiming, transitions and compositing.
 - Audio route, authorized master or cue evidence, and synchronization needs.
 - Whether this is exploration, a full prompt package or a narrow repair.
 
+Brief ledger, supported proposition and exact copy, runtime, aspect, fps,
+placement, reveal deadline and finishing hold, native generation count,
+allowed native cuts, source durations and handles, review and approval modes,
+and the returned-package boundary follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+
 Ask when the distinction between a cut and a morph affects the requested
 result. Without selected references, return a provisional identity-free
 treatment, not invented bindings or a generation-ready claim.
-Do not infer a market, brand, claim, count or permission to change product form.
+Do not infer a market, brand, claim, count or permission to change product
+form.
 
 Read [worked example](references/worked-example.md) for a complete package
 with endpoint arithmetic and source-to-edit mapping.
@@ -77,7 +80,9 @@ Distinguish a visual metaphor from a factual demonstration. A substance
 turning into a product can imply ingredients; damage vanishing can imply
 repair efficacy; an object becoming lighter can imply a performance claim.
 Label fantasy clearly where needed and avoid unsupported implications.
-Keep factual spoken and visible claims tied to selected evidence.
+Keep factual spoken and visible claims tied to selected evidence. Claim
+support and evidence rules follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 Set the reveal deadline and readable final hold. Reserve copy, CTA, logo,
 price, captions, charts and exact UI for deterministic post, not generated
@@ -130,6 +135,8 @@ Record source ID, planned duration, internal shots, selected reference roles,
 usable source spans and each endpoint's entry/exit handles. Count handles
 inside generated duration. Do not silently add paid seconds or separate
 generations because independent endpoint control would be easier.
+Source count, duration, handles and draft rules follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 Prompt timing is approximate. Frame-exact hard cuts, alignment, crop,
 permitted retiming and final sound cue placement belong to the editor.
@@ -170,6 +177,8 @@ sound, silence or an authorized post master. With post-owned audio, express
 `generate_audio: false` only when supported; any returned native track is
 muted/discarded by the editor unless separately selected. Measured music
 cues may guide the cut; absent audio supports only proposed timing.
+Audio ownership, deterministic graphics and placement rules follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 ## 6. Return the format-specific handoff
 
@@ -214,11 +223,13 @@ prompt, a contact sheet or provider success.
 
 Current `review_mode` and `approval_mode` govern downstream review and
 selection. Prompt-only work generates nothing and adds no approval gates.
-Every new retained native 2.5 generation requires `resolution: "480p"` and boolean
-`draft: true` in both review modes. Promote only selected native Drafts.
-Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope.
-Rights, supported claims, generation scope and paid-ad disclosure remain separate.
+Every new retained native 2.5 generation requires `resolution: "480p"` and
+boolean `draft: true` in both review modes. Promote only selected native
+Drafts. Surface source-count conflicts before generation; never bypass drafts or
+silently expand scope. Rights, supported claims, generation scope and
+paid-ad disclosure remain separate. Review/approval defaults and request
+handoff follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 Optional prose hints for the caller: `seedance-kinetic-ads` covers a broader
 fast-cut sequence; `seed-genjutsu` (object-swap) covers a kept source with one
