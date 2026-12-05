@@ -100,7 +100,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "58e812df1dee6d47c7d40a046a397c6fa377273d7ed16b35f174ddaf8a0e859e",
+      "computedHash": "76de3fdf9197b77e4d429787aff01d182760b1bc52c3573cbdba417b98ce2fcb",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "html-graphic-render": {
@@ -113,58 +113,22 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "skillPath": "skills/hyperframes/SKILL.md",
-      "sourceNotes": "2026-11-19 project audio overlay in references/production-loop.md: separate audio and mixing are explicitly requested, not a render prerequisite. Upstream computedHash and existing privacy overlays retained; installed hashes live in .agents/catalog/integrity.json.",
-      "computedHash": "a277e9e46b3b5b8619639a353a4af3f46f8ae4f2e622ba802d5af730d135f410"
-    },
-    "hyperframes-animation": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-animation/SKILL.md",
-      "computedHash": "b35f1f8eff68e9ff480a5d5d343a1bf5a40ebb7d0d9be20b0b980cfdb36047f3"
-    },
-    "hyperframes-audio": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-audio/SKILL.md",
-      "sourceNotes": "2026-11-19 project audio overlay in SKILL.md and references/attributes.md: remove required/default carving and limit processors to explicit audio edits. scripts/carve.mjs is unchanged. Upstream computedHash retained; installed hashes live in .agents/catalog/integrity.json.",
-      "computedHash": "03007db5f0ea61f093c401f681e30d686c4a490f7462c6fd34949722e881b278"
+      "sourceNotes": "Skills-only v0.10.15, commit d0472870e7be9813b95e80baaecff6f37f725693; renderer remains 0.8.141, launcher floor 0.9.80. Consolidated composition references and selective audio helpers replace the six retired domain skills without media-use installation. workspace-overlay.md preserves privacy, production ownership, native audio, creative freedom, language and Marketing claims/copy/CTA/disclosure/safe-zone contracts. vendor-provenance.md documents adaptations. computedHash is the unmodified upstream SKILL.md SHA-256; integrity.json hashes local bundles.",
+      "computedHash": "bb68ab14f214cf53a3c863863b7aca90d662417094a1180a33b6976cdf3c4506"
     },
     "hyperframes-cli": {
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "skillPath": "skills/hyperframes-cli/SKILL.md",
-      "computedHash": "f722ee03ba20a3a8c6d2ba200729230e0245827a3178a02ef56e8b4b92c92a4e"
-    },
-    "hyperframes-core": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-core/SKILL.md",
-      "sourceNotes": "2026-11-19 project audio overlay in references/creator-editing-recipes.md: preserve native B-roll sound and independent tails; silence or suppression requires explicit scope. Upstream computedHash retained; installed hashes live in .agents/catalog/integrity.json.",
-      "computedHash": "18ac7784765cc29af5a4d88f2a63a15deaf5395985009af188b5e3718edcfe3d"
-    },
-    "hyperframes-creative": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-creative/SKILL.md",
-      "computedHash": "9da7b7ac84c8d884b54125887ecca1a645a38337013082b96af2fdc0259c945a"
-    },
-    "hyperframes-keyframes": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-keyframes/SKILL.md",
-      "computedHash": "d6484e8367ed522f2a89af9ec30ae3cd86ae243b5a23c5ab00a7a682e3d1a791"
+      "sourceNotes": "Skills-only v0.10.15, commit d0472870e7be9813b95e80baaecff6f37f725693. Pinned 0.8.141 workspace entrypoints, privacy and explicit external-action scope override upstream commands. Launcher security floor remains 0.9.80. computedHash hashes unmodified upstream SKILL.md; local hashes live in integrity.json.",
+      "computedHash": "a1c6605f1eac6e0145082024543ea232de29ef3de9c6219d678236412dffdef7"
     },
     "hyperframes-registry": {
       "source": "heygen-com/hyperframes",
       "sourceType": "github",
       "skillPath": "skills/hyperframes-registry/SKILL.md",
-      "computedHash": "f1925b202cabd125b509658b11db593b55340b1926ecb056fc31aa4233a2b4f6"
-    },
-    "hyperframes-studio": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-studio/SKILL.md",
-      "computedHash": "7449da3952155e40e7d76fc29d4415b4030ab6f7f3ff9c3b94fa1b159cad46c4"
+      "sourceNotes": "Skills-only v0.10.15, commit d0472870e7be9813b95e80baaecff6f37f725693. Preserve local search-miss notes and download consent; verify current registry items against unchanged renderer 0.8.141. computedHash hashes unmodified upstream SKILL.md; local hashes live in integrity.json.",
+      "computedHash": "dc17b1d44ad2cf992e5ab7e3edb83ce0d7ad847ebc660ec513b0c40e660abf09"
     },
     "lark-showcase-aigc": {
       "source": "./local",
@@ -483,7 +447,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/ad-motion-graphics/SKILL.md",
-      "computedHash": "0d8520ec6efa39d28de23ee70612c7d34a2d87f084911a94b3ecaa52b717d846"
+      "computedHash": "0379a6a7aedcce562d54030b5be1b80e6be46307265b107bf5078e8b5ff1dd36"
     },
     "seedance-testimonial-ads": {
       "source": "./local",

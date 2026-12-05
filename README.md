@@ -266,7 +266,7 @@ human sign-off before final generation and delivery.
 
 ## Skills
 
-The workspace ships **87 skills** locally. Leaf skills are independent; declared orchestrators compose them. Edit project skills only under `.agents/skills/`; Ark MCP guidance uses the global skill.
+The workspace ships **81 skills** locally. Leaf skills are independent; declared orchestrators compose them. Edit project skills only under `.agents/skills/`; Ark MCP guidance uses the global skill.
 
 ### Orchestration and review
 
@@ -407,16 +407,18 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 ### HyperFrames Studio
 
+The skills bundle is **v0.10.15**; the renderer remains **0.8.141**.
+Composition, motion, design, Studio layout and authorized audio editing now
+live in one `hyperframes` capability. Read its
+[workspace overlay](.agents/skills/hyperframes/references/workspace-overlay.md)
+before upstream recipes. New documentation does not prove legacy runtime
+compatibility. Existing ad ownership, claims, audio scope, privacy and stage
+gates remain unchanged; `media-use` is not installed.
+
 | Skill | Summary |
 |---|---|
-| **hyperframes** | Mandatory HyperFrames entry point — resumes project state, selects the owning workflow (nothing is installed), and routes all video, animation, and motion-graphic capabilities. |
-| **hyperframes-studio** | Working with a person in HyperFrames Studio — when a message asks for a change at all, how a new film is planned and built, and timeline layout conventions with safe zones; the final gate runs through studio_project.py check. |
-| **hyperframes-core** | Composition contract for renderable HTML video — timing data-attributes, clips, tracks, sub-compositions, variables, determinism rules, and validation. |
+| **hyperframes** | Consolidated HTML composition, motion, design, Studio layout and authorized audio editing; preserves the existing production owner and pinned runtime. |
 | **hyperframes-cli** | HyperFrames CLI development loop — init, add, catalog, capture, lint, check, snapshot, and render workflows, run through the pinned workspace entry. |
-| **hyperframes-animation** | Atomic motion rules, multi-phase scene blueprints, transitions, and the seven runtime adapters (GSAP, Lottie, Three.js, Anime.js, CSS, WAAPI, TypeGPU). |
-| **hyperframes-keyframes** | Seek-safe 2D/3D keyframes — punch-ins, camera moves, Ken Burns, match-cut handoffs, masks, SVG morph/draw, and runtime-specific APIs. |
-| **hyperframes-creative** | Non-animation creative direction — design specs, palettes, typography, narration, beat planning, audio-reactive visuals, and brand style. |
-| **hyperframes-audio** | Mixing audio already placed in a composition — fades, crossfades, ducking, effect chains, automation envelopes, and submix buses. |
 | **hyperframes-registry** | Search, install, and wire hosted registry blocks and components into compositions before hand-building named visuals. |
 
 ### Review surfaces and maintenance
@@ -437,7 +439,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 |---|---|---|
 | **User-supplied prompting bundle** | `local` | `seed-tts-3`; consolidated speech-authoring guidance with portable catalogue snapshots, maintained manually outside automated sync allowlists |
 | **Project-authored** | `local` | All `seedance-*`, `seedream-*`, `seed-audio-*`, `ugc-*`, `ad-*` and `audio-*` skills, plus `acting-direction`, `scene-craft`, `blocking-map`, `brand-kit`, `product-intake`, `static-ad-batch`, `brief-intake`, `film-production`, `template-factory`, `prompt-review`, `reference-edit-rebuild`, `omnihuman-prompt-20`, `html-graphic-render`, `color-grade-palettes`, `seed-genjutsu` (source-analysis), `ffmpeg-scene-transitions`, `ffmpeg-side-by-side-comparison`, `lark-showcase-aigc`, `showcase-html`, `media-review`, `update` |
-| **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes`, `hyperframes-*`; never installed globally or on demand |
+| **HyperFrames (vendored)** | `github: heygen-com/hyperframes`, skills v0.10.15 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`; renderer stays 0.8.141; never installed globally or on demand |
 | **FFmpeg (vendored)** | `github: digitalsamba/claude-code-video-toolkit` | `ffmpeg` |
 
 `skills-lock.json` records each source; `.agents/catalog/integrity.json` records reviewed bundle hashes.

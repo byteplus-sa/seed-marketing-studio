@@ -55,7 +55,10 @@ class AudioFinalizationPolicyTests(unittest.TestCase):
                     self.assertNotIn(phrase, text)
 
     def test_hyperframes_carve_is_not_a_render_requirement(self):
-        for relative in ("hyperframes-audio/SKILL.md",):
+        for relative in (
+            "hyperframes/references/workspace-overlay.md",
+            "hyperframes/references/mixing.md",
+        ):
             text = " ".join((SKILLS / relative).read_text().split()).lower()
             with self.subTest(path=relative):
                 self.assertIn("explicitly requested", text)

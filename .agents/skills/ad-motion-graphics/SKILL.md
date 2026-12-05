@@ -56,22 +56,29 @@ Workspace adapters, resolved from the repository root:
 
 - Read `.agents/contracts/production-policy.md` on execution/resume and
   `.agents/contracts/ad-compliance.md` for campaign facts and delivery.
-- Read the installed `hyperframes` entrypoint for routing. Before code, read
-  installed `hyperframes-core` and its matching composition, sub-composition
-  and determinism references; use `hyperframes-studio` for timeline layout.
-- Read installed `hyperframes-creative` for design and `hyperframes-animation`
-  for the selected runtime and motion rules. Add keyframe/audio domains only
-  when those operations are needed.
+- Read the installed `hyperframes` entrypoint and its
+  `references/workspace-overlay.md` first. Before code, read
+  `references/format.md` for composition, sub-compositions, determinism and
+  Studio timeline layout.
+- Use the same skill's `references/look.md` for design,
+  `references/motion.md` for motion and keyframes, and
+  `references/runtimes.md` for the selected runtime. Load
+  `references/mixing.md` only for explicitly requested audio edits.
 - Read installed `hyperframes-registry` before named-effect discovery and
   wiring; read `hyperframes-cli` and its matching command references before
   preview, snapshots or validation.
 - These are declared workspace adapters, not files copied into this bundle.
-  If the owning workflow is absent, report the missing dependency and request
-  reviewed vendoring; do not reconstruct it or install another release.
+  This skill remains the ad production owner; consolidated HyperFrames
+  references supply its composition capability, not another intake.
+  If another requested workflow is absent, report the missing dependency and
+  request reviewed vendoring; do not reconstruct it or install another release.
 
 The production policy overrides vendored install, upgrade, usage, feedback,
 publish and unconditional approval instructions. Read `review_mode` and
 `approval_mode` independently; invalid values block execution.
+Skills v0.10.15 do not upgrade renderer 0.8.141. Verify new commands,
+attributes, fonts and helper semantics on an isolated fixture through the
+pinned entrypoints before use; unsupported behavior stays a capability gap.
 Prompt-only and fully deterministic work require no Seedance generation.
 Every new retained native 2.5 generation requires `resolution: "480p"` and boolean
 `draft: true` in both review modes. Promote only selected native Drafts.
