@@ -379,6 +379,15 @@
       "upstream_hash": null,
       "overlay_notes": null
     },
+    "seedance-character-sheet": {
+      "kind": "leaf",
+      "description": "Write Seedance video character-sheet prompts. Use for 360 turnarounds, animated identity references or performance cards. Not for static sheets, generation or asset registration.",
+      "readme_summary": "Write video turnaround and performance-card prompts from selected character designs, with separate appearance, performance and voice roles; state studies are explicit and experimental.",
+      "dependencies": [],
+      "source_revision": "e1eeb7424762187f48e8d82470b7aa21f9892413",
+      "upstream_hash": null,
+      "overlay_notes": "Independently authored local adaptation of the public Higgsfield animated-character guide. Prompt-only, with caller-owned execution/review, exact-model Draft gates and no Studio video canon implementation. Seven-file bundle copied verbatim from byteplus-sa/seed-cinema-studio at verified source commit e1eeb7424762187f48e8d82470b7aa21f9892413. Marketing adds only routing and discoverability; existing skills and production gates remain unchanged."
+    },
     "seedance-effects-studio": {
       "kind": "orchestrator",
       "description": "Orchestrator. Offer a menu of 45 named video effects (street colossus, incline, clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and grab and more), let the user pick one, inspect their photo or clip, write that effect's Seedance 2.5 prompt from its recipe, run prompt-review, submit a 480p draft through ark-mcp, save and QA the take, then promote under the project approval mode. Sequences seedance-prompt, prompt-review, ark-mcp, seed-genjutsu (restyle) (video-to-video effects), the Studio project and the post tools named in each recipe. Use when the user wants a named visual effect applied to their own photo, product or clip, or asks what effects are available. Not for free-form prompts (seedance-prompt), whole-clip restyles that are not on the menu (seed-genjutsu (restyle)), or multi-scene films (film-production).",

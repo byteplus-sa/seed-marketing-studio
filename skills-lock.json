@@ -266,6 +266,13 @@
       "skillPath": ".agents/skills/seedance-cgi-advertising/SKILL.md",
       "computedHash": "9d7d7529c46565a02f8e7f70a09c63089ef0e19f6c622f6e90351b00355e6c2d"
     },
+    "seedance-character-sheet": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/seedance-character-sheet/SKILL.md",
+      "computedHash": "3412abb0157ea0e290741bf2e76eabd2c0d7e5580b2ea4a15d2866a54525b26e",
+      "sourceNotes": "Independently authored local prompt-only adaptation informed by the public Higgsfield guide How to Create Consistent AI Animated Characters, consulted 2026-12-05. No external skill code, media, license grant or provider capability is asserted; see references/source-notes.md. Seven-file bundle copied verbatim from byteplus-sa/seed-cinema-studio at verified source commit e1eeb7424762187f48e8d82470b7aa21f9892413. Local sourceType and actual file hashes are preserved."
+    },
     "seedance-effects-studio": {
       "source": "./local",
       "sourceType": "local",

@@ -183,6 +183,13 @@ of capability evidence; unknown support remains unresolved. Audio-only and
 delivery-only matrix rows get no video controls. The global `ark-mcp` skill is
 managed separately; history, hashes, selections and actual final inspection remain authoritative.
 
+Use `seedance-character-sheet` for prompt-only video turnarounds, animated
+identity references and performance cards from selected character designs.
+Static identity sheets retain `seedream-character-sheet`; portrait management
+remains separate. This leaf does not generate media or register assets, and
+adds no Studio video canon support. Authorized execution retains existing
+capability, review, Draft, registry and persistence gates.
+
 ### Skill sources and symlinks
 
 Project-local `.agents/` is the source of truth for bundled skills, catalog, contracts and
