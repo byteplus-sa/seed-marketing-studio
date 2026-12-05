@@ -482,3 +482,9 @@ These checks never submit provider generations. After a reviewed skill change, p
 ### Creative-quality evaluation
 
 For skill-quality comparisons, use the protocol in [Creative Quality](.agents/skills/prompt-review/references/creative-quality.md). The offline `evaluate_skill_quality.py` helper anonymizes paired writer outputs and aggregates evidence-backed judgments; it never generates media.
+
+## License
+
+Repository-authored code and documentation are licensed under the
+[MIT License](LICENSE). Third-party components and assets retain their own
+licenses and notices; this license does not relicense those materials.
