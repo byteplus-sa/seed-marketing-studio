@@ -289,6 +289,10 @@ def transition_operation(
     provider_completed_at: str | None = None,
     max_in_flight: int | None = None,
 ) -> None:
+    if provider_task_id is not None and (
+        not isinstance(provider_task_id, str) or not provider_task_id.strip()
+    ):
+        raise ValueError("Provider task identity must be a nonblank string")
     if max_in_flight is not None and (
         type(max_in_flight) is not int or max_in_flight < 1
         or (expected_status, new_status) != ("prepared", "submitting") or existing_submission
@@ -332,14 +336,17 @@ def transition_operation(
                     "; ".join(finding.message for finding in evidence_findings)
                 )
             require_current_approval_contract(root, record)
-        if provider_task_id and record["provider_task_id"] not in (
-            None,
-            provider_task_id,
-        ):
-            raise ValueError("A provider task identity cannot be replaced")
-        record["submission_status"] = new_status
         if provider_task_id is not None:
+            if record["provider_task_id"] not in (None, provider_task_id):
+                raise ValueError("A provider task identity cannot be replaced")
+            if record["provider_task_id"] is None and any(
+                item["operation_id"] != operation_id
+                and item["provider_task_id"] == provider_task_id
+                for item in registry["tasks"]
+            ):
+                raise ValueError("Provider task identity is already registered; reconcile its original operation")
             record["provider_task_id"] = provider_task_id
+        record["submission_status"] = new_status
         if provider_status is not None:
             record["provider_status"] = provider_status
         if provider_completed_at is not None:
@@ -353,7 +360,7 @@ def dispatch_ready(
     root: Path,
     preflights: Mapping[Future[None], str],
     max_in_flight: int,
-    submit: Callable[[str], tuple[str, str]],
+    submit: Callable[[str], tuple[str, str | None]],
 ) -> Iterator[tuple[str, str]]:
     """Submit independently registered operations in the order their preflights finish."""
     if type(max_in_flight) is not int or max_in_flight < 1:
@@ -378,10 +385,12 @@ def dispatch_ready(
             transition_operation(root, operation_id, "submitting", "submission_unknown")
             raise
         try:
-            transition_operation(root, operation_id, "submitting", "acknowledged", task_id, status)
+            transition_operation(root, operation_id, "submitting", "acknowledged", task_id)
+            if status is not None:
+                transition_operation(root, operation_id, "acknowledged", "acknowledged", provider_status=status)
         except (OSError, ValueError, TypeError) as error:
             raise ValueError(
-                f"Could not persist acknowledgment for {operation_id}; "
+                f"Could not persist complete acknowledgment for {operation_id}; "
                 f"reconcile provider task {task_id} without resubmitting"
             ) from error
         yield operation_id, "acknowledged"

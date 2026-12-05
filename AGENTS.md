@@ -395,8 +395,16 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   rules. Every explicit `--required-rule` requires a real report; any supplied
   failing, stale or incomplete report blocks in either mode.
 - Persist a prepared operation in the project task registry before submission;
-  save an acknowledged task ID immediately. Resume existing tasks after poll
-  timeouts. Unknown acceptance holds for reconciliation or explicit retry scope.
+  save acknowledged task IDs immediately. For every returned Seedance 2.5 Draft
+  ID, record `provider_task_id` in `task_ids.json` before polling, download or
+  review, even for a failed response.
+  Capture the ID before status/completion metadata. Keep all attempt records and
+  IDs after failure, rejection, supersession or expiry; never clear, overwrite or
+  prune them. Authorized retries use new operation/take identities; finals have
+  their own IDs and retain the selected original ID in `params.draft_task_id`.
+  Use the existing registry, not a duplicate ledger. Apply this to future
+  attempts only, without rewriting historical records. Resume existing tasks
+  after poll timeouts. Unknown acceptance holds for reconciliation or explicit retry scope.
   Every project registers through `prepare_request.py --register`: a Studio
   project (a real `studio/` directory and no `showcase.json`) needs no canvas,
   and a pre-Studio canvas project still needs its current `showcase.json` and

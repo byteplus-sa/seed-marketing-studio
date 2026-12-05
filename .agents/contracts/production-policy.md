@@ -351,6 +351,34 @@ Use one project task_ids.json registry. New records follow schemas/generation-re
 
 Persist prepared request and immutable prompt snapshot before calling the provider. Save an acknowledged provider ID immediately. Registration (`prepare_request.py --register`, `operation_store.prepare_operation`) and the `prepared` to `submitting` transition apply the same project-type rule: a Studio project (a real, non-symlink `studio/` directory and no `showcase.json`) registers version-2 requests with no canvas, while a pre-Studio canvas project requires its current `showcase.json` and `index.html`. A project with both, or with a `studio/` symlink or file, is not a Studio project and still needs the canvas. The submission never goes unregistered because a project is a Studio project. If a job was submitted before registration, adopt it: run `prepare_request.py --register` with the matching review and add `--adopt-provider-task-id <id>` (optionally `--adopt-provider-status`, and `--adopt-terminal` for a finished job); it registers the operation and walks it to `acknowledged` or `terminal` with the known provider task, and never resubmits. When a prompt is edited after its request was written but before registration, re-run with `--write --replace-unregistered` to rewrite that request; it refuses an asset that is already registered. Separate submission_status, provider_status and review_status. On a no-ID timeout use submission_unknown and reconcile. On a poll timeout retain the ID and resume the same task. When acceptance cannot be determined, hold for an explicit retry decision explaining possible duplicate cost. A provider terminal failure is evidence to review, not automatic approval of a replacement operation.
 
+**Future native Draft ID retention.** For every new Seedance 2.5 attempt,
+including revisions and independent variants, persist the exact returned
+provider ID as `provider_task_id` on its prepared operation in `task_ids.json`
+before polling, downloading, inspecting or reviewing. Do not wait for success
+or selection. Record the ID even when the create response already reports
+failure or moderation rejection. Use an ID-only `submitting` (or reconciled
+`submission_unknown`) to `acknowledged` transition first, then record provider
+status and actual completion evidence separately. Missing status stays unknown;
+malformed status or completion evidence must not prevent ID capture.
+
+The existing registry is the only task ledger. Retain the operation, provider
+ID, exact request/prompt hashes, parameters and references after provider
+failure, editorial rejection, supersession, cancellation, download failure or
+provider/source expiry. Expiry removes promotion eligibility, not provenance.
+Never clear or replace an ID, prune an unsuccessful attempt, or recycle its
+operation/asset identity. An authorized retry uses a new operation and take;
+uncertain acceptance is reconciled first. A final uses its own operation and
+`provider_task_id`, with `params.draft_task_id` pointing to the original selected
+Draft's ID, never a final ID or merely the latest attempt. Existing selection,
+native 480p/boolean Draft, unchanged-input and expiry checks still apply.
+
+If ID persistence fails, stop before polling/review or further submission and
+report the exact operation/provider IDs for recovery. Read the registry before
+retrying the local write; a write error can occur after atomic replacement.
+Never regenerate to repair local persistence. These rules govern future
+attempts only: do not backfill, migrate, prune or reinterpret historical records
+without separately authorized scope.
+
 On success save each modality locally: Elements under elements/, shot outputs beside the shot, scene outputs in the scene folder, reusable non-shot media in library/. A durable provider URI supplements rather than replaces the local copy. Record artifact/task IDs, actual streams, bytes and SHA-256; download failure can retry the existing artifact without regenerating.
 
 Reference cache identity includes content SHA-256 and storage namespace/account scope. Re-presign expired URLs, reauthenticate unavailable credentials, and re-upload only when content changed or the recorded remote object is missing. Never store secrets or signed URLs as durable identity.
@@ -458,7 +486,10 @@ Python batch callers can use `operation_store.dispatch_ready(project, preflights
 project_slots, submit)`. Map each bounded worker future to its operation ID.
 The worker returns after registration and its required provider preflight.
 The caller’s foreground `submit(operation_id)` sends that exact operation through
-its verified transport and returns the acknowledged task ID and provider status.
+its verified transport and returns the acknowledged task ID and provider status
+immediately, without polling, downloading or reviewing inside the callback.
+`dispatch_ready` durably saves the ID before status metadata and before yielding
+an acknowledgment; even malformed status leaves the ID available for recovery.
 Iterate the results to poll or reconcile. A `preflight_failed` result leaves that operation unsubmitted; inspect its cancelled or failed future while independent work continues. A `prepared` result stays queued for a
 later claim when active tasks finish. If provider acceptance is uncertain,
 reconcile the stored operation before resuming. An error leaves other unclaimed
