@@ -18,21 +18,14 @@ Do not flatten every short story into deadpan. A plot-led emotional reversal
 without understated performance or documentary observation belongs elsewhere.
 Mockumentary is a fictional treatment, not actual customer testimony.
 
-Read supplied material and establish:
+Brief ledger, claim-evidence rules, runtime and source-count locks, placement
+and delivery handoff, review and approval modes, and the returned-package
+boundary follow the shared [ad prompt handoff](../../contracts/ad-prompt-handoff.md)
+contract. Ask only for missing facts that materially affect the joke or
+representation. Offer a clearly hypothetical premise when exploration is
+requested, never invented brand canon, real customer anecdotes or a claimed
+cultural norm.
 
-- Comic premise, target of the joke, desired restraint and forbidden targets.
-- Product identity, supported facts, limitations and intended next action.
-- Audience, language/register, setting and any cultural sensitivities supplied.
-- Cast, roles, status relationships, character knowledge and rights.
-- Documentary device, if requested, and whether the camera is acknowledged.
-- Runtime, ratio, reveal deadline, placement, generation count and take/cut locks.
-- Exact dialogue, audio route, CTA, overlays and current selected references.
-- Revision scope, review_mode, approval_mode and existing creative decisions.
-
-Ask about missing facts that materially affect the joke or representation.
-Offer a clearly hypothetical premise when exploration is requested, never
-invented brand canon, real customer anecdotes or a claimed cultural norm.
-Do not assume a country, accent, workplace hierarchy or brand personality.
 Read [evaluation cases](references/evaluation-cases.md) for a hypothetical
 worked package and when testing or changing this skill.
 
@@ -131,34 +124,29 @@ Silence, room tone and a small material sound can support restraint, but honor
 requested music. Do not add a laugh track, sting or comic zoom by convention.
 Record exact authorized dialogue, language, speaker and pause purpose.
 
-Preserve requested generation count and continuous take. One source generation
-may contain native cuts when allowed; it does not authorize multiple sources.
-Durations and reference roles are verified at runtime by the caller.
-Prompt timing is approximate. Frame-exact reaction holds, cut delays, musical
-hits and retiming belong to post, not promised native model behavior.
-Plan handles around a pause without claiming a fixed duration guarantees humor.
 If speech and the joke do not fit, propose an authorized shorter setup or
-runtime change; do not silently remove words or add generations.
+runtime change; do not silently remove words or add generations. Source count,
+native-cut limits, draft rules, audio ownership and timing ownership follow the
+shared [ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 ## 5. Separate fiction, evidence and exact graphics
 
 Maintain `claim_id / source / conditions / wording / status / affected beat`.
 Inspect factual implications in both the sincere dialogue and absurd picture.
-No unsupported efficacy, rankings, certificates, savings or real before/after
-results. Generated scenes illustrate a premise, never provide measured proof.
 Do not invent customer histories or verified-buyer badges for interview scenes.
 A synthetic performer is an actor or presenter, not an actual customer.
 
-Honor any stated use limits on supplied footage, music and brand assets. Report provider rejections.
-Source-ad timing claims need inspected footage, not recollection or a transcript.
+Honor any stated use limits on supplied footage, music and brand assets. Report
+provider rejections. Source-ad timing claims need inspected footage, not
+recollection or a transcript.
 
 Keep all added overlays, CTA, logos, captions, mock lower-thirds and UI exact
 in deterministic post. Fictional job titles must not imply real credentials.
 Inspect printed product labels against authorized references throughout;
 exact product fidelity may need real imagery or compositing.
-Use actual placement templates and leave unknown safe zones unresolved.
-Disclosure requirements remain distinct from comic labels and creative choices;
-the user's paid-delivery decision is not delegated to a fictional narrator.
+Claim support, brand copy, safe-zone and disclosure rules follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) and
+[Ad Compliance](../../contracts/ad-compliance.md).
 
 ## 6. Return, revise and check
 
@@ -168,14 +156,6 @@ bindings, literal actions and cues, environment, visual style/light, camera
 behavior, exact speech and audio. "Make it deadpan" is not a complete prompt.
 Keep unresolved bindings outside the prompt and label drafts provisional.
 
-Separate request intent: model, ratio, supported duration, count, native cuts,
-ordered reference roles and audio route. For silent/post-audio work specify
-`generate_audio: false` when supported; an authorized alternative returning
-audio needs explicit mute/discard before mixing. Native speech needs listening.
-The caller resolves actual tool parameters; this leaf never submits them.
-
-Return edit windows, trigger/reaction handles, sound ownership, exact post copy,
-CTA destination, disclosure status and placement-template evidence.
 For a narrow revision identify whether the defect is premise clarity,
 performance intensity, information order or cut timing. Change only that layer
 and its dependencies. A request for a smaller reaction is not permission to
@@ -190,10 +170,13 @@ Audience amusement remains a hypothesis until tested, not a QA pass claim.
 
 Honor review_mode independently of approval_mode. Prompt-only work generates
 nothing; checks and production remain caller-owned.
-Every new retained native 2.5 generation requires `resolution: "480p"` and boolean
-`draft: true` in both review modes. Promote only selected native Drafts.
-Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope.
+Every new retained native 2.5 generation requires `resolution: "480p"` and
+boolean `draft: true` in both review modes. Promote only selected native
+Drafts. Surface source-count conflicts before generation; never bypass drafts or
+silently expand scope. Review/approval defaults, request-intent fields and
+post handoff follow the shared
+[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+
 Optional caller composition may use film-production for execution,
 seedance-prompt for model grammar, and acting, camera or exact-graphics
 specialists. These are prose hints, never sibling commands or dependencies.

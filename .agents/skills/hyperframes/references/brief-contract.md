@@ -14,7 +14,7 @@ Three terms describe different concerns. Do not substitute one for another.
 
 | Term         | Values                          | Owns                                                                                          |
 | ------------ | ------------------------------- | --------------------------------------------------------------------------------------------- |
-| `flow`       | `automation` or `companion`     | Who drives execution. `companion` always executes in `/general-video`.                        |
+| `flow`       | `automation` or `companion`     | Who drives execution. `companion` has no installed companion host in this workspace: record the unsupported gap instead of dispatching to a freeform workflow. |
 | `storyboard` | `yes` or `no`                   | Whether the plan and layouts are reviewed before building (`review-loop.md`).                 |
 | `mode`       | `collaborative` or `autonomous` | How later preference and checkpoint gates behave. The user never chooses this label directly. |
 

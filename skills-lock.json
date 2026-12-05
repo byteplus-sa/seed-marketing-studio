@@ -103,13 +103,6 @@
       "computedHash": "58e812df1dee6d47c7d40a046a397c6fa377273d7ed16b35f174ddaf8a0e859e",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
-    "general-video": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/general-video/SKILL.md",
-      "sourceNotes": "2026-11-19 project audio overlay in SKILL.md: remove automatic voiceover carve from assembly; native sound suffices unchanged. Upstream computedHash and existing privacy overlays retained; installed hashes live in .agents/catalog/integrity.json.",
-      "computedHash": "6e0aad276db66d31791bdb19abdd12f3650ce03b7f7329d1c2d2c9176d87214c"
-    },
     "html-graphic-render": {
       "source": "./local",
       "sourceType": "local",
@@ -406,7 +399,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-prompt/SKILL.md",
-      "computedHash": "f7db67f69d0b2f749900e4abb33ee957f514add5f61622406ac5801b70c3c2b3"
+      "computedHash": "bd3dea06786dba7a9d06a26cb04038247d046ac6afac22ae7a6125ceb85e0a90"
     },
     "seedream-prop-asset": {
       "source": "./local",
@@ -420,12 +413,6 @@
       "skillPath": ".agents/skills/seedream-storyboard/SKILL.md",
       "computedHash": "48c09ce909f306f8b64acd6b60f830b88c0ec6736428653e9e796e27e5e6c35d",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
-    },
-    "seedream-woodblock-poster": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedream-woodblock-poster/SKILL.md",
-      "computedHash": "62580f10146e5246caa5c1a6080e051e3f342e861812a2dd36faedc4a3c6cba9"
     },
     "setup": {
       "source": "./local",
@@ -507,7 +494,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-match-cut-ads/SKILL.md",
-      "computedHash": "f46554006c25fa2ce41c25b85f9f1acfddabbb465358e754ca003d3352fdb706"
+      "computedHash": "934192d33b7360d6addb79e8df6980efe0ae16d0e1d96c84123cd6fe7fc572a4"
     },
     "seedance-fashion-ads": {
       "source": "./local",
@@ -519,13 +506,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-pov-ads/SKILL.md",
-      "computedHash": "e7de3ea6d6b3be6dbb15adb3efff1f0cc3503765c447917525fe55491de49165"
+      "computedHash": "17a5f8785060308ca05e7afcf2e4f28329ff6a3c2a45e9d87348b8fca374cbbf"
     },
     "seedance-deadpan-ads": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-deadpan-ads/SKILL.md",
-      "computedHash": "97df969c924f915645a9bd8daf48cf64230ff8aa4d5e6df6660d693782d9220a"
+      "computedHash": "a0558111681c6b44252f3bf5dccbee38a915fb540d69e3e50e39aede0a24e120"
     },
     "seedance-handcrafted-ads": {
       "source": "./local",
