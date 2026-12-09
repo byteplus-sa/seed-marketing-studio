@@ -96,10 +96,15 @@ before submission. A static-ad plate takes the ratio of the ad it backs.
 ## Prompt rules
 
 - **References first.** `@Image 1` is the product reference. Bind it where it
-  controls the output: "Use the exact shape, proportions, materials, colors and
-  label layout of the product in @Image 1."
-- **Copy the approved product descriptor word for word** into Subject. Count:
-  "one product only" unless the brief asks for a set.
+  controls the output: a whole-product or macro prompt uses "Use the exact
+  shape, proportions, materials, colors and label layout of the product in
+  @Image 1"; a plate prompt keeps `@Image 1` only for product size and light
+  direction.
+- **Count and framing match the actual output.** Copy the approved product
+  descriptor word for word into Subject. Whole product: "one product only",
+  shown whole inside the frame with the preset margin, unless the brief asks
+  for a set. Macro: the bound detail fills the frame by a deliberate crop.
+  Plate: zero products; leave the slot and shadow area clear.
 - **No new text.** Never quote label copy, slogans, prices or logos in the
   prompt. Add "no added text, letters, numbers or logos beyond the product's own
   label" to Constraints.
