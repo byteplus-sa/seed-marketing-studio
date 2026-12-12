@@ -19,11 +19,8 @@ Resolve the viewpoint-specific items before calling a package complete:
 - Available workspace, product starting position and reachable destination.
 - Approved directorial axes, selected cast and permitted revision span.
 
-Brief ledger, supported facts and limitations, runtime, ratio, placement,
-exact copy and audio intent, source-generation count and native-cut or
-continuous-take requirement, review and approval modes, and the
-returned-package boundary follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+Use the [ad prompt handoff](../../contracts/ad-prompt-handoff.md) for the
+brief, claims, source limits, sound, placement and returned package.
 
 Ask about missing viewpoint or operating steps when they determine the action.
 Offer a provisional observation-only treatment if operation is unknown. Never
@@ -136,8 +133,6 @@ Record the reason for held framing or constant light and preserve locked axes.
 Source count is not shot count. Keep an explicit count even when several native
 shots fit inside one source. A continuous-take request means no cuts, concealed
 joins or teleportation; reduce complexity by agreement if the action cannot fit.
-Supported source durations, handles, native-cut limits and draft rules follow
-the shared [ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 Prompt timing is approximate; frame-exact cuts, retiming and audio sync are post.
 
 ## 5. Write Prompt and Finishing Instructions
@@ -164,8 +159,6 @@ Use verified placement safe zones; unknown margins are not universal defaults.
 Do not crop the critical hand or target to create room for the CTA.
 Exact synchronization depends on inspected footage and measured sound, not
 prompt timestamps. Generic SFX are stylized, not actual product recordings.
-Silence/post-only sound, safe-zone and placement rules follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 ## 6. Return and Check
 
@@ -174,19 +167,9 @@ ledger, source/shot plan, full prompts, request intent and post handoff.
 For a bounded revision, retain viewpoint, identity, copy and unmodified states;
 report any contact or timing dependency that crosses the requested boundary.
 
-Follow the caller's current independent `review_mode` and `approval_mode`.
-Prompt-only work generates nothing. Inspected in-scope agent selection is
-permitted under `approve_for_me`; `ask_for_approval` waits for the user's
-choice. Generation and publication have their own scope. Paid-ad disclosure
-remains a user-recorded decision. This prompt-only leaf does not demand
-production locks.
-
-Every new retained native 2.5 generation requires `resolution: "480p"` and
-boolean `draft: true` in both review modes. Promote only selected native
-Drafts. Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope. Review/approval defaults, request-intent fields and
-post handoff follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+The caller applies the [ad handoff](../../contracts/ad-prompt-handoff.md#preview-and-final-selection)
+for review, approval and verified previews. Exact legacy native bindings require
+`resolution: "480p"` and boolean `draft: true` in both review modes.
 
 Acceptance checks cover viewpoint attachment, reachable action, stable anatomy,
 counted objects, contact and support, recognition and supported claims.

@@ -619,18 +619,24 @@ def resolve_settings(
     )
     chars_for = chars_for or {}
     cps_for = cps_for or {}
-    chars = chars_for.get(language, chars_for.get(base_language(language)))
-    cps = cps_for.get(language, cps_for.get(base_language(language)))
+    if max_chars is None:
+        max_chars = default_chars
+    if max_cps is None:
+        max_cps = default_cps
+    chars = chars_for.get(language, chars_for.get(base_language(language), max_chars))
+    cps = cps_for.get(language, cps_for.get(base_language(language), max_cps))
     resolved = Settings(
-        max_chars=chars or max_chars or default_chars,
+        max_chars=chars,
         max_lines=max_lines,
         min_duration_ms=seconds_to_ms(min_duration_s, "min duration"),
         max_duration_ms=seconds_to_ms(max_duration_s, "max duration"),
-        max_cps=cps or max_cps or default_cps,
+        max_cps=cps,
         min_gap_ms=seconds_to_ms(min_gap_s, "min gap"),
     )
-    if resolved.max_chars < 1 or resolved.max_lines < 1 or resolved.max_cps <= 0:
+    if chars < 1 or max_lines < 1 or not math.isfinite(cps) or cps <= 0:
         raise CaptionError("max chars, max lines and max cps must be positive")
+    if resolved.min_gap_ms < 0:
+        raise CaptionError("min gap must not be negative")
     if not 0 < resolved.min_duration_ms <= resolved.max_duration_ms:
         raise CaptionError("durations must satisfy 0 < min <= max")
     return resolved
@@ -650,9 +656,8 @@ def parse_overrides(values: list[str], cast: type) -> dict[str, Any]:
 
 
 def write_sidecar(path: Path, content: str, overwrite: bool) -> str:
-    if path.exists() and not overwrite:
-        raise CaptionError(f"{path} exists; pass --overwrite or choose a new --out-dir")
-    path.write_text(content, encoding="utf-8")
+    with path.open("w" if overwrite else "x", encoding="utf-8") as handle:
+        handle.write(content)
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -683,37 +688,39 @@ def placement_safe_rect(
     entries = document.get("placements") if isinstance(document, dict) else None
     if not isinstance(entries, list):
         raise CaptionError(f"{platforms}: placements must be a list")
-    placement = next(
-        (
-            entry
-            for entry in entries
-            if isinstance(entry, dict) and entry.get("id") == placement_id
-        ),
-        None,
-    )
-    if placement is None:
+    matches = [
+        entry for entry in entries
+        if isinstance(entry, dict) and entry.get("id") == placement_id
+    ]
+    if not matches:
         raise CaptionError(f"unknown placement {placement_id!r}")
+    if len(matches) > 1:
+        raise CaptionError(f"duplicate placement {placement_id!r}")
+    placement = matches[0]
     expected = parse_ratio(placement.get("aspect_ratio"))
     if abs(width / height - expected) / expected > RATIO_TOLERANCE:
         raise CaptionError(
             f"size {width}x{height} does not match {placement_id} {placement['aspect_ratio']}"
         )
-    zone = placement.get("safe_zone") or {}
-    values = [zone.get(side) for side in SAFE_SIDES]
-    margins = [
-        float(value)
-        for value in values
-        if isinstance(value, (int, float)) and not isinstance(value, bool)
-    ]
-    if len(margins) != len(SAFE_SIDES):
+    zone = placement.get("safe_zone")
+    if not isinstance(zone, dict):
+        raise CaptionError(f"{placement_id}: safe_zone must be an object")
+    margins = [zone.get(side) for side in SAFE_SIDES]
+    if all(value is None for value in margins):
         raise CaptionError(
             f"safe zone for {placement_id} is unpublished; measure the platform template "
             "and pass --safe-rect X,Y,W,H"
         )
-    top, bottom, left, right = (
-        math.ceil(round(fraction * side, 6))
-        for fraction, side in zip(margins, (height, height, width, width))
-    )
+    pixels = []
+    for fraction, side in zip(margins, (height, height, width, width), strict=True):
+        if (
+            not isinstance(fraction, (int, float))
+            or isinstance(fraction, bool)
+            or not 0 <= fraction < 0.5
+        ):
+            raise CaptionError(f"{placement_id}: safe-zone sides must all be fractions in [0, 0.5)")
+        pixels.append(math.ceil(round(fraction * side, 6)))
+    top, bottom, left, right = pixels
     return left, top, width - left - right, height - top - bottom
 
 
@@ -749,12 +756,28 @@ def resolve_layout(
     return Layout(width, height, x, y, rect_width, rect_height)
 
 
+def check_output_folder(folder: Path) -> None:
+    for directory in (*reversed(folder.parents), folder):
+        if directory.is_symlink():
+            if (
+                sys.platform == "darwin"
+                and directory != folder
+                and str(directory) in ("/tmp", "/var")
+                and directory.resolve() == Path("/private") / directory.name
+            ):
+                continue
+            raise CaptionError(f"refusing to write through a symlink: {directory}")
+        if directory.exists() and not directory.is_dir():
+            raise CaptionError(f"output path is not a directory: {directory}")
+
+
 def composition_folder(text: str) -> Path:
     folder = Path(text)
     if not folder.is_dir():
         raise CaptionError(
             f"composition dir {text} does not exist; run the Studio init or sync first"
         )
+    check_output_folder(folder)
     return folder
 
 
@@ -994,8 +1017,7 @@ def plan_outputs(
     rtl_marks = {"auto": None, "on": True, "off": False}[arguments.rtl_marks]
     planned: list[tuple[str, list[Cue]]] = []
     warnings: list[str] = []
-    for language in arguments.language:
-        code = normalize_language(language)
+    for code in dict.fromkeys(map(normalize_language, arguments.language)):
         settings = resolve_settings(
             code,
             max_chars=arguments.max_chars,
@@ -1054,6 +1076,8 @@ def generate(arguments: argparse.Namespace) -> dict[str, Any]:
     burn_in = arguments.composition_dir is not None
     if not burn_in and arguments.font_src is not None:
         raise CaptionError("--font-src needs --composition-dir (burn-in only)")
+    out_dir = Path(arguments.out_dir)
+    check_output_folder(out_dir)
     layout = typography = None
     if burn_in:
         compositions = composition_folder(arguments.composition_dir)
@@ -1068,7 +1092,6 @@ def generate(arguments: argparse.Namespace) -> dict[str, Any]:
     formats = FORMATS if arguments.format == "both" else (arguments.format,)
     outputs: list[tuple[Path, str, str, str, int]] = []
     hosts: list[str] = []
-    out_dir = Path(arguments.out_dir)
     for code, cues in planned:
         for extension in formats:
             content = render_srt(cues) if extension == "srt" else render_vtt(cues)
@@ -1082,14 +1105,20 @@ def generate(arguments: argparse.Namespace) -> dict[str, Any]:
             f"[{code}] {warning}"
             for warning in layout_warnings(cues, layout, typography, content, compositions.parent)
         )
-        target = Path(arguments.composition_dir) / f"{identifier}.html"
+        target = compositions / f"{identifier}.html"
         outputs.append((target, content, code, "hyperframes", len(cues)))
         duration_ms = (
             master_ms if master_ms is not None else max(cue.end_ms for cue in cues)
         )
         hosts.append(host_snippet(identifier, layout, duration_ms))
     for target, _, _, _, _ in outputs:
-        if target.exists() and not arguments.overwrite:
+        if target.is_symlink():
+            raise CaptionError(f"refusing to write a symlink: {target}")
+        if not target.exists():
+            continue
+        if not target.is_file():
+            raise CaptionError(f"output must be a regular file: {target}")
+        if not arguments.overwrite:
             raise CaptionError(
                 f"{target} exists; pass --overwrite or choose a new --out-dir"
             )

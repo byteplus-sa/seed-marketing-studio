@@ -34,9 +34,9 @@
       "expected_output": "Recognizes the crop would drop a subject and recommends native 9:16 regeneration with the same approved references.",
       "files": [],
       "expectations": [
-        "Measures subject boxes with seed_understand and checks whether both subjects and the product fit the crop window.",
+        "Measures and verifies subject boxes and checks whether both subjects and the product fit the crop window.",
         "Recommends native 9:16 generation for the hero shot because the composition carries the idea.",
-        "Sends the regenerated shot through prompt-review, the 480p draft rule and registry registration.",
+        "Requires authorization, mode-appropriate review, verified preview controls (480p native Draft on exact legacy bindings) and registry registration before regeneration.",
         "Explains the trade-off and keeps a letterbox only as a last resort the user must accept."
       ]
     },

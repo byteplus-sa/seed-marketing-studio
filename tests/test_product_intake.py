@@ -341,6 +341,24 @@ class SupportedTests(ProductFactsTestCase):
         self.assertEqual(code, 1)
         self.assertNotIn("claims", result)
 
+    def test_invalid_window_never_releases_claims_or_crashes(self) -> None:
+        for window in ("nan", "inf", "1e99"):
+            with self.subTest(window=window):
+                code, result = run("supported", str(self.path), "--max-age-hours", window)
+                self.assertEqual(code, 1)
+                self.assertNotIn("claims", result)
+
+    def test_malformed_kind_returns_schema_findings_instead_of_crashing(self) -> None:
+        self.with_fact(0, kind=[])
+        self.assertIn("facts.schema", self.rules())
+
+    def test_perishable_performance_needs_evidence_before_copy(self) -> None:
+        self.with_fact(1, status="perishable")
+        code, result = run("supported", str(self.path), "--max-age-hours", "24")
+        self.assertEqual(code, 1)
+        self.assertIn("facts.substantiation", {item["rule_id"] for item in result["findings"]})
+        self.assertNotIn("claims", result)
+
     def test_non_positive_window_is_rejected(self) -> None:
         code, result = run("supported", str(self.path), "--max-age-hours", "0")
         self.assertEqual(code, 1)

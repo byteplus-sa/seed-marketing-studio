@@ -7,7 +7,7 @@ cut's safe-zone contact sheet. Deliverable ids are
 
 ## Video understanding questions
 
-Send one `seed_understand` request on the whole cut and ask for timestamps in
+When authorized, analyze the whole cut once and ask for timestamps in
 seconds. Keep questions neutral: ask what is visible, not whether the ad is
 good. Replace the bracketed parts from the product card and brand kit.
 
@@ -18,7 +18,7 @@ Watch this ad and answer each question with timestamps in seconds.
 2. List every appearance of a logo. For each: timestamp, position, size
    relative to the frame, and whether it looks stretched, cropped, mirrored,
    blurred or recoloured.
-3. What changes on screen in the first 2 seconds (cut, camera move, subject
+3. What changes on screen in the first [opening_window_s] seconds (cut, camera move, subject
    motion, colour or brightness change)? Give the time of each change.
 4. Transcribe all on-screen text with its start and end time and position.
 5. List every statement about the product's results, speed, quantity,
@@ -94,7 +94,7 @@ the status is `needs_human`.
 
 ### speech_intelligible
 
-- Run `speech_to_text` on the cut. Compare the transcript with the locked
+- Use the verified speech-to-text route on the cut. Compare the transcript with the locked
   lines word by word. A missing, swapped or garbled product name, offer or
   CTA word is `fail`; a garbled filler word is noted in the evidence.
 - Listen to any span the transcript marks as low confidence before passing.

@@ -30,6 +30,7 @@ not in this reusable skill.
   the Ark job ID.
 - `camera_fixed` and a seed were absent from the historical 2.5 schema. Verify the discovered `seedance_create_task` schema for the selected model.
 - `seed_media_export_artifact` with a destination path is disabled without
-  configured output roots; copy from the artifact store path.
+  configured output roots. Use a verified local store when available or
+  download the hosted result before expiry.
 - Promotion with `draft_task_id` renders 1080p in the documented path; verify
   current operation support and constraints before submission.

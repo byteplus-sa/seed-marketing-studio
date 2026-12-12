@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
+import sys
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -11,18 +11,11 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import marketing_claims as claims_policy
+
 SCHEMA_PATH = (
     Path(__file__).resolve().parents[3] / "contracts/schemas/product-facts.schema.json"
-)
-PERISHABLE_KINDS = {"price", "availability", "offer"}
-SUBSTANTIATED_KINDS = {"performance", "comparison"}
-QUALIFIERS = (
-    ("up to", re.compile(r"\bup to\b", re.IGNORECASE)),
-    ("as low as", re.compile(r"\bas low as\b", re.IGNORECASE)),
-    ("from", re.compile(r"\bfrom\s+[^\w\s]?\d", re.IGNORECASE)),
-    ("starting at", re.compile(r"\bstarting at\b", re.IGNORECASE)),
-    ("may", re.compile(r"\bmay\b", re.IGNORECASE)),
-    ("approximately", re.compile(r"\bapproximately\b", re.IGNORECASE)),
 )
 
 
@@ -46,16 +39,6 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def parse_time(value: Any) -> datetime | None:
-    if not isinstance(value, str):
-        return None
-    try:
-        parsed = datetime.fromisoformat(value)
-    except ValueError:
-        return None
-    return parsed if parsed.tzinfo else None
-
-
 def schema_findings(document: Any) -> list[Finding]:
     schema = json.loads(SCHEMA_PATH.read_text())
     Draft202012Validator.check_schema(schema)
@@ -73,18 +56,6 @@ def entries(document: dict[str, Any], key: str) -> list[tuple[int, dict[str, Any
     return [(index, entry) for index, entry in enumerate(value) if isinstance(entry, dict)]
 
 
-def dropped_qualifiers(fact: dict[str, Any]) -> list[str]:
-    claim = fact.get("claim")
-    quote = fact.get("quote")
-    if not isinstance(claim, str) or not isinstance(quote, str):
-        return []
-    return [
-        label
-        for label, pattern in QUALIFIERS
-        if pattern.search(quote) and not pattern.search(claim)
-    ]
-
-
 def qualifier_message(label: str) -> str:
     return f"The quote says {label!r} but the claim drops it; keep the qualifier in the claim"
 
@@ -97,15 +68,15 @@ def qualifier_findings(fact: dict[str, Any], path: str) -> list[Finding]:
             f"{qualifier_message(label)}; supported withholds the claim until then",
             "warning",
         )
-        for label in dropped_qualifiers(fact)
+        for label in claims_policy.dropped_qualifiers(fact)
     ]
 
 
 def retrieval_findings(value: Any, path: str, now: datetime) -> list[Finding]:
-    retrieved = parse_time(value)
+    retrieved = claims_policy.parse_time(value)
     if retrieved is None:
         return [Finding("facts.retrieved_at", path, "Use an ISO-8601 time with a UTC offset")]
-    if retrieved > now + timedelta(minutes=5):
+    if retrieved > now + claims_policy.CLOCK_SKEW:
         return [Finding("facts.retrieved_at", path, "Retrieval time is in the future")]
     return []
 
@@ -118,7 +89,7 @@ def fact_findings(fact: dict[str, Any], path: str, now: datetime) -> list[Findin
         findings.append(
             Finding("facts.source", path, "A fact needs a source_url or a source_ref")
         )
-    if kind in PERISHABLE_KINDS and status != "perishable":
+    if kind in claims_policy.PERISHABLE_KINDS and status != "perishable":
         findings.append(
             Finding(
                 "facts.perishable",
@@ -126,12 +97,12 @@ def fact_findings(fact: dict[str, Any], path: str, now: datetime) -> list[Findin
                 f"A {kind} fact is time-sensitive and must be marked perishable",
             )
         )
-    if kind in SUBSTANTIATED_KINDS and status == "supported" and not fact.get("substantiation"):
+    if claims_policy.needs_evidence(fact):
         findings.append(
             Finding(
                 "facts.substantiation",
                 f"{path}.status",
-                f"A supported {kind} claim needs a substantiation reference beyond marketing copy",
+                f"A {kind} claim used in copy needs a substantiation reference beyond marketing copy",
             )
         )
     findings.extend(retrieval_findings(fact.get("retrieved_at"), f"{path}.retrieved_at", now))
@@ -200,7 +171,7 @@ def usable_status(fact: dict[str, Any], now: datetime, max_age_hours: float | No
         return True
     if status != "perishable" or max_age_hours is None:
         return False
-    retrieved = parse_time(fact.get("retrieved_at"))
+    retrieved = claims_policy.parse_time(fact.get("retrieved_at"))
     return retrieved is not None and now - retrieved <= timedelta(hours=max_age_hours)
 
 
@@ -213,6 +184,7 @@ def claim_view(fact: dict[str, Any]) -> dict[str, Any]:
             "claim",
             "quote",
             "conditions",
+            "substantiation",
             "source_url",
             "source_ref",
             "retrieved_at",
@@ -230,7 +202,7 @@ def usable_claims(
     for _, fact in entries(document, "facts"):
         if not usable_status(fact, now, max_age_hours):
             continue
-        dropped = dropped_qualifiers(fact)
+        dropped = claims_policy.dropped_qualifiers(fact)
         if dropped:
             blocked.append(
                 {
@@ -265,8 +237,8 @@ def command_validate(args: argparse.Namespace, now: datetime) -> int:
 
 
 def command_supported(args: argparse.Namespace, now: datetime) -> int:
-    if args.max_age_hours is not None and args.max_age_hours <= 0:
-        raise FactsError("--max-age-hours must be greater than zero")
+    if args.max_age_hours is not None and not claims_policy.valid_window(args.max_age_hours):
+        raise FactsError("--max-age-hours must be greater than zero and fit a finite duration")
     document, findings = checked(args.facts, now)
     errors = blocking(findings)
     if errors:

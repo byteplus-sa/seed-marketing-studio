@@ -68,11 +68,11 @@ substitute for a moving shot.
    share subject, location and light and their total fits the range. Otherwise
    generate each natural-duration shot separately.
 3. A window with hard cuts is generated as one clip, then cut at the EDL times
-   in the assembly. Expect shifts of roughly 0.5–1.2 s on dense timelines;
-   retime by trimming or clone-padding rather than regenerating.
+   in the assembly. Measure timing drift on the actual takes and propose
+   only authorized edits. Preserve audio and independent tails.
 4. A window never crosses a layered or kept segment.
 5. Record per window: member segment IDs, requested duration, resolution
-   (480p draft first), available estimated cost or unknown, and assigned assets
+   and verified preview route, available estimated cost or unknown, and assets
    in binding order. A known estimate is not required for generation.
 
 ## Reference footage as input

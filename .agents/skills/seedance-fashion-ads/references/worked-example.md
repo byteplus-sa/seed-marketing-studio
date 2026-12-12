@@ -115,7 +115,7 @@ an unsupported combination requires a decision, not extra sources.
 An explicitly authorized route returning sound must have that track muted.
 
 The hypothetical project uses default review with approve-for-me for later
-inspected selections. New Seedance 2.5 production uses `resolution: "480p"` and
+inspected selections. This example assumes an exact legacy native binding with `resolution: "480p"` and
 boolean `draft: true` in both review modes, promoting only selected native Drafts.
 Resolve any conflict with the one-source scope before generation, without
 bypassing drafts or adding sources silently. Neither policy approves unseen output.

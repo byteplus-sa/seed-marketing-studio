@@ -2,11 +2,12 @@
 
 Read [the entrypoint](../SKILL.md).
 
-## 1. Subject boxes from seed_understand
+## 1. Measure subject boxes
 
 **Boxes are measured, then checked.** For each shot, sample frames at the cut
-start, every 0.5 to 1 s, and at any marked action. Ask `seed_understand` for a
-JSON list per frame:
+start, every 0.5 to 1 s, and at any marked action. Confirm access and upload
+scope before using a video-understanding tool. If unavailable, measure boxes
+locally or report the gap. Record a JSON list per frame.
 
 ```json
 {"time_s": 1.5, "subjects": [
@@ -48,7 +49,7 @@ and shot manifests there, and every stage exits through its own ledger.
 
 | Path in the ratio project | Content |
 | --- | --- |
-| `project.md` | A copy of the campaign's `project.md` body with the **same `approval_mode`**, plus a `delivery` block pinning `master_project: projects/<campaign>`, `master_project_md_sha256`, `aspect`, `resolution` and the `placements` this cut serves. The brief is edited only in the campaign; when its hash changes, re-copy and revalidate the ratio project |
+| `project.md` | A copy of the campaign's `project.md` body with the **same `review_mode` and `approval_mode`**, plus a `delivery` block pinning `master_project: projects/<campaign>`, `master_project_md_sha256`, `aspect`, `resolution` and the `placements` this cut serves. The brief is edited only in the campaign; when its hash changes, re-copy and revalidate the ratio project |
 | `scenes/scene-NN/<shot-id>/shot.md` | One per master shot, **same shot ids and order** as the master. Frontmatter: `shot_id`, `title`, `aspect` (`"4:5"`), `resolution` (`1080p`), `duration_s`, `route` (`reframe`, `regenerate` or `reuse`), `master_take` (`project`, `path`, `sha256` of the master's selected take) and `takes` (`filename`, `duration_s`) |
 | `scenes/scene-NN/<shot-id>/<take file>` | For `reframe` and `reuse`: a **byte copy** of the master's selected take (same filename; its SHA-256 must equal `master_take.sha256`). Not a symlink: take paths must resolve inside the project. For `regenerate`: the native-ratio take, generated and registered in this project |
 
@@ -124,6 +125,8 @@ affected stage.
 - Two subjects interact across the frame and the crop would drop one.
 - The crop window falls below the target height by more than about 15%.
 
-Each is a regeneration case. Regeneration reuses the approved references and
-prompt with only the ratio changed, goes through prompt-review and the 480p
-draft rule, and is registered before submission.
+Recommend regeneration only after confirming the selected route supports
+the new ratio. Reuse approved references and change only the ratio where
+supported. Every authorized shot follows mode-appropriate review and the
+[execution profile](../../../contracts/seedance-execution-profiles.md)
+and is registered before submission.

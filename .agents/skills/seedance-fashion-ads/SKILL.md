@@ -175,18 +175,9 @@ shot/source plan, complete prompts, separate request intent, post handoff and
 observable acceptance criteria. A bounded revision changes only its named span
 and identifies any necessary downstream consequences.
 
-Inherit current project policy without introducing a production gate here:
-`review_mode` and `approval_mode` are independent. Missing values mean `default`
-and `approve_for_me` for new actions only; invalid values block production.
-Default has minimal preflight and actual final sanity; strict retains detailed
-review. Every new retained native 2.5 generation requires `resolution: "480p"` and
-boolean `draft: true` in both review modes. Promote only selected native Drafts.
-Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope. Prompt-only work generates nothing.
-`approve_for_me` permits inspected in-scope agent selections;
-`ask_for_approval` waits for the user. Neither grants rights, generation scope or release.
-Paid-ad disclosure remains the user's recorded decision, not an automatic label.
-Prompt-only drafting does not require production locks or fabricated approvals.
+The caller applies the [ad handoff](../../contracts/ad-prompt-handoff.md#preview-and-final-selection)
+for review, approval and verified previews. Exact legacy native bindings require
+`resolution: "480p"` and boolean `draft: true` in both review modes.
 
 Acceptance checks cover stable garment topology and fit, identity continuity,
 body/cloth causality, visible construction, supported claims and readable finish.

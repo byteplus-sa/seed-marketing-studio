@@ -163,8 +163,7 @@ Let ambience or music bridge cuts where that strengthens continuity.
 For picture-only/post-audio or silent intent, carry `generate_audio: false`
 in request intent when supported. Prompt prose alone cannot mute a model.
 If an authorized alternative returns audio, explicitly discard or mute it
-before post mixing. Native sound is a separate requested route, not an
-automatic duplicate soundtrack.
+only within the authorized edit. Otherwise preserve native sound unchanged.
 
 ## 5. Package prompts and exact graphics
 
@@ -181,14 +180,9 @@ Product markings still require QA. References do not guarantee exact labels;
 pixel-exact product requirements need approved photography/render/compositing
 with suitable views, not a promise that prompt wording will solve fidelity.
 
-Return only the scope requested. A full package contains:
-
-1. Proposition, mode, treatment and unresolved assumptions.
-2. Reference roles, supported facts and identity/continuity anchors.
-3. Ordered shot records and source-segment grouping.
-4. Complete source prompts and separate request intent.
-5. Edit, sound and exact-graphics handoff.
-6. Observable acceptance criteria and untested items.
+Return only the requested scope. For a full [ad handoff](../../contracts/ad-prompt-handoff.md#returned-package),
+include the organizing mode, treatment, continuity anchors, source grouping
+and edit, sound and exact-graphics instructions.
 
 Check purposeful coverage, timely recognition, claim support, feasible action,
 lighting and identity continuity, audio ownership and readable resolution.

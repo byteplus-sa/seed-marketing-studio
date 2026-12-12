@@ -190,12 +190,10 @@ throughout. Review motion by playback and sound by listening; still frames
 cannot establish either. Report pass, fail or untested with evidence locators.
 Prompt-only checks cannot certify physical performance or platform approval.
 
-Honor review_mode independently of approval_mode. Prompt-only work generates
-nothing; downstream production and review remain caller-owned.
-Every new retained native 2.5 generation requires `resolution: "480p"` and boolean
-`draft: true` in both review modes. Promote only selected native Drafts.
-Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope.
+The caller applies the [ad handoff](../../contracts/ad-prompt-handoff.md#preview-and-final-selection)
+for review, approval and verified previews. Exact legacy native bindings require
+`resolution: "480p"` and boolean `draft: true` in both review modes.
+
 Rights, claims and the user's paid-delivery disclosure decision remain separate
 from creative approval. Do not invent disclosure text or a user's decision.
 

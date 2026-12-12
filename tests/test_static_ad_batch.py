@@ -238,6 +238,75 @@ class StaticAdBatchTests(unittest.TestCase):
         self.assertIn("claim_1=Keeps drinks hot for 6 hours", command)
         self.assertEqual(job["claims"][0]["ref"], "f01")
 
+    def test_file_sourced_claim_retains_its_locator_in_the_manifest(self) -> None:
+        fact = self.facts["facts"][0]
+        del fact["source_url"]
+        fact["source_ref"] = "user_supplied: test sheet, page 3"
+        job = self.run_plan()["jobs"][0]
+        self.assertEqual(job["claims"][0]["source_ref"], fact["source_ref"])
+
+    def test_claim_reference_must_resolve_unambiguously(self) -> None:
+        self.facts["facts"].append({**self.facts["facts"][0], "status": "needs-substantiation"})
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            self.run_plan()
+        self.assertFalse((self.root / "statics").exists())
+
+    def test_missing_substantiation_blocks_performance_copy_in_the_batch(self) -> None:
+        del self.facts["facts"][0]["substantiation"]
+        with self.assertRaisesRegex(ValueError, "substantiation"):
+            self.run_plan()
+        self.assertFalse((self.root / "statics").exists())
+
+    def test_supported_copy_requires_a_complete_sourced_fact_even_by_claim_text(self) -> None:
+        original = self.facts["facts"][0]
+        self.spec["angles"] = [dict(ANGLE, claims=[original["claim"]])]
+        for fields in (
+            ("kind", "substantiation"), ("fact_id",), ("quote",), ("source_url",), ("retrieved_at",)
+        ):
+            with self.subTest(missing=fields):
+                self.facts["facts"][0] = {k: v for k, v in original.items() if k not in fields}
+                with self.assertRaises(ValueError):
+                    self.run_plan(overwrite=True)
+                self.assertFalse((self.root / "statics").exists())
+
+    def test_invalid_supported_fact_evidence_is_refused_before_writing(self) -> None:
+        original = self.facts["facts"][0]
+        for changes in (
+            {"kind": "unspecified"},
+            {"quote": "  "},
+            {"source_url": "invalid"},
+            {"substantiation": "  "},
+            {"retrieved_at": "2026-10-17T09:30:00"},
+            {"retrieved_at": "2026-10-17T20:06:00+08:00"},
+        ):
+            with self.subTest(changes=changes):
+                self.facts["facts"][0] = {**original, **changes}
+                with self.assertRaises(ValueError):
+                    self.run_plan(overwrite=True)
+                self.assertFalse((self.root / "statics").exists())
+
+    def test_blank_source_reference_cannot_replace_the_product_page(self) -> None:
+        fact = self.facts["facts"][0]
+        del fact["source_url"]
+        fact["source_ref"] = "  "
+        with self.assertRaisesRegex(ValueError, "source"):
+            self.run_plan()
+
+    def test_supported_facts_have_no_perishable_age_limit(self) -> None:
+        self.facts["facts"][0]["retrieved_at"] = "2025-10-17T09:30:00+08:00"
+        self.facts = self.facts["facts"]
+        self.assertEqual(self.run_plan()["jobs"][0]["claims"][0]["ref"], "f01")
+
+    def test_symlinked_output_is_rejected_before_writing_the_batch(self) -> None:
+        output = self.root / "statics"
+        output.mkdir()
+        target = self.root / "other.json"
+        (output / "batch_lumo-launch_v01.json").symlink_to(target)
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            self.run_plan()
+        self.assertFalse(target.exists())
+        self.assertFalse(list(output.glob("*.html")))
+
     def test_unsupported_claim_is_refused(self) -> None:
         self.spec["angles"][0]["claims"] = ["f01", "f06"]
         with self.assertRaisesRegex(ValueError, "needs-substantiation"):
@@ -293,7 +362,7 @@ class StaticAdBatchTests(unittest.TestCase):
             self.run_plan()
 
     def test_invalid_perishable_window_is_refused(self) -> None:
-        for value in (0, -1, True, "24", None):
+        for value in (0, -1, True, "24", None, float("inf"), 1e99):
             with self.subTest(value=value):
                 self.spec["perishable_max_age_hours"] = value
                 with self.assertRaisesRegex(ValueError, "perishable_max_age_hours"):

@@ -1,15 +1,6 @@
 ---
 name: ad-delivery-formats
-description: >-
-  Turn one finished ad master into per-placement cuts (9:16, 4:5, 1:1, 16:9 and
-  others) using dated platform specs from the ad-platforms contract. Chooses
-  native regeneration per ratio for composition-critical hero shots, otherwise
-  a per-ratio HyperFrames Studio reframe with a subject-aware crop; lays out
-  supers, CTA and captions deterministically inside each placement's safe zone;
-  and checks every cut with a safe-zone overlay contact sheet. Reports
-  unpublished safe zones instead of inventing margins. Use when an approved ad
-  must ship to several placements or ratios. Not for writing the ad, generating
-  the master, or caption timing.
+description: Adapt an approved ad master to placement ratios. Choose a subject-aware reframe or native regeneration, lay out overlays and verify safe zones. Caption timing is separate.
 ---
 
 # Ad Delivery Formats
@@ -42,7 +33,7 @@ unknown placement is answered with the known ids, not a guessed spec.
 
 | Situation | Route |
 | --- | --- |
-| Hero shot whose composition carries the idea (product reveal, framed logo, two-subject blocking) and the target ratio would cut a subject | **Native generation in that ratio** with the same approved references and prompt; it re-enters prompt-review, the 480p draft rule and the registry like any shot |
+| Hero shot whose composition carries the idea (product reveal, framed logo, two-subject blocking) and the target ratio would cut a subject | **Recommend native generation** with the approved references and prompt if that ratio is supported. The caller verifies scope, review, preview and registration before submission |
 | Single subject with room around it, or a ratio change the crop can absorb | **Reframe** in a per-ratio Studio project (below) |
 | Landscape master to vertical where the subject would fill less than about a third of the frame width | Prefer regeneration; a blurred-band letterbox is a last resort the user must accept |
 | Shot already generated in the target ratio | Reuse it |
@@ -54,13 +45,13 @@ text belongs to the deterministic layer.
 
 Read [reframe recipe](references/reframe-recipe.md) when reframing. In short:
 
-1. Sample frames of each shot and ask `seed_understand` for normalized subject
+1. Use authorized video analysis on sampled frames for normalized subject
    boxes (product, face, hands, logo) per sampled time. Treat the boxes as
    approximate and spot-check them on the frames.
 2. Create **one Studio project per delivered ratio** at
    `projects/<campaign>-<ratio>/`, because `render` renders one canvas per
    project. It needs its own `project.md` (the campaign brief copied with the
-   same `approval_mode` and a pin of the master's path and hash) and one shot
+   same `review_mode`, `approval_mode` and a pin of the master's path and hash) and one shot
    manifest per master shot whose take is a byte copy of the master's selected
    take, pinned by hash. Then `init --aspect <ratio> --resolution <short-side>p`,
    `sync --take <shot>=<file>` and `record-selection` per shot. Place the
@@ -92,14 +83,15 @@ uv run python .agents/skills/ad-delivery-formats/scripts/safe_zones.py \
   --out projects/<campaign>/delivery/qa/<deliverable-id>/overlay.svg
 ```
 
-For each cut, snapshot the hook frame, the product-reveal frame, every frame
-with a super and the end card; composite the overlay on top; and confirm with
+For each cut, snapshot the hook, any required product reveal, every frame
+with a super and the end card. Composite the overlay and confirm with
 `check` that the logo, product, CTA and caption boxes pass. A failing box is a
-layout fix in the overlay composition, not a crop of the master.
+layout fix in the overlay composition. Exit 3 requires the platform template
+and a manual check. Keep the result unresolved until verified.
 
 ## Script reference
 
-`scripts/safe_zones.py` is stdlib-only and reads
+`scripts/safe_zones.py` uses the workspace `jsonschema` dependency to validate
 `.agents/contracts/ad-platforms.json` (override with `--platforms`).
 
 | Command | Output | Exit |

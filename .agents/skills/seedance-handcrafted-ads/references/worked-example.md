@@ -145,7 +145,7 @@ change, no unknown view, stable scale, intended stepping and clear recognition.
 Playback is needed to distinguish stepping from jitter. No output check has run.
 
 The hypothetical default/approve-for-me project permits inspected agent
-selection only. New Seedance 2.5 production uses `resolution: "480p"` and boolean
+selection only. This example assumes an exact legacy native binding with `resolution: "480p"` and boolean
 `draft: true` in both review modes, promoting only selected native Drafts.
 Resolve any conflict with the one-source scope before generation, without
 bypassing drafts or adding sources silently. Paid-ad disclosure is the user's decision.

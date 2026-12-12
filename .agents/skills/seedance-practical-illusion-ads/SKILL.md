@@ -186,18 +186,9 @@ criteria. A scoped repair adjusts the named cause or interval and preserves
 other locks. If a locked transition cannot work, request a decision before
 substituting a cut or an exact composite.
 
-Inherit current independent `review_mode` and `approval_mode`. Absent fields
-mean `default` and `approve_for_me` for new actions only; invalid values block
-production. Default uses minimal preflight and actual final sanity; strict
-retains detailed review. Every new retained native 2.5 generation requires
+The caller applies the [ad handoff](../../contracts/ad-prompt-handoff.md#preview-and-final-selection)
+for review, approval and verified previews. Exact legacy native bindings require
 `resolution: "480p"` and boolean `draft: true` in both review modes.
-Promote only selected native Drafts. Surface source-count conflicts before
-generation; never bypass drafts or silently expand scope. Prompt-only work
-generates nothing.
-`approve_for_me` permits inspected in-scope agent selection;
-`ask_for_approval` waits for the user. Generation and release have their own scope.
-Paid-ad disclosure remains the user's recorded decision. Prompt-only work
-needs no production locks and cannot approve uninspected media.
 
 Acceptance checks cover fixed geometry, sightline, parallax, overlap order,
 support, stable product identity and a readable reveal. Playback is needed for

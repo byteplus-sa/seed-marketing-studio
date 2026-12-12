@@ -24,7 +24,7 @@ the rendered copy with the selected font.
 | `brand_kit` | yes | Path to the approved `brand.json` |
 | `brand_kit_sha256` | yes | Campaign pin from `brand_kit.py pin` (canonical JSON hash). The planner re-computes it before each run; a missing pin or a mismatch stops the plan |
 | `facts` | yes | Path to `facts.json`: a list of facts or `{"facts": [...]}` |
-| `perishable_max_age_hours` | no | Number greater than zero, default 24 (the product-intake freshness window). A `perishable` offer fact older than this, undated, or dated in the future stops the plan. Record a different window only when the brief sets one |
+| `perishable_max_age_hours` | no | Positive finite hours, default 24 (the product-intake freshness window). A `perishable` offer fact older than this, undated, or dated in the future stops the plan. Record a different window only when the brief sets one |
 | `product` | yes | `{"name", "image"}`; the name is alt text only |
 | `background_plate` | no | Text-free plate image, drawn full-bleed with `object-fit: cover` |
 | `output_dir` | yes | Folder for entrypoints, stylesheet, contact sheet, manifest |
@@ -48,7 +48,9 @@ the rendered copy with the selected font.
 | `offer` | offer | One fact reference for the price or discount: `supported`, or `perishable` and retrieved within `perishable_max_age_hours` |
 | `terms` | offer, optional | Exact terms line supplied by the brief |
 
-A fact reference matches a fact's `fact_id` (product-facts schema) or its exact `claim` text. The fact's
+Use a unique `fact_id` or the exact `claim` text of a single fact. Ambiguous
+matches block the batch. File sources retain `source_ref` in the manifest.
+A performance or comparison claim requires `substantiation`. The fact's
 `claim` text is what appears on the ad. Any status other than `supported`
 stops the plan, except a fresh `perishable` fact used as the `offer`;
 `needs-substantiation` is always refused. Comparison cells on both sides are fact references because a

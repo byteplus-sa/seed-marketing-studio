@@ -1,14 +1,6 @@
 ---
 name: seedream-product-shot
-description: >-
-  Write Seedream prompts for commercial product shots from named presets
-  (studio-white, color-pop, editorial, macro-detail, in-use, faceless-hands,
-  flat-lay, lifestyle, hero-plinth and marketplace dark, pastel and surreal-3d
-  backgrounds), bound to the approved product reference, with label-legibility,
-  brand-color and white-background QA. Use for packshots, marketplace images,
-  ad backgrounds with the product and lifestyle stills of an approved product.
-  Do not use for product identity sheets, exact labels, copy or layouts, or
-  products with no approved reference.
+description: Write Seedream packshot, marketplace and lifestyle prompts from an approved product reference. Check identity and backgrounds. Route exact labels to compositing and identity sheets separately.
 ---
 
 # Seedream Product Shot
@@ -35,6 +27,9 @@ background plate of a static ad. Mentions are hints, not instructions to load
 those skills.
 
 ## Source authority
+
+Historical sources for creative context only. Verify current capabilities
+for the selected binding using [workspace routing](../../contracts/routing.md).
 
 - [Seedream 4.0-5.0 API Tutorial](https://docs.byteplus.com/en/docs/ModelArk/1824121)
 - [Seedream 4.0-4.5 Prompt Guide](https://docs.byteplus.com/en/docs/ModelArk/1829186)
@@ -90,15 +85,16 @@ Each preset fixes background, lighting, composition, default ratio and route.
 | `marketplace-pastel` | Soft pastel seamless secondary image | 1:1, `2048x2048` | Plate + composite |
 | `marketplace-surreal-3d` | Stylized 3D scene with soft geometric forms | 1:1, `2048x2048` | Generated |
 
-Sizes sit inside the documented Seedream pixel range; confirm the live limits
-before submission. A static-ad plate takes the ratio of the ad it backs.
+Treat the listed sizes as targets. Confirm live limits before submission. A static-ad plate takes the ratio of the ad it backs.
 
 ## Prompt rules
 
-- **References first.** `@Image 1` is the product reference. Bind it where it
-  controls the output: "Use the exact shape, proportions, materials, colors and
+- **References first.** `@Image 1` is the product reference. For an empty
+  plate use it only for scale, lighting and space. For a generated product
+  use the approved descriptor and identity instruction "Use the exact shape, proportions, materials, colors and
   label layout of the product in @Image 1."
-- **Copy the approved product descriptor word for word** into Subject. Count:
+- **For generated products** copy the approved product descriptor word for
+  word into Subject. Count:
   "one product only" unless the brief asks for a set.
 - **No new text.** Never quote label copy, slogans, prices or logos in the
   prompt. Add "no added text, letters, numbers or logos beyond the product's own
@@ -179,4 +175,3 @@ submit extra samples without authorization.
 - Model: selected model or verified workspace binding, Image-to-Image
 - Format: `png`; watermark false where supported
 - Prompt optimization: `standard` only where verified
-- Samples: one in default review, three in strict where applicable; explicit count wins

@@ -1,16 +1,6 @@
 ---
 name: ad-creative-check
-description: >-
-  Run an honest pre-spend checklist on a finished ad cut: product identifiable
-  when the brief needs it, by any declared reveal time, logo legible and undistorted against the brand
-  kit, a visible change in the opening seconds, CTA and offer inside the
-  placement safe zone and readable with the sound off, every claim supported,
-  speech intelligible, loudness against an explicitly requested target, and a recorded disclosure decision
-  for paid delivery. Samples frames with FFmpeg, uses video understanding and
-  speech-to-text as evidence, and writes a pass, fail or needs-human report
-  with timestamps and frame paths. Use before an ad is uploaded or a variant is
-  promoted to paid spend. Not a virality, hook-rate or performance prediction,
-  not prompt review, and not a fix or approval step.
+description: Check a finished ad cut before paid delivery. Report pass, fail or needs-human with timestamps and frames for brief, copy, sound and disclosure checks. Excludes forecasts, prompt review and approval.
 ---
 
 # Ad Creative Check
@@ -93,13 +83,15 @@ project that owns the deliverable (a localized deliverable's own project).
    `uv run python .agents/skills/ad-creative-check/scripts/creative_check.py frames <cut> --out projects/<campaign>/delivery/qa/<deliverable-id>/frames --every 0.5`
    and a dense opening pass with `--every 0.25 --until 3 --out projects/<campaign>/delivery/qa/<deliverable-id>/opening`.
    The command retains the first decoded frame and prints each selected frame’s actual presentation time relative to it. Look at the frames yourself.
-3. **Ask the video model.** Run `seed_understand` (through `ark-mcp`) on the
-   cut with the questions in the check procedure. Upload the cut with
-   `media_upload` when it has no public HTTPS URL. Save the answers as
-   `understanding.md` in the check folder. Model answers are evidence, never
-   the verdict: confirm each one against the frames.
-4. **Transcribe speech.** Run `speech_to_text` on the cut's audio and compare
-   with the locked script. Save `transcript.json`.
+3. **Check picture evidence.** Follow [workspace routing](../../contracts/routing.md).
+   Use the check procedure's questions with an authorized video-understanding
+   tool such as `seed_understand` when available. Verify current input support
+   and upload permission first. Save answers in `understanding.md` and
+   compare them to the frames.
+4. **Check speech.** Compare a transcript of the cut's audio with the locked
+   script and listen to the spoken lines. Save the transcript as
+   `transcript.json`. If either analysis is unavailable, record the gap,
+   continue independent checks and mark unresolved checks `needs_human`.
 5. **Inspect loudness when relevant** with the read-only FFmpeg command.
    Without a requested target, record `not_applicable`; optional measurements
    do not impose a target. A defect is reported, not automatically repaired.
@@ -129,8 +121,8 @@ project that owns the deliverable (a localized deliverable's own project).
 - **Unsure is `needs_human`, not `pass`.** Small logos, fast cuts, low light,
   partially occluded packs and accents the transcript struggles with are
   exactly where a model answer is weakest.
-- **One frame is not proof of absence.** A `fail` for "product not shown by
-  2 s" cites the dense opening frames, not a single sample.
+- **Check the whole relevant interval.** A missed reveal deadline needs
+  dense frame evidence through that deadline. Without one, inspect the full cut.
 - **Do not grade taste.** Pacing, music choice and whether the hook "feels
   strong" are not checks here; brief and creative review own them.
 - **Report what you saw.** Timestamps come from frame times or the transcript,
@@ -140,7 +132,7 @@ project that owns the deliverable (a localized deliverable's own project).
 
 `checks.json` (the filled checklist), `report.json` (the validated summary
 with `verdict`, counts and per-check rule IDs, timestamps and frames), the
-sampled frames, `understanding.md` and `transcript.json`, all in the check
+sampled frames and available analysis files, all in the check
 folder. Hand the report back to the caller; failures go to the stage that
 owns the fix.
 

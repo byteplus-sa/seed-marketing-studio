@@ -223,8 +223,10 @@ existing element, rewrite historical lineage or silently add a numeric suffix.
    full report. The exact operation and tool fields come from evidence.
 3. **Execute and persist.** Claim the registered operation through
    `operation_store.py transition` before calling the supported image tool on
-   the existing usable transport. Long-running MCP work uses `ark_job_submit`;
-   persist successful results with `persist_output: true` where supported.
+   the existing usable transport. Hosted MCP uses direct calls. Download
+   successful image results before URL expiry with `persist: false` on
+   hosted requests. Use `ark_job_submit` only where a legacy wrapper is
+   offered and `persist_output: true` only for operations supporting it.
    Save acknowledged job/task/artifact IDs immediately; save local bytes,
    SHA-256, actual dimensions/opacity and separate estimated/confirmed costs
    in the registry and element manifest. Provider success enters `review`,

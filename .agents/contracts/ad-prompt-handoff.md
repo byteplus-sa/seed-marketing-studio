@@ -1,12 +1,10 @@
 # Ad prompt handoff
 
-Shared prompt-only handoff reference for the Seedance ad leaves
-(`seedance-deadpan-ads`, `seedance-pov-ads`, `seedance-match-cut-ads`). Each
-leaf owns its own creative craft and keeps an independent prompt-only entry
-point; this contract covers only the common brief, evidence, runtime,
-placement, delivery and review rules that otherwise repeat across those
-leaves. The caller owns capability verification, reference permissions,
-request registration, generation, persistence, approval and production state.
+Use the relevant sections when handing off a Seedance ad prompt. The
+specialist owns the creative treatment. The caller verifies capabilities,
+permissions and production scope, then handles registration, generation,
+persistence, selection and release. A prompt or revision requires no
+production locks and grants no permission to generate or publish.
 
 ## Brief ledger
 
@@ -16,8 +14,8 @@ package complete. Leave missing items as open inputs; do not invent them.
 - Product identity, supported facts, limitations and intended next action.
 - Audience, language/register, setting and any supplied cultural sensitivities.
 - Cast, roles, status relationships, character knowledge and rights.
-- Runtime, ratio, placement, reveal deadline, generation count and take/cut
-  locks.
+- Runtime, ratio, frame rate, placement, reveal deadline, finishing hold,
+  source durations and handles, generation count and take/cut locks.
 - Exact dialogue, audio route, CTA, overlays and currently selected references.
 - Revision scope, `review_mode`, `approval_mode` and existing creative
   decisions.
@@ -31,7 +29,8 @@ hierarchy, market, gender, skin tone, handedness or body measurements.
 
 ## Claims and evidence
 
-- Every on-screen or spoken claim maps to a `supported` fact. No unsupported
+- Map claims to `supported` facts or reverified `perishable` offers, prices
+  and availability within the approved freshness window. No unsupported
   efficacy, ranking, certificate, saving, comparison or real before/after
   result reaches a prompt, super or voiceover. Generated scenes illustrate a
   premise; they never provide measured proof.
@@ -64,19 +63,29 @@ not restate them.
 - Surface source-count conflicts before generation. Never bypass drafts or
   silently expand scope, add generations, retries, extensions, drafts or
   paid seconds because independent control would be easier.
-- Every new retained native 2.5 generation requires `resolution: "480p"` and
-  boolean `draft: true` in both review modes. Promote only selected native
-  Drafts. Native promotion requires verified support and a selected,
-  registered successful native source with unchanged inputs and current
-  profile evidence.
 - For silence or post-only sound, express `generate_audio: false` when the
   selected operation supports it. An authorized alternative that returns audio
-  needs explicit mute/discard before the post mix. Native breath, speech or
-  contact sounds require actual listening later.
+  needs explicit mute/discard scope before the post mix. Otherwise preserve
+  native audio unchanged. Audio QA requires listening.
 
-Model, operation, transport and preview-control evidence follow
-[Seedance Execution Profiles](seedance-execution-profiles.md); unknown support
-stays unresolved for execution, not a barrier to prompt-only writing.
+## Preview and final selection
+
+Follow the [execution profile](seedance-execution-profiles.md#preview-mechanics)
+for the exact model, provider, operation, transport and schema revision.
+Unknown support blocks execution only. Preserve the selected route and never
+invent controls. Review mode cannot waive a required preview.
+
+- **Exact legacy native bindings** require `resolution: "480p"` and boolean
+  `draft: true` in both review modes. Check the profile for any explicitly
+  authorized exception. Never silently drop the flag.
+- **Other native bindings** use only the verified controls for that operation.
+- **Ordinary previews** cannot be promoted. When required, bind the selection
+  by hash before a [separately registered final](seedance-execution-profiles.md#ordinary-finals).
+  Omit a preview only with verified absence and a profile permitting it.
+
+Promote only a selected, registered successful native Draft with verified
+promotion support, unchanged inputs and current evidence. Inspect every
+final again.
 
 ## Placement and delivery
 
@@ -99,18 +108,23 @@ stays unresolved for execution, not a barrier to prompt-only writing.
 - Honor `review_mode` independently of `approval_mode`. Prompt-only work
   generates nothing; checks and production remain caller-owned.
 - Absent fields mean `default` review and `approve_for_me` for new actions
-  only; invalid values block production. `default` needs minimal preflight and
-  actual final sanity; `strict` keeps detailed review. Inspected in-scope agent
-  selection is permitted under `approve_for_me`; `ask_for_approval` waits for
-  the user's choice.
+  only. Invalid values block production. Use minimal preflight and check
+  actual finals in `default`. Keep detailed review in `strict`. Explicit
+  review requests and applicable evidence rules apply in either mode.
+  Under `approve_for_me`, the agent can select an in-scope result after
+  inspection and must record the decision. Under `ask_for_approval`, wait
+  for the user's choice.
 - Rights, supported claims, generation scope and paid-ad disclosure remain
   separate concerns.
 
 ## Returned package
 
 Return the proposition, evidence gaps, source/shot plan, complete prompts per
-requested source, request intent and post handoff. Keep unresolved bindings
-outside the prompt and label drafts provisional. The prompt contains subject
+requested source, request intent, post handoff and observable acceptance
+criteria. Document ordered reference roles and identity anchors, then carry
+their details into the prompt. Keep request fields (duration, ratio, resolution,
+count and audio settings) and unresolved bindings outside the prompt.
+Label provisional drafts clearly. The prompt contains subject
 bindings, literal actions and cues, environment, visual style/light,
 treatment behavior, exact speech and audio; a treatment label alone is not a
 complete prompt.

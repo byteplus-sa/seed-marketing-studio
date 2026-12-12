@@ -78,7 +78,7 @@ free:
 
 - `id` is unique; `level` is `L1` to `L5`. A duplicate id or another level
   value blocks the gate.
-- `market_card.py gate --level <L> --element <id>` gates that element at the
+- `market_card.py gate <market.json> --level <L> --element <id>` gates that element at the
   stricter of `--level` and its row's level. When the id has no row the gate
   blocks. Without `--element`, the gate uses the strictest of `--level`, the
   card's `level_default` and the highest level any row in `inventory.md`
@@ -97,7 +97,7 @@ unknown and do not block generation; no budget or spending approval is required.
 | --- | --- | --- |
 | L1 | none; deterministic renders and a Studio render | local compute only |
 | L2 | one audio operation per generation segment (dub) or per changed line (re-voice), plus any audio separation task | current Seed Audio and separation pricing, or the user's figure |
-| L3 | one swap or recast per shot that shows the talent, at 480p draft and again at final | current Seedance pricing for the operation, duration and resolution |
+| L3 | one swap or recast per shot that shows the talent, including any required preview and the final | current Seedance pricing for the operation, duration and resolution |
 | L4 | one swap per changed element class per shot, drafts and finals; product intake is free | as L3 |
 | L5 | a full production: element sheets, shots, drafts, finals, audio | sum of the production plan |
 
@@ -188,8 +188,9 @@ motion, camera, cuts and timing.
    voice only when the user chooses it. When a shot is regenerated with
    Seedance speaking the target language, check native support with
    `seedance-prompt-25-dialogue` first and record the result.
-5. Drafts at 480p may run before the reviewer signs off; final-resolution
-   requests wait for `market_card.py gate --level L3 --stage final`.
+5. Authorized previews may run before the reviewer signs off. Final-resolution
+   requests wait for `market_card.py gate <market.json> --level L3 --stage final`.
+   Include `--variant <key>` for a matrix variant.
 
 **QA:** identity against the bound asset on every take; no residue of the
 source person; hands, product contact and eyelines intact; speech QA as L2.
@@ -238,7 +239,7 @@ product's identity and the market's supported facts.
 3. Produce it as a new hero ad in the localized project through the normal
    production flow: shot plan, element locks, `seedance-prompt` prompts
    with the dialogue layer from `seedance-prompt-25-dialogue`, prompt-review,
-   registry, 480p drafts, review and selection.
+   registry, verified preview requirements, review and selection.
 4. Final-resolution generation and delivery wait for the reviewer sign-off.
    Get the script reviewed before drafts when possible, to avoid paying for
    drafts of lines the reviewer will change.

@@ -17,8 +17,9 @@ brand and talent pins from the [shared library](../../contracts/shared-library.m
 This skill does not relax any of them.
 
 Read and copy `review_mode` independently of `approval_mode`. Default uses
-minimal preflight and actual final sanity, one image and draft-first video;
-strict retains detailed review and sampling. Do not load
+minimal preflight, actual final sanity and one image unless specified. Video
+previews follow the selected operation in both modes.
+Strict retains detailed review and sampling. Do not load
 strict craft checklists in default. Applicable claims, rights, disclosure and
 native-human evidence remain required in both modes. Never fabricate a user
 quote or reviewer approval to complete a record.
@@ -92,7 +93,7 @@ changed character performance, normally L5 for that beat, uses
 Store `## Performance plan` in the localized scene or shot, preserve locked
 target copy/CTA and supported market claims, and require `acting.plan_bound`
 when applicable in both review modes. This never replaces
-`localize.native_review`, campaign pins or the budget gate.
+`localize.native_review`, campaign pins or the applicable variant cap.
 
 The user picks one level for the whole ad or a level per element. **Recommend
 the cheapest level that satisfies the user's goal; never force one.** Levels
@@ -103,10 +104,10 @@ changes, what stays and QA per level.
 | Level | Changes | Routed through | Provider cost |
 | --- | --- | --- | --- |
 | L1 Captions and text | Subtitle sidecars, burned captions, supers, CTA, end card, price, currency, legal lines, written with the market's values | `ad-captions`, `html-graphic-render`, HyperFrames overlays in Studio | none |
-| L2 Voice | Dub keeping voices, or new voice-over or line-scoped re-voice; source soundtrack kept; plus L1 | `audio-dubbing`, `seed-audio-prompt`, `ark-mcp` | audio per line or segment |
-| L3 Talent | Presenter or cast replaced; plus L2 or L1 as chosen | `seed-genjutsu` (object-swap for one character, motion-recast for whole cast), `seedance-virtual-portrait` when a managed asset is selected | one edit per shot, 480p draft then final |
+| L2 Voice | Dub keeping voices, or new voice-over or line-scoped re-voice; source soundtrack kept; plus L1 | `audio-dubbing`, `seed-audio-prompt`, verified speech route | audio per line or segment |
+| L3 Talent | Presenter or cast replaced; plus L2 or L1 as chosen | `seed-genjutsu` (object-swap for one character, motion-recast for whole cast), `seedance-virtual-portrait` when a managed asset is selected | one edit per affected shot plus required previews |
 | L4 Cultural | Settings, props, wardrobe, product SKU or packaging, soundtrack | swaps or recast, `product-intake`, `seed-audio-prompt` | one edit per changed element per shot |
-| L5 Transcreation | New script, angle and shots from the same brand and product facts | `brief-intake`, `seedance-ugc-ads`, `seedance-prompt`, `seedance-prompt-25-dialogue` | a full new production, draft first |
+| L5 Transcreation | New script, angle and shots from the same brand and product facts | `brief-intake`, `seedance-ugc-ads`, `seedance-prompt`, `seedance-prompt-25-dialogue` | a full new production with applicable previews |
 
 L1 is a first-class option, not a fallback. **Re-rendered on-screen text with
 market values (price, currency, CTA, legal lines) is L1**, still subject to
@@ -164,26 +165,27 @@ records each element's level and lets one element sit below the default.
    and its own Studio project. It places byte copies of the source's
    **text-free** selected takes, pinned by hash, never the flattened master,
    so localized text is never laid over source-language text.
-8. **Produce through the routed skills** in the order text, voice, talent,
-   cultural, transcreation, as the plan needs. Every generation-bound prompt
-   is frozen, checked with mode-appropriate preflight and registered with
-   `prepare_request.py --register`. Strict uses inline `prompt-review`.
-   Follow the [Seedance execution profile](../../contracts/seedance-execution-profiles.md). Retained native bindings require explicit `resolution: "480p"` and boolean `draft: true` on every new generation. Other bindings use their verified preview controls, including an optional absent preview.
-   Run
-   `market_card.py gate --level <L> [--element <id>] --stage final` before any
-   final-resolution request; the gate uses the stricter of `--level` and the
-   card's `level_default` unless the element has its own row in `inventory.md`,
-   and without `--element` it also takes the highest level `inventory.md`
-   records.
+8. **Produce only the selected changes** in level order. Before each
+   final-resolution request run
+   `market_card.py gate <market.json> --level <L> [--element <id>] [--variant <key>] --stage final`.
+   Use the effective level in the result. The [market card](references/market-card.md)
+   defines how element overrides and whole-inventory checks work.
    L3 to L5 stop there until the reviewer signs off, including direct-to-target
    default production. **Every L3 to L5
    final-resolution request passes `--required-rule localize.native_review` to
    `prepare_request.py`**, and that review check is `pass` only with the passing
    gate output as its evidence.
+   Freeze each generation-bound prompt and follow the
+   [execution profile](../../contracts/seedance-execution-profiles.md)
+   for the exact operation. Apply required review in both modes, including
+   inline `prompt-review` in strict. Register before submission using
+   `prepare_request.py --write --register --capabilities <evidence.json>`
+   with the full destination, request and applicable review arguments.
 9. **QA** per the checklist below; provider success is `review`, not approval.
 10. **Deliver.** Render the localized master with `studio_project.py render`,
-    close stages as the policy requires, run `gate --stage delivery`, then
-    `ad-delivery-formats` per ratio and `ad-creative-check` per deliverable.
+    close stages as the policy requires, run
+    `market_card.py gate <market.json> --level <L> [--variant <key>] --stage delivery`,
+    then `ad-delivery-formats` per ratio and `ad-creative-check` per deliverable.
     Update `handoff.md` in the localized project.
 
 ## Approval gates
@@ -191,7 +193,7 @@ records each element's level and lets one element sit below the default.
 | Item | Gate |
 | --- | --- |
 | L1 subtitles and text, L2 dubs | Follow the project `approval_mode`. Under `approve_for_me` the agent may accept target text for production (`agent_accepted`) and select passing takes; the text stays **unverified** in every report until a native speaker confirms it (`native_checked`). |
-| L3 casting, L4 cultural changes, L5 new scripts | **Require** a native-speaker or local reviewer sign-off decided by the reviewer or the user (never the agent) and quoting their words, bound to the SHA-256 of `inventory.md`, `translation.md` and the reviewed card fields, before final-resolution generation and before delivery. 480p drafts may run before it. A change to any of them makes the sign-off stale. Record format: [native review](references/native-review.md). |
+| L3 casting, L4 cultural changes, L5 new scripts | **Require** a native-speaker or local reviewer sign-off decided by the reviewer or the user (never the agent) and quoting their words, bound to the SHA-256 of `inventory.md`, `translation.md` and the reviewed card fields, before final-resolution generation and before delivery. Authorized previews may run before it. A change to any of them makes the sign-off stale. Record format: [native review](references/native-review.md). |
 | Talent | Use selected direct references or approved `library/talent` entries pinned and accepted for this campaign. Casting follows the user's `casting_notes`, never a stereotype of the market. |
 | Real voices | For voice cloning, retain the speaker’s scoped voice authorization. Preserve existing source audio when requested. |
 | Paid delivery | One disclosure decision record per deliverable, listing every target jurisdiction it covers, asked and recorded per [ad compliance](../../contracts/ad-compliance.md#disclosure-decision-per-paid-deliverable). The source market's decision never carries over. Internal reels stay label-free. |

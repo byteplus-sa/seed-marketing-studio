@@ -1,18 +1,6 @@
 ---
 name: reference-edit-rebuild
-description: >-
-  Plan a reference video edit rebuilt with the user's own characters, products
-  or clothing. Measures the reference into an edit decision list (shot order,
-  cut times, beat grid, motion inventory, text), maps up to five assets to
-  slots, and splits the rebuild into two layers: a footage layer (varied
-  generated shots of the character for people-led formats, animated asset
-  layers for product and motion-graphics formats) and a deterministic
-  HyperFrames type-and-effects layer. Keeps the cut grid in the assembly, sets
-  a version count, reports available costs, and tracks per-segment refinements. Use for
-  "make this edit with my product", aura-farming, fashion and product-launch
-  formats. Planning only. Not for direct-reference adaptations (template-factory), recasting
-  one clip (seed-genjutsu (motion-recast)), one-element swaps (seed-genjutsu (object-swap))
-  or single shot prompts (seedance-prompt).
+description: Plan a multi-shot edit using a reference’s measured cut rhythm and the user’s assets. Map shots, music beats and HyperFrames layers for targeted revisions. Excludes single-clip swaps and direct reference adaptations.
 ---
 
 # Reference Edit Rebuild
@@ -64,7 +52,8 @@ and nothing else needs to be kept, recast or swap is simpler.
   source, SHA-256, duration, fps, aspect ratio and audio presence.
 - **Assets**: up to five photos or approved elements of characters, products
   or clothing, each with a role and SHA-256. More than five needs an explicit
-  user decision recorded as a plan limit.
+  user decision recorded as a plan limit. This keeps the slot map reviewable
+  and says nothing about model limits.
 - **Instructions** (optional): priorities such as a hero product shot, an
   element to keep unchanged, platform, length and version count.
 
@@ -80,7 +69,7 @@ A **Rebuild Plan** returned to the caller:
 3. Route table: one production route per segment with the reason
    ([segment routing](references/segment-routing.md)).
 4. Audio route: keep, replace or silent, with the selected track and stated use limits.
-5. Generation windows, draft resolution, version count and credit estimate.
+5. Generation windows, applicable preview controls, version count and cost estimates.
 6. Refinement ledger with hashes, ready for targeted fixes.
 
 ## Workflow
@@ -110,11 +99,12 @@ A **Rebuild Plan** returned to the caller:
    just because a music bed is present. A separately requested exact track,
    silence or replacement selects its supported route. Report conflicting
    audio instructions before substituting sound.
-8. **Cost reporting.** Layers cost no credits. Generated shots draft at 480p
-   first, with native `draft: true` for Seedance 2.5. Report available
-   estimates per shot or unknown; estimates never gate generation. Promote
-   only selected shots under the project approval mode, respecting existing
-   authorization. Estimated and confirmed costs stay separate.
+8. **Preview and cost.** Deterministic layers consume no provider credits.
+   For generated shots, the caller verifies the [execution profile](../../contracts/seedance-execution-profiles.md)
+   and plans required previews. Promote a supported native Draft only
+   with unchanged inputs, generation authorization and a selection under
+   the project's approval mode. Keep estimated and confirmed costs separate.
+   Report unknown prices without blocking.
 9. **Hand off** the plan. After takes exist, run the assembly check below and
    keep the refinement ledger current.
 
@@ -124,7 +114,7 @@ A **Rebuild Plan** returned to the caller:
 2. **The cut grid lives in the assembly.** Seedance stretches or shifts dense
    timelines, so cut times are enforced when the takes are trimmed and
    assembled, not promised in a prompt. Never claim a generated clip hits a
-   cut time; measure it and retime in the edit.
+   cut time. Measure each cut and plan only authorized timing adjustments.
 3. **Match the footage layer to the format.** People-led edits need varied
    generated shots; product and graphics edits use the supplied assets as
    layers. A 0.4 s segment is never its own generation: generate a 4-5 s shot
@@ -162,20 +152,3 @@ Before delivery, compare the assembled edit with the EDL:
 | Motion | Easing, travel and timing of each layer match the motion inventory within tolerance |
 | Layer fidelity | Supplied photos are unaltered pixels, cut cleanly, no halos or stretched edges |
 | Duration, ratio, fps | Match the reference unless the user changed them |
-
-## Design basis
-
-These are workspace design choices, each with its reason:
-
-1. **Measured EDL over described structure.** A claim that a rebuild matches
-   the reference's shot order, timing and track is only checkable against
-   measured cuts and beats.
-2. **Format-based routing.** Product and graphics segments become animated
-   layers in a code-built composition; people-led formats use varied generated
-   shots, because one static cutout repeated across beats reads as cheap next
-   to a reference reel. Type and effects are always code-built.
-3. **Refinement ledger by segment and dependency**, so a correction
-   regenerates only the affected shots.
-4. **Cut grid enforced in assembly**, because Seedance timelines drift.
-5. **Five-asset default** as a plan limit that keeps slot mapping reviewable,
-   not a model limit.
