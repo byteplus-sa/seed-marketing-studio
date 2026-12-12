@@ -241,7 +241,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-effects-studio/SKILL.md",
-      "computedHash": "6d48b0239e05c60589a6222b48bdacfca3291507f90d86716d95fbb7f4862193"
+      "computedHash": "c33499bc1af4429a0b9c2ccd6b9ccafc0bad193bd706e2ca97b645c280fd4baa"
     },
     "seedance-frame-break": {
       "source": "./local",

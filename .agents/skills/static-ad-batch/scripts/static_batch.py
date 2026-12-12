@@ -315,9 +315,7 @@ def check_fact(fact: dict[str, Any], reference: str, freshness: Freshness) -> No
     for error in fact_validator().iter_errors(fact):
         field = ".".join(map(str, error.path)) or "fact"
         raise ValueError(f"Claim {reference!r} has invalid {field}: {error.message}")
-    if not fact["quote"].strip():
-        raise ValueError(f"Claim {reference!r} needs a nonblank quote")
-    if not fact.get("source_url") and not fact.get("source_ref", "").strip():
+    if not fact.get("source_url") and not fact.get("source_ref"):
         raise ValueError(f"Claim {reference!r} needs a source_url or source_ref")
     retrieved = claims_policy.parse_time(fact.get("retrieved_at"))
     if retrieved is None:

@@ -283,6 +283,20 @@ class SupportedTests(ProductFactsTestCase):
     def test_only_supported_claims_are_printed_by_default(self) -> None:
         self.assertEqual(self.claims(), ["f01"])
 
+    def test_blank_copy_or_evidence_cannot_reach_supported_claims(self) -> None:
+        original = self.document()
+        for field in ("claim", "quote", "source_ref"):
+            with self.subTest(field=field):
+                document = {**original, "facts": [dict(fact) for fact in original["facts"]]}
+                fact = document["facts"][0]
+                if field == "source_ref":
+                    del fact["source_url"]
+                fact[field] = "  "
+                self.write(document)
+                code, result = run("supported", str(self.path))
+                self.assertNotEqual(code, 0)
+                self.assertFalse(result.get("claims"))
+
     def test_printed_claim_keeps_quote_conditions_and_source(self) -> None:
         _, result = run("supported", str(self.path))
         claim = result["claims"][0]

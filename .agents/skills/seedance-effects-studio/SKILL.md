@@ -126,8 +126,15 @@ Recipes: [effects-product-and-spectacle.md](references/effects-product-and-spect
 
 ## Procedure
 
-Run the stages in order. A stage that cannot be satisfied stops the run and
-states what is missing.
+**Prompt only.** Select the recipe, use the supplied details and return the
+step 5 prompt, ordered references and parameters in chat. Mark any missing
+asset or start frame as pending. Stop there. Skip provider discovery,
+generation, project setup, file writes and registration.
+
+**Authorized production.** Follow [project setup](references/generation-flow.md#project)
+before registering the first operation, including a generated start frame.
+Initialize Studio for a new project and sync after a take exists. Stop at an
+unmet requirement and state what is missing.
 
 1. **Pick.** Resolve one effect id. One effect per run; a second effect is a new
    run. Read only that effect's section from its recipe file.
@@ -141,7 +148,6 @@ states what is missing.
    operation like the video: prompt snapshot, review, registry entry, local copy
    and an approval record before it is used. Honor the requested count.
    Otherwise use one sample in default mode and three in strict mode.
-   Follow [project setup](references/generation-flow.md#project) before registration.
    Never guess details the photo does not show.
 4. **Fill slots.** Read every `{slot}` from the asset or take the recipe default.
    Count people, objects and copies that the recipe states by number. Name hands
@@ -179,12 +185,6 @@ states what is missing.
     Report available estimates or unknown; costs never gate promotion.
     Apply requested **Post** steps (overlay text, split-screen stack, fisheye)
     after picture acceptance. Audio additions require explicit scope.
-
-A project folder is required for any submission: `projects/<name>/` with
-`project.md`, `task_ids.json` and, once a take exists, the Studio project
-(`studio_project.py sync`), as in the production policy. For a prompt-only
-request (the user only wants the prompt) stop after step 6 and return the prompt
-package; no files, no submission.
 
 ## Routes
 
