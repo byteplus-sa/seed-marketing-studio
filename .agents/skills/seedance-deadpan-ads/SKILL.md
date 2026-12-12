@@ -18,10 +18,9 @@ Do not flatten every short story into deadpan. A plot-led emotional reversal
 without understated performance or documentary observation belongs elsewhere.
 Mockumentary is a fictional treatment, not actual customer testimony.
 
-Brief ledger, claim-evidence rules, runtime and source-count locks, placement
-and delivery handoff, review and approval modes, and the returned-package
-boundary follow the shared [ad prompt handoff](../../contracts/ad-prompt-handoff.md)
-contract. Ask only for missing facts that materially affect the joke or
+Use the [ad prompt handoff](../../contracts/ad-prompt-handoff.md) for the
+brief, claims, source limits, sound, placement and returned package.
+Ask only for missing facts that materially affect the joke or
 representation. Offer a clearly hypothetical premise when exploration is
 requested, never invented brand canon, real customer anecdotes or a claimed
 cultural norm.
@@ -125,9 +124,7 @@ requested music. Do not add a laugh track, sting or comic zoom by convention.
 Record exact authorized dialogue, language, speaker and pause purpose.
 
 If speech and the joke do not fit, propose an authorized shorter setup or
-runtime change; do not silently remove words or add generations. Source count,
-native-cut limits, draft rules, audio ownership and timing ownership follow the
-shared [ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+runtime change. Never silently remove words or add generations.
 
 ## 5. Separate fiction, evidence and exact graphics
 
@@ -144,9 +141,7 @@ Keep all added overlays, CTA, logos, captions, mock lower-thirds and UI exact
 in deterministic post. Fictional job titles must not imply real credentials.
 Inspect printed product labels against authorized references throughout;
 exact product fidelity may need real imagery or compositing.
-Claim support, brand copy, safe-zone and disclosure rules follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) and
-[Ad Compliance](../../contracts/ad-compliance.md).
+Confirm brand copy and disclosure against [Ad Compliance](../../contracts/ad-compliance.md).
 
 ## 6. Return, revise and check
 
@@ -168,14 +163,9 @@ Use playback for pause/camera behavior and listening for delivery/sound.
 Report pass, fail or untested with evidence; a frame cannot prove comic timing.
 Audience amusement remains a hypothesis until tested, not a QA pass claim.
 
-Honor review_mode independently of approval_mode. Prompt-only work generates
-nothing; checks and production remain caller-owned.
-Every new retained native 2.5 generation requires `resolution: "480p"` and
-boolean `draft: true` in both review modes. Promote only selected native
-Drafts. Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope. Review/approval defaults, request-intent fields and
-post handoff follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+The caller applies the [ad handoff](../../contracts/ad-prompt-handoff.md#preview-and-final-selection)
+for review, approval and verified previews. Exact legacy native bindings require
+`resolution: "480p"` and boolean `draft: true` in both review modes.
 
 Optional caller composition may use film-production for execution,
 seedance-prompt for model grammar, and acting, camera or exact-graphics

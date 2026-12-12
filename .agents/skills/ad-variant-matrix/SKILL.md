@@ -1,17 +1,6 @@
 ---
 name: ad-variant-matrix
-description: >-
-  Orchestrator that turns one approved hero ad into a planned variant test
-  matrix: one axis at a time by default (full factorial only on request) across
-  hook, talent, product, outfit, location, language, market and ratio. Routes
-  each axis to its specialist (new opening beat spliced in Studio, object swap,
-  dubbing with captions, market adaptation, per-ratio delivery), names every
-  variant
-  {campaign}_{concept}_{axis-values}_v{nn}, previews cost, and refuses rows over
-  the variant cap. Every row still passes mode-appropriate review and registry
-  registration; nothing is submitted by the planner. Use to multiply a winning
-  ad into testable variants. Not for writing the hero ad, separate concept
-  tests, or reading performance results.
+description: Orchestrator for planning, costing and routing test variants of one approved hero ad. Change one axis per row unless full factorial is requested. Excludes hero creation and results analysis.
 ---
 
 # Ad Variant Matrix
@@ -24,7 +13,8 @@ or the approval mode.
 
 Read independent `review_mode` and `approval_mode` from `project.md`. Missing
 fields use default/approve_for_me for new actions; invalid values fail.
-Default skips blanket prompt-craft checklists, but video is draft-first in both modes. Four focused
+Default skips blanket prompt-craft checklists. Both modes follow the exact
+video operation profile. Four focused
 compliance records still require an honest request-bound report for Marketing
 variants: `ad.claims_supported`, `ad.no_fabricated_testimonial`,
 `brand.copy_rules` and `library.pin_current`. Do not fabricate passes when
@@ -191,15 +181,15 @@ flowchart LR
    independent rows may run in parallel with explicit file ownership. Claim each ready registered operation under the allocated limit using [ready shot dispatch](../../contracts/production-policy.md#ready-shot-dispatch). Wait only for its own selected source and other prerequisites.
 7. **QA and select** the actual output under the approval mode with a
    hash-bound decision. Default needs short actual candidate/final sanity,
-   not a full craft checklist. For other models without native Draft, run
+   not a full craft checklist. For a required ordinary preview, run
    `register --stage final --final-resolution
    <delivery target> --ordinary-final-selection
    <row-name>=<registered-preview-operation>:<decisions/id.json>` for the selected
-   rows when preview is required and repeat review, registration,
-   QA and selection for the final. For 2.5, register a native promotion from
-   the selected draft instead; changed inputs start another native Draft.
-   Place each selected take in its variant
-   shot in Studio and record the selection. Rows that fail QA keep their
+   rows and repeat review, registration, QA and selection for the final.
+   The matrix cannot emit native promotions. For a verified promotion,
+   prepare and register each final separately using the selected native
+   Draft's `draft_task_id`. Changed inputs start another native Draft.
+   Place each selected take in its Studio variant shot and record the selection. Rows that fail QA keep their
    name; a retake is a new `--take t02`, not a new variant name.
    Ordinary finals freeze intent and selected lineage inside
    `extensions.execution_profile.ordinary_final`; the source digest, matching
@@ -336,7 +326,7 @@ full table is in [axis routing](references/axis-routing.md#project-paths).
 - **Count limits refuse, they do not trim.** When the count exceeds
   `max_variants`, propose fewer values or agree a revised count limit.
   Never silently drop rows.
-- **Every row is a normal generation.** Mode-appropriate review, frozen
+- **Apply generation gates to provider steps.** Mode-appropriate review, frozen
   prompts, request hashes, registry registration before submission and the
   approval mode apply to each provider step. Both modes use verified preview
   mechanics; exact legacy native Draft identities retain 480p and boolean
@@ -360,9 +350,10 @@ practitioner conventions this skill follows.
 
 - `variants/matrix.json` (approved) and the plan, cost and register outputs
   saved beside it as `plan.json`, `cost.json` and `register.json`.
-- Per variant: `scenes/variant-<kebab-name>/shot.md`, and in the same folder
-  `prompt_<asset>.md`, its review, request, registry entry, takes and QA
-  notes.
+- Each row that owns a provider step has `scenes/variant-<kebab-name>/shot.md`
+  with its prompt, review, request, takes and QA notes beside it. Keep the
+  registry entry in the project's `task_ids.json`. Reuse-only and delegated
+  rows retain the source or project pointers from the plan.
 - A short summary for the user: rows, names, estimated total or unknown,
   rows blocked and why, and the next action. Update `handoff.md` before any
   long wait.

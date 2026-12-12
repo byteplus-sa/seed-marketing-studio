@@ -445,7 +445,7 @@ class CommandLineTests(unittest.TestCase):
 
     def test_round_trip_writes_named_sidecars_with_matching_hashes(self):
         code, stdout, _ = self.run_cli(
-            "--language", "en", "ar", "zh", "--format", "both", "--offset-s", "2"
+            "--language", "en", "EN", "ar", "zh", "--format", "both", "--offset-s", "2"
         )
         self.assertEqual(code, 0)
         report = json.loads(stdout)
@@ -477,6 +477,49 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("exists", stderr)
         self.assertEqual(self.run_cli("--language", "en", "--overwrite")[0], 0)
+
+    def test_invalid_reading_limits_are_reported_without_writing_files(self):
+        for args in (
+            ("--max-cps", "nan"), ("--max-cps-for", "en=inf"),
+            ("--max-chars-for", "en=0"), ("--max-cps", "0"),
+            ("--min-gap-s", "-0.1"),
+        ):
+            with self.subTest(args=args):
+                code, _, _ = self.run_cli("--language", "en", *args)
+                self.assertEqual(code, 2)
+                self.assertFalse(self.out.exists())
+
+    def test_sidecar_symlink_is_refused_before_any_language_is_written(self):
+        self.out.mkdir()
+        destination = self.directory / "other.srt"
+        (self.out / "brand_hero_9x16_v01.ar.srt").symlink_to(destination)
+        for flags in ([], ["--overwrite"]):
+            with self.subTest(flags=flags):
+                code, _, stderr = self.run_cli("--language", "en", "ar", *flags)
+                self.assertEqual(code, 2)
+                self.assertIn("symlink", stderr)
+                self.assertFalse(destination.exists())
+                self.assertFalse((self.out / "brand_hero_9x16_v01.en.srt").exists())
+
+    def test_symlinked_output_directory_cannot_redirect_sidecars(self):
+        destination = self.directory / "elsewhere"
+        destination.mkdir()
+        self.out.symlink_to(destination, target_is_directory=True)
+        for folder in (self.out, self.out / "nested"):
+            with self.subTest(folder=folder):
+                code, _, stderr = self.run_cli("--language", "en", "--out-dir", str(folder))
+                self.assertEqual(code, 2)
+                self.assertIn("symlink", stderr)
+                self.assertEqual(list(destination.iterdir()), [])
+
+    def test_overwrite_checks_later_targets_before_replacing_a_sidecar(self):
+        self.out.mkdir()
+        first = self.out / "brand_hero_9x16_v01.en.srt"
+        first.write_text("previous captions", encoding="utf-8")
+        (self.out / "brand_hero_9x16_v01.ar.srt").mkdir()
+        code, _, _ = self.run_cli("--language", "en", "ar", "--overwrite")
+        self.assertEqual(code, 2)
+        self.assertEqual(first.read_text(encoding="utf-8"), "previous captions")
 
     def test_missing_language_fails_with_a_clear_message_and_writes_nothing(self):
         code, stdout, stderr = self.run_cli("--language", "fr")
@@ -606,6 +649,21 @@ class BurnInTests(unittest.TestCase):
 
     def written_files(self):
         return sorted(path for path in self.directory.rglob("*") if path.is_file())
+
+    def test_invalid_or_ambiguous_placement_is_rejected_before_rendering(self):
+        for value in (-0.1, 0.5, float("nan"), "duplicate"):
+            document = json.loads(json.dumps(PLATFORMS))
+            entry = document["placements"][0]
+            if value == "duplicate":
+                document["placements"].append(entry)
+            else:
+                entry["safe_zone"]["left"] = value
+            self.platforms.write_text(json.dumps(document), encoding="utf-8")
+            with self.subTest(value=value):
+                code, _, _ = self.run_cli("--size", "1080x1920", "--placement", entry["id"])
+                self.assertEqual(code, 2)
+                self.assertFalse(self.out.exists())
+                self.assertFalse(list(self.compositions.iterdir()))
 
     def test_published_placement_positions_cues_inside_the_safe_rect(self):
         code, stdout, _ = self.run_cli(
@@ -1012,6 +1070,18 @@ class BurnInTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("exists", stderr)
         self.assertEqual(self.run_cli(*arguments, "--overwrite")[0], 0)
+
+    def test_symlinked_composition_directory_prevents_sidecar_writes(self):
+        redirect = self.directory / "redirect"
+        redirect.symlink_to(self.compositions, target_is_directory=True)
+        code, _, stderr = self.run_cli(
+            "--size", "1080x1920", "--placement", "vertical-published",
+            "--composition-dir", str(redirect), "--overwrite",
+        )
+        self.assertEqual(code, 2)
+        self.assertIn("symlink", stderr)
+        self.assertFalse(self.out.exists())
+        self.assertEqual(list(self.compositions.iterdir()), [])
 
     def test_repository_platform_data_resolves_a_published_placement(self):
         layout = MODULE.resolve_layout(

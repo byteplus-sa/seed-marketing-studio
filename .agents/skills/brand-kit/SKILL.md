@@ -1,13 +1,6 @@
 ---
 name: brand-kit
-description: >-
-  Build, validate and pin a machine-readable brand kit (logos, palette,
-  typography, voice, copy rules, CTA style, imagery sentence, disclosure text)
-  from the brand's own website, user-supplied files or manual input, stored once
-  in the shared library and pinned by SHA-256 per campaign. Never invents a
-  value: unknowns stay null and listed. Use when a campaign needs brand
-  identity, a kit is created or updated, or a kit must be checked before use.
-  Does not generate media, write ad copy or approve rights.
+description: Build, validate or pin a reusable brand kit from authorized sources. Use for logos, colors, typography, voice and copy rules. Leave missing values unknown. No copywriting or rights approval.
 ---
 
 # Brand Kit
@@ -51,10 +44,9 @@ is the [brand-kit schema](../../contracts/schemas/brand-kit.schema.json).
 
 ## Workflow
 
-1. **Confirm authority and inputs.** Ask which brand, and whether the user is
-   authorized to use its identity (brand owner, agency of record, or an
-   explicit statement). Record that statement in `source.authorized_by`; never
-   infer it. Collect the brand's own URLs and any supplied files (guidelines
+1. **Confirm authority and inputs.** Record the user's explicit authorization
+   to use the brand in `source.authorized_by`. Ask only if the brand or authority
+   is unclear. Never infer rights from access to files. Collect the brand's own URLs and any supplied files (guidelines
    PDF, logo pack, font files, tone document).
 2. **Reuse first.** If `library/brands/<brand-id>/brand.json` exists, validate
    it and reuse it. Update only fields that changed; an update is a new draft
@@ -159,6 +151,8 @@ error once approved.
   document, then the site's CSS variables; note the conflict for approval.
 - **Unlicensed or unknown font**: keep the family name, leave `file` and
   `license` null, list them in `missing`, and let renders use a named
-  fallback the user approves.
+  fallback the user approves. Keep the kit in draft while a named font lacks
+  a license. Record the original license or an approved, licensed
+  replacement before approval.
 - **Brand not authorized**: stop building an identity kit; offer a
   de-identified style kit for an invented brand instead.

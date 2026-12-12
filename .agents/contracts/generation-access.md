@@ -1,13 +1,15 @@
 # Generation Access
 
-**Without usable `ark-mcp`, deliver prompts instead of starting generation.**
+**Use Ark MCP by default. Use a documented alternative when requested and usable.**
 Apply this contract before generation, production intake or Studio setup. It
 takes precedence over older skill recipes that permit MCP-to-CLI fallback.
 This is an agent instruction contract, not a new runtime mode or CLI flag.
 
 ## Connection And Intent
 
-Check the current agent's exposed tools with read-only tool discovery. A
+Resolve writing-only intent and saved prompt-only preferences first. For
+prompt handoff, skip connection checks. For execution, check the current
+agent's exposed tools with read-only tool discovery. A
 repository configuration, installed CLI, environment key or previous session
 does not prove that `ark-mcp` is connected. Usable means the relevant tool is
 exposed and its verified model, operation and required parameters can satisfy
@@ -52,8 +54,8 @@ clarify the intended scope before submission.
 ## Prompt Handoff
 
 Return paste-ready prompt text, ordered reference bindings and separate model parameters
-in chat. State briefly that generation was not run because usable MCP or
-generation consent is missing. Describe missing references as inputs the user
+in chat. For a generation request that cannot run, state the actual reason briefly.
+For a writing request, deliver the prompt without speculating about access. Describe missing references as inputs the user
 must supply, not acquired or approved assets. Mark unverified capabilities and
 required inputs honestly; do not present speculative settings as verified.
 

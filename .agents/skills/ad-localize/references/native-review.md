@@ -50,7 +50,7 @@ variant's record never covers another variant.
    card's `reviewer.status` to `signed_off`, `reviewer.decision_ref` to
    `decisions/native_review.json` and `reviewer.evidence` to the same quote.
    These reviewer fields do not return an approved card to draft.
-4. Run `gate --level <L> --stage final`.
+4. Run `market_card.py gate <market.json> --level <L> [--variant <key>] --stage final`.
 
 ## Example (invented market)
 

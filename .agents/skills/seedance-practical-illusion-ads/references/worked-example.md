@@ -154,7 +154,7 @@ clear product ending. Still images cannot prove the continuous geometry.
 All output and audio criteria remain untested.
 
 The hypothetical default/approve-for-me project requires actual inspection
-before agent selection. New Seedance 2.5 production uses `resolution: "480p"` and
+before agent selection. This example assumes an exact legacy native binding with `resolution: "480p"` and
 boolean `draft: true` in both review modes, promoting only selected native Drafts.
 Resolve source-count conflicts before generation without bypassing drafts or
 silently expanding scope. Paid-ad disclosure is the user's decision. This exercise

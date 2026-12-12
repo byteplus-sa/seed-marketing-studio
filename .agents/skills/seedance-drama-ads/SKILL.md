@@ -29,9 +29,6 @@ than counting lines, actions, turns or cuts.
 
 ## Scope and inputs
 
-Use this capability for original short stories around products, across genres
-and visual treatments. No particular conflict, performance intensity, narrative
-structure or soundtrack is required.
 Understated comedy built around an observing documentary camera has a
 different owner: deadpan ads. Real customer accounts belong to testimonial
 work. A sequence explaining product features without a story is a demo.
@@ -341,8 +338,9 @@ ordinary preview needs a hash-bound selection before a separately registered
 final with explicit ordinary-final lineage; it cannot use native task-ID promotion.
 Inspect actual finals again. Never silently switch model, transport or preview
 route, bypass required previews or expand generation scope. Surface source-count
-conflicts before generation. Production checks are caller-owned, as are
-rights and disclosure decisions. Return only the needed package or revision.
+conflicts before generation. The caller handles production checks, rights and the user's
+disclosure decision under the [ad handoff](../../contracts/ad-prompt-handoff.md).
+Return only the requested package or revision.
 Optional caller composition may use film-production for execution,
 scene-craft for deeper scene audits, seedance-prompt for model grammar,
 product-intake and brand-kit for sourced inputs, ad-variant-matrix for hero

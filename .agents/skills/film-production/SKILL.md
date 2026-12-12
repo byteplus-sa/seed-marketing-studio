@@ -1,6 +1,6 @@
 ---
 name: film-production
-description: Orchestrate an AI-assisted film, commercial, music video, or narrative production across brief, development, canon, storyboard, audio, shot generation, review, assembly, and delivery while maintaining one HyperFrames Studio project through every stage. Use when a request spans multiple scenes or modalities, asks to create or continue a film project, requires coordination between deterministic HTML-entrypoint graphics, Seedream, Seed Audio, Seedance, HyperFrames, or FFmpeg, or needs the next safe production step rather than a single prompt. Do not use for an isolated image, audio, video, or editing request that one specialist skill can complete independently.
+description: Orchestrate multi-scene or multi-modality projects through HyperFrames Studio. Use for production, resuming a stage or coordinating review and delivery. Route isolated requests to their specialist.
 ---
 
 # Film Production
@@ -46,9 +46,9 @@ specialist runs it, and which production defaults make the result better.
    review decisions. Manifests and the registry win over `handoff.md`. A new
    Studio project initializes review and approval from confirmed
    [workspace preferences](../../contracts/workspace-preferences.md), unless
-   the task specifies otherwise. Without applicable saved choices, use
-   `review_mode: default` and `approval_mode: approve_for_me` in `project.md`,
-   `studio_project.py init <project>`, then
+   the task specifies otherwise. For unresolved fields only, use
+   `review_mode: default` and `approval_mode: approve_for_me` in `project.md`.
+   For each new Studio project run `studio_project.py init <project>`, then
    `studio_project.py stage <project> start brief-development`.
 3. **Never hand-write Studio state** (`stages.json`, `provenance.json`,
    generated shot frames, render records) or a `showcase.json`. A

@@ -1,13 +1,6 @@
 ---
 name: static-ad-batch
-description: >-
-  Plan a grid of static ads as selling angle x layout x ratio, with exact copy
-  from supported product facts, brand-kit palette, type and logo, five starter
-  HTML templates (hero-product, problem-solution, comparison, social-proof,
-  offer) and ratios 1:1, 4:5, 9:16 and 16:9, rendered by the deterministic HTML
-  renderer with a contact sheet and per-file provenance. Use for batches of
-  static social or display ads. Do not use for video, single bespoke posters,
-  or copy that lacks supported facts or an approved brand kit.
+description: Plan and render batches of static social or display ads across angles, layouts and ratios using HTML templates, approved brand assets and supported facts. Excludes video and single posters.
 ---
 
 # Static Ad Batch
@@ -57,7 +50,9 @@ matching rules are in [layouts](references/layouts.md#brand-copy-rules).
 ## Procedure
 
 1. **Gather approved inputs.** Brand kit, facts, packshot, optional plate. A
-   draft kit or unreviewed facts go back to their owners first.
+   draft kit or unreviewed facts go back to their owners first. The planner
+   imports `.agents/scripts/marketing_claims.py` for the same qualifier,
+   evidence and freshness checks as product intake.
 2. **Write the angles.** For each angle pick claim references from the facts,
    a headline and a CTA. A headline is creative copy that must not assert
    anything beyond the referenced supported claims; review it like any claim.
@@ -79,7 +74,8 @@ matching rules are in [layouts](references/layouts.md#brand-copy-rules).
    without a license, banned words from the kit (and their simple plurals),
    malformed required lines or trademark marks, an applicable required line
    with no `{{legal}}` slot in the template, unknown layouts or ratios, paths
-   outside the root, and existing outputs (raise `version` or pass
+   outside the root, ambiguous facts, symlinked output targets and existing
+   outputs (raise `version` or pass
    `--overwrite` for a repair).
 5. **Render.** Run each printed command from the repository root. Each passes
    the exact copy as `--copy KEY=TEXT` and the headline face as

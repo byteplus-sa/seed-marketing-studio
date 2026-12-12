@@ -274,14 +274,19 @@ class CampaignLayerIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stale"):
             STATIC_BATCH.plan(self.spec(["f01"], "offer"), self.root, False, now=later)
 
+    def test_dropped_qualifiers_block_the_same_copy_in_both_steps(self) -> None:
+        card = json.loads(self.facts_path.read_text())
+        for qualifier in ("up to", "as low as", "from", "starting at", "may", "approximately"):
+            with self.subTest(qualifier=qualifier):
+                fact = card["facts"][0]
+                fact.update(quote=f"{qualifier} 10 uses", claim="10 uses")
+                self.facts_path.write_text(json.dumps(card))
+                usable, blocked = PRODUCT_FACTS.usable_claims(card, NOW, None)
+                self.assertNotIn("f01", [claim["fact_id"] for claim in usable])
+                self.assertEqual([claim["fact_id"] for claim in blocked], ["f01"])
+                with self.assertRaisesRegex(ValueError, "facts.claim_qualifier"):
+                    STATIC_BATCH.plan(self.spec(["f01"]), self.root, False, now=NOW)
 
-    def test_static_batch_and_product_facts_share_the_qualifier_list(self) -> None:
-        def labels_and_patterns(module: ModuleType) -> list[tuple[str, str]]:
-            return [(label, pattern.pattern) for label, pattern in module.QUALIFIERS]
-
-        self.assertEqual(
-            labels_and_patterns(STATIC_BATCH), labels_and_patterns(PRODUCT_FACTS)
-        )
 
 if __name__ == "__main__":
     unittest.main()

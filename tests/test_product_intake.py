@@ -283,6 +283,20 @@ class SupportedTests(ProductFactsTestCase):
     def test_only_supported_claims_are_printed_by_default(self) -> None:
         self.assertEqual(self.claims(), ["f01"])
 
+    def test_blank_copy_or_evidence_cannot_reach_supported_claims(self) -> None:
+        original = self.document()
+        for field in ("claim", "quote", "source_ref"):
+            with self.subTest(field=field):
+                document = {**original, "facts": [dict(fact) for fact in original["facts"]]}
+                fact = document["facts"][0]
+                if field == "source_ref":
+                    del fact["source_url"]
+                fact[field] = "  "
+                self.write(document)
+                code, result = run("supported", str(self.path))
+                self.assertNotEqual(code, 0)
+                self.assertFalse(result.get("claims"))
+
     def test_printed_claim_keeps_quote_conditions_and_source(self) -> None:
         _, result = run("supported", str(self.path))
         claim = result["claims"][0]
@@ -339,6 +353,24 @@ class SupportedTests(ProductFactsTestCase):
         self.with_fact(2, status="supported")
         code, result = run("supported", str(self.path))
         self.assertEqual(code, 1)
+        self.assertNotIn("claims", result)
+
+    def test_invalid_window_never_releases_claims_or_crashes(self) -> None:
+        for window in ("nan", "inf", "1e99"):
+            with self.subTest(window=window):
+                code, result = run("supported", str(self.path), "--max-age-hours", window)
+                self.assertEqual(code, 1)
+                self.assertNotIn("claims", result)
+
+    def test_malformed_kind_returns_schema_findings_instead_of_crashing(self) -> None:
+        self.with_fact(0, kind=[])
+        self.assertIn("facts.schema", self.rules())
+
+    def test_perishable_performance_needs_evidence_before_copy(self) -> None:
+        self.with_fact(1, status="perishable")
+        code, result = run("supported", str(self.path), "--max-age-hours", "24")
+        self.assertEqual(code, 1)
+        self.assertIn("facts.substantiation", {item["rule_id"] for item in result["findings"]})
         self.assertNotIn("claims", result)
 
     def test_non_positive_window_is_rejected(self) -> None:

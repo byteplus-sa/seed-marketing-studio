@@ -233,7 +233,8 @@ remaining decision. Explain what each interpretation would make the viewer feel.
 
 ## 5. Confirm and persist the right scope
 
-Record the independent policies in new project YAML:
+For a new project, apply task choices, then [workspace preferences](../../contracts/workspace-preferences.md).
+Use these YAML defaults only for unresolved fields. Preserve active briefs.
 
 ```yaml
 review_mode: default

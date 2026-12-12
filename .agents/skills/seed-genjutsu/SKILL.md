@@ -1,16 +1,6 @@
 ---
 name: seed-genjutsu
-description: >-
-  Orchestrator for transforming existing footage with Seedance: replace one
-  character, outfit, product, prop or location; rebuild cast and world around
-  source motion; restyle the same content; or add VFX, weather, relighting and
-  scoped dialogue edits. Also use for source-subject analysis and batch
-  variants. Supports analysis-only, prompt-only and explicitly authorized
-  production through review, registration, recovery and local persistence.
-  Character swaps, restyles and motion transfers include default-on Seedream
-  5.5 visual preparation.
-  Not for character-sheet creation, portrait management, template adaptation
-  or general new-shot prompts.
+description: Orchestrate existing-video object swaps, motion recasts, restyles and VFX edits. Use for subject analysis, prompts, batch variants or authorized production. Default to Seedream 5.5 visual preparation for character swaps, motion and restyle.
 ---
 
 # Seed Genjutsu

@@ -6,6 +6,9 @@ Exact prompt cells are exempt from cleanup. Preserve the frozen UTF-8 text
 byte for byte after XML entity decoding and reconstruction of original newlines.
 Do not normalize whitespace, rename references, shorten, or insert labels
 inside exact prompts. Keep any reference legend outside the code block.
+If the snapshot contains private paths, secrets or other restricted content,
+withhold it and flag the conflict privately. Never expose it to satisfy an
+exact-prompt requirement.
 If a reader-facing excerpt is requested, label it `Generation prompt excerpt`,
 never `Exact prompt`, and preserve the original snapshot separately.
 

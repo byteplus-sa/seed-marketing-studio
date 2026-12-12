@@ -1,16 +1,6 @@
 ---
 name: ad-performance-loop
-description: >-
-  Import a user-exported ad-platform results CSV, join rows to ad variant names,
-  compute hook rate (3-second views per impression), CTR, conversion rate and
-  CPA, rank variants by the user's chosen KPI within that account, flag
-  creative fatigue when frequency rises while CTR or hook rate falls, and draft
-  the next variant matrix that keeps the winner and tests one new axis. Handles
-  configurable column mapping, missing columns, zero impressions, currency
-  symbols, thousands separators and unknown ad names, which are reported
-  rather than dropped. Use after a variant test has run and the user supplies
-  an export. No platform API access, no external benchmarks, no media
-  generation.
+description: Rank variants by hook rate, CTR, CVR or CPA from an exported ad results CSV. Flag fatigue and draft a one-axis follow-up test. Use after a campaign runs. No platform login or generation.
 ---
 
 # Ad Performance Loop
@@ -25,7 +15,7 @@ this skill joins on and turns the drafted next matrix into rows.
 range.** No hook rate, CTR or CPA is "good" or "bad" by an outside number here;
 vendor benchmarks disagree and none is official.
 
-##  Inputs
+## Inputs
 
 | Input | Required | Notes |
 | --- | --- | --- |
@@ -33,15 +23,15 @@ vendor benchmarks disagree and none is official.
 | Column mapping (`map.json`) | yes | Maps fields to the export's own header names; see [column mapping](references/column-mapping.md) |
 | Variant plan (`plan.json` from `variant_matrix.py plan`) | for joins and the next matrix | Supplies variant names and their axis values |
 | The matrix that produced the variants | for `next-matrix` | Campaign, concept and `max_variants` carry over; legacy budgets do not |
-| KPI | yes | `hook_rate`, `ctr`, `cvr` or `cpa`; ask when the user has not chosen |
+| KPI | for `rank` or `next-matrix` | `hook_rate`, `ctr`, `cvr` or `cpa` |
 
-Ask which KPI matters when the user has not said. Suggest `cpa` for a
+Ask about the KPI only when ranking or drafting a next round. Suggest `cpa` for a
 conversion goal, `ctr` for traffic, and `hook_rate` for testing openings, but
 let the user decide.
 
 Each ranked KPI requires paired numerator and denominator values for every included row. Reports give the number of covered rows per KPI. Missing values withhold the rate; observed zeros are retained. Fatigue requires a comparable rate in both windows.
 
-##  Procedure
+## Procedure
 
 ```mermaid
 flowchart LR
@@ -105,7 +95,7 @@ run with `uv run python`. Every command prints JSON with `ok`.
 5. **Hand off.** Bind the draft's hero to the approved winning take (shot,
    take, SHA-256, decision), then plan and cost it with `ad-variant-matrix`.
 
-##  Reading the results honestly
+## Reading the results honestly
 
 Read [interpretation](references/interpretation.md) before presenting a
 ranking. In short:
@@ -122,7 +112,7 @@ ranking. In short:
   significance test. Suggest letting a close race run longer instead.
 - A fatigue flag is a prompt to refresh creatives, not proof of fatigue.
 
-##  Boundaries
+## Boundaries
 
 - No platform API, login or scraping; the user exports the file.
 - No invented data: missing values stay missing and are reported.

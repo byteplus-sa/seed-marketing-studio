@@ -250,4 +250,4 @@ Strict or explicitly requested detailed review checks:
 - Prompt length within the 4,000-character limit
 
 Run applicable preflight after writing the prompt snapshot file but before the
-caller submits `seedream_generate_image` through `ark_job_submit`.
+caller submits `seedream_generate_image` via the [selected transport](generation-and-persistence.md#downloading-artifacts).

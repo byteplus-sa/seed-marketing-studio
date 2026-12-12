@@ -130,8 +130,8 @@ Preserve the requested palette; do not impose a grade.
 
 Choose generation segments from natural actions, supported duration and edit
 needs. Prompt timestamps are approximate. Reserve usable entry/exit handles
-and a readable product ending. Do not force three ten-second clips, twelve
-cuts, a 480p draft or a thirty-second master onto every request.
+and a readable product ending. Let the brief determine source count and
+editorial rhythm. The caller applies the verified preview requirements.
 
 ## 4. Make transitions executable
 
@@ -190,12 +190,9 @@ notes. For a treatment or multi-shot ad, return:
    camera/cuts and applicable audio direction.
 5. Separate edit/sound handoff and observable acceptance criteria.
 
-Keep runtime, ratio, resolution and generation flags in a separate request
-intent, not in the model prose. The caller resolves live-supported fields.
-Prompts describe only generated content; the edit handoff describes exact
-closing graphics and sound additions. Do not paste unresolved placeholders
-into a generation-ready prompt. A prompt-only draft does not need asset locks
-or submission records before it can be useful.
+Use the [ad handoff](../../contracts/ad-prompt-handoff.md) to separate
+request settings from the prompt. Keep unresolved bindings outside the prompt
+and put exact closing graphics and sound additions in the edit handoff.
 
 ## Review and composition boundary
 

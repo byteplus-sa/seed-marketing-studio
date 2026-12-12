@@ -1,7 +1,7 @@
 # Quality Bar
 
-Learned by putting a first build next to a strong reference aura edit reel.
-The first build was judged ugly; these are the differences that mattered.
+Use these contrasts for an aura-style edit when the reference calls for it.
+Keep the selected reference and brief authoritative for other treatments.
 
 | Reference aura edit | Cheap-looking build |
 | --- | --- |
@@ -27,14 +27,14 @@ The first build was judged ugly; these are the differences that mattered.
   the generated takes in their original colours; no grade by default.
 - A meme caption uses the platform-native style (white rounded box, black
   sans, sentence case), not outlined impact type.
-- Draft at 480p, review the edit, then promote only the shots that made the
-  cut to the delivery resolution. Re-check each promoted shot, because the
-  final render is a new picture, not an upscale of the draft.
+- Follow the [execution profile](../../../contracts/seedance-execution-profiles.md)
+  for previews. Review the edit before selecting shots for the final. Only
+  verified native Drafts can be promoted. Re-inspect every final shot.
 
 ## Generated-shot lessons
 
-Observed in a follow-up live build (2026-10-16); generic rules for
-`fresh_generation` shots.
+Treat these observations from 2026-10-16 as prompts for checks on
+`fresh_generation` shots. Verify the actual binding before execution.
 
 - **Physical outcomes need frame locks.** When a shot must end in a specific
   state (who wins, what lands where), lock it with a first and last frame pair

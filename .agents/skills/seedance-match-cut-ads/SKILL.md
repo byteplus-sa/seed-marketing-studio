@@ -23,11 +23,8 @@ Resolve the correspondence-specific items from the brief and existing locks:
 - Audio route, authorized master or cue evidence, and synchronization needs.
 - Whether this is exploration, a full prompt package or a narrow repair.
 
-Brief ledger, supported proposition and exact copy, runtime, aspect, fps,
-placement, reveal deadline and finishing hold, native generation count,
-allowed native cuts, source durations and handles, review and approval modes,
-and the returned-package boundary follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+Use the [ad prompt handoff](../../contracts/ad-prompt-handoff.md) for the
+brief, claims, source limits, sound, placement and returned package.
 
 Ask when the distinction between a cut and a morph affects the requested
 result. Without selected references, return a provisional identity-free
@@ -80,9 +77,7 @@ Distinguish a visual metaphor from a factual demonstration. A substance
 turning into a product can imply ingredients; damage vanishing can imply
 repair efficacy; an object becoming lighter can imply a performance claim.
 Label fantasy clearly where needed and avoid unsupported implications.
-Keep factual spoken and visible claims tied to selected evidence. Claim
-support and evidence rules follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+Tie factual spoken and visible claims to selected evidence.
 
 Set the reveal deadline and readable final hold. Reserve copy, CTA, logo,
 price, captions, charts and exact UI for deterministic post, not generated
@@ -135,8 +130,6 @@ Record source ID, planned duration, internal shots, selected reference roles,
 usable source spans and each endpoint's entry/exit handles. Count handles
 inside generated duration. Do not silently add paid seconds or separate
 generations because independent endpoint control would be easier.
-Source count, duration, handles and draft rules follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 Prompt timing is approximate. Frame-exact hard cuts, alignment, crop,
 permitted retiming and final sound cue placement belong to the editor.
@@ -175,10 +168,8 @@ targets rather than assertions of exact output.
 Keep exact graphics in post. State audio ownership explicitly: native event
 sound, silence or an authorized post master. With post-owned audio, express
 `generate_audio: false` only when supported; any returned native track is
-muted/discarded by the editor unless separately selected. Measured music
+muted or discarded only with explicit scope. Measured music
 cues may guide the cut; absent audio supports only proposed timing.
-Audio ownership, deterministic graphics and placement rules follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
 
 ## 6. Return the format-specific handoff
 
@@ -221,15 +212,9 @@ generation count; no automatic extra attempts to force a match.
 Do not claim frame-exact placement or acceptable product identity from the
 prompt, a contact sheet or provider success.
 
-Current `review_mode` and `approval_mode` govern downstream review and
-selection. Prompt-only work generates nothing and adds no approval gates.
-Every new retained native 2.5 generation requires `resolution: "480p"` and
-boolean `draft: true` in both review modes. Promote only selected native
-Drafts. Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope. Rights, supported claims, generation scope and
-paid-ad disclosure remain separate. Review/approval defaults and request
-handoff follow the shared
-[ad prompt handoff](../../contracts/ad-prompt-handoff.md) contract.
+The caller applies the [ad handoff](../../contracts/ad-prompt-handoff.md#preview-and-final-selection)
+for review, approval and verified previews. Exact legacy native bindings require
+`resolution: "480p"` and boolean `draft: true` in both review modes.
 
 Optional prose hints for the caller: `seedance-kinetic-ads` covers a broader
 fast-cut sequence; `seed-genjutsu` (object-swap) covers a kept source with one

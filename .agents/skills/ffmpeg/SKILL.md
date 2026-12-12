@@ -1,11 +1,12 @@
 ---
 name: ffmpeg
-description: Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for Remotion. Triggers include converting GIF to MP4, resizing video, extracting audio, compressing files, or any media transformation task.
+description: Use FFmpeg for clip inspection, conversion, resizing, compression, trimming, audio extraction or Remotion preparation. Use the transition and comparison skills for multi-clip layouts.
 ---
 
 # FFmpeg for Video Production
 
-FFmpeg is the essential tool for video/audio processing. This skill covers single-clip operations and format conversion for video projects (Seedance/Seedream assembly and Remotion alike).
+Probe the source once. Choose only the requested operation, write to a fresh
+output and verify streams, timing and playback before delivery.
 
 **Workspace audio overlay:** native generated audio is sufficient unchanged.
 These are explicit editing capabilities, not required finishing steps. Apply
@@ -116,17 +117,17 @@ ffmpeg -i input.mp4 -filter:v "setpts=0.5*PTS" -an output.mp4
 
 ### Concatenate Videos
 
+Use the concat demuxer only for matching streams, codecs and time bases.
+Normalize incompatible inputs separately with approval. Re-encoding the
+joined stream cannot repair incompatible inputs. Keep the default path
+checks and list only trusted, relative filenames in a fresh folder.
+
 ```bash
-# Create file list
-echo "file 'clip1.mp4'" > list.txt
-echo "file 'clip2.mp4'" >> list.txt
-echo "file 'clip3.mp4'" >> list.txt
+printf "%s\n" "file 'clip1.mp4'" "file 'clip2.mp4'" "file 'clip3.mp4'" > list.txt
+ffmpeg -n -f concat -i list.txt -c copy output.mp4
 
-# Concatenate (same codec/resolution)
-ffmpeg -f concat -safe 0 -i list.txt -c copy output.mp4
-
-# Concatenate with re-encoding (different sources)
-ffmpeg -f concat -safe 0 -i list.txt -c:v libx264 -c:a aac output.mp4
+# Alternative when conversion of both streams was requested
+ffmpeg -n -f concat -i list.txt -c:v libx264 -c:a aac converted.mp4
 ```
 
 ### Crossfade assembly — A/V sync pitfall
@@ -218,8 +219,8 @@ important segments:
 # First eight seconds
 ffmpeg -v info -t 8 -i input.mp4 -vn -af volumedetect -f null -
 
-# Final five seconds
-ffmpeg -v info -ss 10 -i input.mp4 -t 5 -vn -af volumedetect -f null -
+# Final five seconds of a seekable file with known duration
+ffmpeg -v info -sseof -5 -i input.mp4 -t 5 -vn -af volumedetect -f null -
 ```
 
 Volume measurements can confirm a requested energy change, but they cannot
@@ -241,86 +242,7 @@ ffmpeg -i master-4k.mp4 \
 
 ## Remotion-Specific Patterns
 
-### Video Speed Adjustment for Remotion
-
-**When to use FFmpeg vs Remotion `playbackRate`:**
-
-| Scenario | Use FFmpeg | Use Remotion |
-|----------|------------|--------------|
-| Constant speed (1.5x, 2x) | Either works | ✅ Simpler |
-| Extreme speeds (>4x or <0.25x) | ✅ More reliable | May have issues |
-| Variable speed (accelerate over time) | ✅ Pre-process | Complex workaround needed |
-| Need perfect audio sync | ✅ Guaranteed | Usually fine |
-| Demo needs to fit voiceover timing | ✅ Pre-calculate | Runtime adjustment |
-
-**Remotion limitation:** `playbackRate` must be constant. Dynamic interpolation like `playbackRate={interpolate(frame, [0, 100], [1, 5])}` won't work correctly because Remotion evaluates frames independently.
-
-```bash
-# Speed up demo to fit a scene (e.g., 60s demo into 20s = 3x speed)
-ffmpeg -i demo-raw.mp4 \
-  -filter_complex "[0:v]setpts=0.333*PTS[v];[0:a]atempo=3.0[a]" \
-  -map "[v]" -map "[a]" \
-  public/demos/demo-fast.mp4
-
-# Slow motion for emphasis (0.5x speed)
-ffmpeg -i action.mp4 \
-  -filter_complex "[0:v]setpts=2.0*PTS[v];[0:a]atempo=0.5[a]" \
-  -map "[v]" -map "[a]" \
-  public/demos/action-slow.mp4
-
-# Speed up without audio (common for screen recordings)
-ffmpeg -i demo.mp4 -filter:v "setpts=0.5*PTS" -an public/demos/demo-2x.mp4
-
-# Timelapse effect (10x speed, drop audio)
-ffmpeg -i long-demo.mp4 -filter:v "setpts=0.1*PTS" -an public/demos/timelapse.mp4
-```
-
-**Calculate speed factor:**
-- To fit X seconds of video into Y seconds of scene: `speed = X / Y`
-- setpts multiplier = `1 / speed` (e.g., 3x speed = setpts=0.333*PTS)
-- atempo value = `speed` (e.g., 3x speed = atempo=3.0)
-
-**Extreme speed (>2x audio):** Chain atempo filters (each limited to 0.5-2.0 range):
-```bash
-# 4x speed audio
--filter_complex "[0:a]atempo=2.0,atempo=2.0[a]"
-
-# 8x speed audio
--filter_complex "[0:a]atempo=2.0,atempo=2.0,atempo=2.0[a]"
-```
-
-### Prepare Demo Recording for Remotion
-
-```bash
-# Standard 1080p, 30fps, Remotion-ready
-ffmpeg -i raw-recording.mp4 \
-  -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30" \
-  -c:v libx264 -crf 18 -preset slow \
-  -c:a aac -b:a 192k \
-  -movflags faststart \
-  public/demos/demo.mp4
-```
-
-### Screen Recording to Remotion Asset
-
-```bash
-# From iPhone/iPad recording (usually 60fps, variable resolution)
-ffmpeg -i iphone-recording.mov \
-  -vf "scale=1920:-2,fps=30" \
-  -c:v libx264 -crf 20 \
-  -an \
-  public/demos/mobile-demo.mp4
-```
-
-### Batch Convert GIFs
-
-```bash
-for f in assets/*.gif; do
-  ffmpeg -i "$f" -movflags faststart -pix_fmt yuv420p \
-    -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
-    "public/demos/$(basename "$f" .gif).mp4"
-done
-```
+For source assets, see [Remotion preparation](references/remotion-preparation.md).
 
 ## Common Issues
 
@@ -347,153 +269,7 @@ Increase CRF (23→28) or reduce resolution
 
 ## Platform-Specific Output Optimization
 
-Use these optional exports only for a requested delivery conversion. A rendered
-master does not need an FFmpeg pass merely to finalize.
-
-### Workflow Integration
-
-```
-Remotion render (master)     FFmpeg optimization      Platform upload
-       ↓                            ↓                       ↓
-   out/video.mp4  ────────→  out/video-youtube.mp4  ───→  YouTube
-                  ────────→  out/video-twitter.mp4  ───→  Twitter/X
-                  ────────→  out/video-linkedin.mp4 ───→  LinkedIn
-                  ────────→  out/video-web.mp4      ───→  Website embed
-```
-
-### YouTube (Recommended Settings)
-
-YouTube re-encodes everything, so upload high quality:
-
-```bash
-# YouTube optimized (1080p)
-ffmpeg -i out/video.mp4 \
-  -c:v libx264 -preset slow -crf 18 \
-  -profile:v high -level 4.0 \
-  -bf 2 -g 30 \
-  -c:a aac -b:a 192k -ar 48000 \
-  -movflags +faststart \
-  out/video-youtube.mp4
-
-# YouTube Shorts (vertical 1080x1920)
-ffmpeg -i out/video.mp4 \
-  -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2" \
-  -c:v libx264 -crf 18 -c:a aac -b:a 192k \
-  out/video-shorts.mp4
-```
-
-### Twitter/X
-
-Twitter has strict limits: max 140s, 512MB, 1920x1200:
-
-```bash
-# Twitter optimized (under 15MB target for fast upload)
-ffmpeg -i out/video.mp4 \
-  -c:v libx264 -preset medium -crf 24 \
-  -profile:v main -level 3.1 \
-  -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease" \
-  -c:a aac -b:a 128k -ar 44100 \
-  -movflags +faststart \
-  -fs 15M \
-  out/video-twitter.mp4
-
-# Check file size and duration
-ffprobe -v error -show_entries format=duration,size -of csv=p=0 out/video-twitter.mp4
-```
-
-### LinkedIn
-
-LinkedIn prefers MP4 with AAC audio, max 10 minutes:
-
-```bash
-# LinkedIn optimized
-ffmpeg -i out/video.mp4 \
-  -c:v libx264 -preset medium -crf 22 \
-  -profile:v main \
-  -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease" \
-  -c:a aac -b:a 192k -ar 48000 \
-  -movflags +faststart \
-  out/video-linkedin.mp4
-```
-
-### Website/Embed (Optimized for Fast Loading)
-
-```bash
-# Web-optimized MP4 (small file, progressive loading)
-ffmpeg -i out/video.mp4 \
-  -c:v libx264 -preset medium -crf 26 \
-  -profile:v baseline -level 3.0 \
-  -vf "scale=1280:720" \
-  -c:a aac -b:a 128k \
-  -movflags +faststart \
-  out/video-web.mp4
-
-# WebM alternative (better compression, wider browser support)
-ffmpeg -i out/video.mp4 \
-  -c:v libvpx-vp9 -crf 30 -b:v 0 \
-  -vf "scale=1280:720" \
-  -c:a libopus -b:a 128k \
-  -deadline good \
-  out/video-web.webm
-```
-
-### GIF (for Previews/Thumbnails)
-
-```bash
-# High-quality GIF (first 5 seconds)
-ffmpeg -i out/video.mp4 -t 5 \
-  -vf "fps=15,scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" \
-  out/preview.gif
-
-# Smaller file GIF
-ffmpeg -i out/video.mp4 -t 3 \
-  -vf "fps=10,scale=320:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" \
-  out/preview-small.gif
-```
-
-### Platform Requirements Quick Reference
-
-| Platform | Max Resolution | Max Size | Max Duration | Audio |
-|----------|---------------|----------|--------------|-------|
-| YouTube | 8K | 256GB | 12 hours | AAC 48kHz |
-| Twitter/X | 1920x1200 | 512MB | 140s | AAC 44.1kHz |
-| LinkedIn | 4096x2304 | 5GB | 10 min | AAC 48kHz |
-| Instagram Feed | 1080x1350 | 4GB | 60s | AAC 48kHz |
-| Instagram Reels | 1080x1920 | 4GB | 90s | AAC 48kHz |
-| TikTok | 1080x1920 | 287MB | 10 min | AAC |
-
-### Batch Export for All Platforms
-
-```bash
-#!/bin/bash
-# save as: export-all-platforms.sh
-INPUT="out/video.mp4"
-
-# YouTube (high quality)
-ffmpeg -i "$INPUT" -c:v libx264 -preset slow -crf 18 \
-  -c:a aac -b:a 192k -movflags +faststart \
-  out/video-youtube.mp4
-
-# Twitter (compressed)
-ffmpeg -i "$INPUT" -c:v libx264 -crf 24 \
-  -vf "scale='min(1280,iw)':'-2'" \
-  -c:a aac -b:a 128k -movflags +faststart \
-  out/video-twitter.mp4
-
-# LinkedIn
-ffmpeg -i "$INPUT" -c:v libx264 -crf 22 \
-  -c:a aac -b:a 192k -movflags +faststart \
-  out/video-linkedin.mp4
-
-# Web embed (small)
-ffmpeg -i "$INPUT" -c:v libx264 -crf 26 \
-  -vf "scale=1280:720" \
-  -c:a aac -b:a 128k -movflags +faststart \
-  out/video-web.mp4
-
-echo "Exported:"
-ls -lh out/video-*.mp4
-```
+For a requested conversion, choose only the [target export](references/platform-exports.md). Publishing requires separate authorization.
 
 ## Error Handling
 
@@ -519,17 +295,3 @@ ffmpeg -v error -i input.mp4 -f null - 2>&1 | head -20
 | "height not divisible by 2" | Odd dimensions | Add scale filter with trunc |
 | "encoder not found" | Missing codec | Install FFmpeg with full codecs |
 | Output 0 bytes | Silent failure | Check full ffmpeg output for errors |
-
----
-
-## Feedback & Contributions
-
-If this skill is missing information or could be improved:
-
-- **Missing a command?** Describe what you needed
-- **Found an error?** Let me know what's wrong
-- **Want to contribute?** I can help you:
-  1. Update this skill with improvements
-  2. Create a PR to github.com/digitalsamba/claude-code-video-toolkit
-
-Just say "improve this skill" and I'll guide you through updating `.agents/skills/ffmpeg/SKILL.md`.

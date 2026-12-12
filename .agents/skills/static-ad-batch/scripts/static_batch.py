@@ -12,9 +12,15 @@ import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from functools import cache
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import marketing_claims as claims_policy
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = SKILL_ROOT / "assets" / "templates"
@@ -69,7 +75,6 @@ REQUIRED_LINE_CONDITIONS: dict[str, tuple[str, ...]] = {
     "testimonial shown": ("social-proof",),
 }
 WHITESPACE = re.compile(r"\s+")
-CLOCK_SKEW = timedelta(minutes=5)
 
 
 def sha256(path: Path) -> str:
@@ -290,96 +295,95 @@ def load_facts(root: Path, spec: dict[str, Any]) -> dict[str, Any]:
     return {"path": path, "sha256": sha256(path), "facts": facts}
 
 
-def parse_time(value: Any) -> datetime | None:
-    if not isinstance(value, str):
-        return None
-    try:
-        parsed = datetime.fromisoformat(value)
-    except ValueError:
-        return None
-    return parsed if parsed.tzinfo else None
-
-
 @dataclass(frozen=True)
 class Freshness:
     now: datetime
     max_age_hours: float
 
 
-def check_fresh(fact: dict[str, Any], reference: str, freshness: Freshness) -> None:
-    retrieved = parse_time(fact.get("retrieved_at"))
+@cache
+def fact_validator() -> Draft202012Validator:
+    path = REPOSITORY_ROOT / ".agents/contracts/schemas/product-facts.schema.json"
+    schema = load_json(path, "Product facts schema")
+    item = schema["properties"]["facts"]["items"]
+    return Draft202012Validator(
+        {**item, "$defs": schema["$defs"]}, format_checker=FormatChecker()
+    )
+
+
+def check_fact(fact: dict[str, Any], reference: str, freshness: Freshness) -> None:
+    for error in fact_validator().iter_errors(fact):
+        field = ".".join(map(str, error.path)) or "fact"
+        raise ValueError(f"Claim {reference!r} has invalid {field}: {error.message}")
+    if not fact.get("source_url") and not fact.get("source_ref"):
+        raise ValueError(f"Claim {reference!r} needs a source_url or source_ref")
+    retrieved = claims_policy.parse_time(fact.get("retrieved_at"))
     if retrieved is None:
-        raise ValueError(
-            f"Perishable claim {reference!r} needs a retrieved_at time with a UTC offset"
-        )
-    if retrieved > freshness.now + CLOCK_SKEW:
-        raise ValueError(f"Perishable claim {reference!r} has a retrieved_at in the future")
-    if freshness.now - retrieved > timedelta(hours=freshness.max_age_hours):
+        raise ValueError(f"Claim {reference!r} needs a retrieved_at time with a UTC offset")
+    if retrieved > freshness.now + claims_policy.CLOCK_SKEW:
+        raise ValueError(f"Claim {reference!r} has a retrieved_at in the future")
+    if (
+        fact["status"] == "perishable"
+        and freshness.now - retrieved > timedelta(hours=freshness.max_age_hours)
+    ):
         raise ValueError(
             f"Perishable claim {reference!r} is stale: retrieved {fact.get('retrieved_at')}, "
             f"older than {freshness.max_age_hours:g} hours; re-verify it and update facts.json"
         )
 
 
-QUALIFIERS = (
-    ("up to", re.compile(r"\bup to\b", re.IGNORECASE)),
-    ("as low as", re.compile(r"\bas low as\b", re.IGNORECASE)),
-    ("from", re.compile(r"\bfrom\s+[^\w\s]?\d", re.IGNORECASE)),
-    ("starting at", re.compile(r"\bstarting at\b", re.IGNORECASE)),
-    ("may", re.compile(r"\bmay\b", re.IGNORECASE)),
-    ("approximately", re.compile(r"\bapproximately\b", re.IGNORECASE)),
-)
-
-
-def check_qualifiers(fact: dict[str, Any], reference: str) -> None:
-    claim = fact.get("claim")
-    quote = fact.get("quote")
-    if not isinstance(claim, str) or not isinstance(quote, str):
-        return
-    for label, pattern in QUALIFIERS:
-        if pattern.search(quote) and not pattern.search(claim):
-            raise ValueError(
-                f"Claim {reference!r} drops {label!r} from its quote; "
-                "keep the qualifier in the claim (facts.claim_qualifier)"
-            )
-
-
 def resolve_claim(
     reference: Any,
     facts: list[dict[str, Any]],
-    freshness: Freshness | None = None,
+    freshness: Freshness,
+    *,
+    allow_perishable: bool = False,
 ) -> dict[str, Any]:
     if not isinstance(reference, str) or not reference.strip():
         raise ValueError("Claim references must be non-empty strings")
-    for fact in facts:
-        if reference in (fact.get("fact_id"), fact.get("claim")):
-            status = fact.get("status")
-            if status == "perishable" and freshness is not None:
-                check_fresh(fact, reference, freshness)
-            elif status != "supported":
-                exception = ", plus fresh perishable offers" if freshness else ""
-                raise ValueError(
-                    f"Claim {reference!r} has status {status!r}; "
-                    f"only supported claims may appear in an ad{exception}"
-                )
-            check_qualifiers(fact, reference)
-            return {
-                "ref": reference,
-                "claim": require_text(fact.get("claim"), f"Claim {reference!r}"),
-                "status": status,
-                "source_url": fact.get("source_url"),
-                "retrieved_at": fact.get("retrieved_at"),
-            }
-    raise ValueError(f"Claim {reference!r} is not in the product facts")
+    matches = [fact for fact in facts if reference in (fact.get("fact_id"), fact.get("claim"))]
+    if not matches:
+        raise ValueError(f"Claim {reference!r} is not in the product facts")
+    if len(matches) > 1:
+        raise ValueError(f"Claim {reference!r} is ambiguous; use a unique fact ID")
+    fact = matches[0]
+    check_fact(fact, reference, freshness)
+    status = fact.get("status")
+    if status != "supported" and not (allow_perishable and status == "perishable"):
+        exception = ", plus fresh perishable offers" if allow_perishable else ""
+        raise ValueError(
+            f"Claim {reference!r} has status {status!r}; "
+            f"only supported claims may appear in an ad{exception}"
+        )
+    if fact.get("kind") in claims_policy.PERISHABLE_KINDS and status != "perishable":
+        raise ValueError(f"Claim {reference!r} must be marked perishable")
+    if claims_policy.needs_evidence(fact):
+        raise ValueError(f"Claim {reference!r} needs a substantiation reference")
+    dropped = claims_policy.dropped_qualifiers(fact)
+    if dropped:
+        raise ValueError(
+            f"Claim {reference!r} drops {dropped[0]!r} from its quote; "
+            "keep the qualifier in the claim (facts.claim_qualifier)"
+        )
+    return {
+        "ref": reference,
+        "claim": require_text(fact.get("claim"), f"Claim {reference!r}"),
+        "status": status,
+        "source_url": fact.get("source_url"),
+        "retrieved_at": fact.get("retrieved_at"),
+        **{key: fact[key] for key in ("source_ref", "conditions", "substantiation") if key in fact},
+    }
 
 
-def resolve_claims(angle: dict[str, Any], facts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def resolve_claims(
+    angle: dict[str, Any], facts: list[dict[str, Any]], freshness: Freshness
+) -> list[dict[str, Any]]:
     references = angle.get("claims")
     if not isinstance(references, list) or not 1 <= len(references) <= MAX_CLAIMS:
         raise ValueError(
             f"Angle {angle['id']!r} needs 1-{MAX_CLAIMS} claim references for this layout"
         )
-    return [resolve_claim(reference, facts) for reference in references]
+    return [resolve_claim(reference, facts, freshness) for reference in references]
 
 
 def numbered_keys(copy: Mapping[str, str], prefix: str, suffix: str = "") -> list[str]:
@@ -431,7 +435,7 @@ def layout_content(
     }
     claims: list[dict[str, Any]] = []
     if layout in ("hero-product", "problem-solution"):
-        claims = resolve_claims(angle, facts)
+        claims = resolve_claims(angle, facts, freshness)
         copy.update({f"claim_{i}": c["claim"] for i, c in enumerate(claims, 1)})
         if layout == "problem-solution":
             copy["problem"] = require_text(angle.get("problem"), f"{label} problem")
@@ -450,18 +454,18 @@ def layout_content(
             if not isinstance(row, dict):
                 raise TypeError(f"{label} comparison row {index} must be an object")
             attribute = require_text(row.get("attribute"), f"{label} row {index} attribute")
-            ours = resolve_claim(row.get("ours"), facts)
-            alternative = resolve_claim(row.get("alternative"), facts)
+            ours = resolve_claim(row.get("ours"), facts, freshness)
+            alternative = resolve_claim(row.get("alternative"), facts, freshness)
             claims.extend([ours, alternative])
             copy[f"row_{index}_attribute"] = attribute
             copy[f"row_{index}_ours"] = ours["claim"]
             copy[f"row_{index}_alternative"] = alternative["claim"]
     elif layout == "social-proof":
-        proof = resolve_claim(angle.get("proof"), facts)
+        proof = resolve_claim(angle.get("proof"), facts, freshness)
         claims.append(proof)
         copy["proof"] = proof["claim"]
     elif layout == "offer":
-        offer = resolve_claim(angle.get("offer"), facts, freshness)
+        offer = resolve_claim(angle.get("offer"), facts, freshness, allow_perishable=True)
         claims.append(offer)
         copy["offer"] = offer["claim"]
         terms = angle.get("terms")
@@ -810,8 +814,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     if not isinstance(output, str) or not output.strip():
         raise ValueError("Spec output_dir is required")
     window = spec.setdefault("perishable_max_age_hours", DEFAULT_PERISHABLE_MAX_AGE_HOURS)
-    if not isinstance(window, (int, float)) or isinstance(window, bool) or not window > 0:
-        raise ValueError("Spec perishable_max_age_hours must be a number greater than zero")
+    if not claims_policy.valid_window(window):
+        raise ValueError("Spec perishable_max_age_hours must be positive and fit a finite duration")
     return spec
 
 
@@ -860,7 +864,11 @@ def plan(
     writes = {output_dir / css_name: css}
     for item in [*jobs, *pages]:
         writes[root / item["html"]] = item.pop("document")
-    existing = [path for path in [*writes, manifest_path] if path.exists()]
+    targets = [*writes, manifest_path]
+    for path in targets:
+        if path.is_symlink():
+            raise ValueError(f"Refusing to write a symlink: {display_path(path)}")
+    existing = [path for path in targets if path.exists()]
     if existing and not overwrite:
         raise ValueError(
             "Refusing to overwrite existing files; raise the spec version or pass "

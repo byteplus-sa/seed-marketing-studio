@@ -27,17 +27,22 @@ submission, recover the same task instead of resubmitting. See
 
 ## Setup And Updates
 
-Run **`/setup`** (or "run setup") for a short interview about prompt-only versus
-agent assistance, speed versus quality, verified model alternatives, independent
-review/approval preferences, prompt detail, language and creative style.
-Save workspace-wide defaults or overrides for a named production after confirming
-the summary. Preferences live in ignored `.agents/local/` files and are read in
-future sessions. "Use agent mode for this task" leaves a saved prompt-only default
-unchanged. Preferences never grant generation permission or bypass native drafts.
-Existing production briefs are not rewritten by setup.
-The hardened preference helper needs no-follow descriptor-relative file APIs;
-unsupported runtimes, including standard Windows Python, use native file tools
-with disclosed limitations or chat-only setup when safe writes are unavailable.
+Run **`/setup`** or say **"run setup"**. Pick how you want to work and where
+to remember it. Skip setup to keep the normal workflow.
+
+| Choose | What happens |
+| --- | --- |
+| **Prompts only** | Get paste-ready prompts, ordered references and settings in chat. |
+| **End to end** | The agent chooses passing creative results and continues through the work you authorized. |
+| **Review each step** | The agent recommends a choice and waits for you before the next creative stage. |
+
+Try **"Remember review each step for this workspace"** or **"Use agent mode
+for this task only."** You can also set review depth, speed, language, style,
+prompt detail and model suggestions separately. Confirmed defaults stay in
+ignored `.agents/local/` files in this checkout. A named project can override
+them. Setup leaves active briefs untouched and never grants permission to
+generate or publish. See [workspace preferences](.agents/contracts/workspace-preferences.md)
+for storage, supported systems and safe fallback.
 
 Run **`/update`** (or "update this repo") with either a Git checkout or a ZIP
 download. Git updates preview incoming commits before an approved fast-forward.
@@ -390,8 +395,9 @@ The workspace ships **81 skills** locally. Leaf skills are independent; declared
 
 ### MCP integration
 
-Ark MCP usage guidance comes from the global skill at
-`~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
+Use the installed `seed-mcp` skill for hosted Seed MCP. Legacy connections
+may use `~/.agents/skills/ark-mcp/SKILL.md`. Inspect the actual tools before
+dispatch. Both use the existing `ark-mcp` registry value.
 Repository contracts remain authoritative for generation scope, review,
 model selection and persistence. If the global skill is missing, report it
 and use live MCP tool schemas and official documentation; do not recreate
@@ -401,7 +407,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 | Skill | Summary |
 |---|---|
-| **ffmpeg** | Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for editing and assembly. Covers converting GIF to MP4, resizing video, extracting audio, compressing files, and any media transformation task. |
+| **ffmpeg** | Use FFmpeg for clip inspection, conversion, resizing, compression, trimming, audio extraction or Remotion preparation. Use the transition and comparison skills for multi-clip layouts. |
 | **ffmpeg-scene-transitions** | Assembles multiple video clips into one film with crossfade scene transitions and correct audio/video sync. Handles clips of mixed durations and clips whose audio is shorter or longer than their video, plus fade in/out, hard cuts, boundary contact-sheet verification, and A/V drift fixes. Use to combine scenes, stitch clips with dissolves, crossfade between shots, compile locked videos into a highlight film, or fix A/V drift in an assembled film. |
 | **ffmpeg-side-by-side-comparison** | Assembles two or more videos into a single side-by-side (or N-up) comparison clip — before/after, A/B, or a review grid. Handles uniform scaling, pixel-aspect alignment, duration sync, optional labels, and audio. Use for before-and-after split screens, A/B comparisons of takes, or compare/review grids. |
 
@@ -428,7 +434,7 @@ gates remain unchanged; `media-use` is not installed.
 | **lark-showcase-aigc** | Build customer-facing Lark showcases with prompts, results and existing inline media unchanged; compilation and audio editing only when requested. |
 | **showcase-html** | Maintain the HTML production canvas of pre-Studio canvas projects and build ad-hoc comparison pages (optional for Studio projects). |
 | **media-review** | Emergency OS-player fallback when the required HTML/browser review surface is unavailable. |
-| **setup** | Interview users and remember safe workspace or production preferences across sessions without starting generation. |
+| **setup** | Remember prompts only, end to end or review each step for this workspace or a named project. |
 | **update** | Preview Git or staged ZIP updates, preserve local work and preferences, and apply only reviewed changes with backups. |
 
 ---

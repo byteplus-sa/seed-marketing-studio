@@ -186,12 +186,10 @@ Listen to compare actual words, pauses and speaker identity; playback is needed
 for lip-sync and product stability. Transcripts alone cannot verify vocal
 similarity or sincerity. Report pass, fail or untested with locators.
 
-Honor review_mode independently of approval_mode. Prompt-only work generates
-nothing; production checks remain caller-owned.
-Every new retained native 2.5 generation requires `resolution: "480p"` and boolean
-`draft: true` in both review modes. Promote only selected native Drafts.
-Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope.
+The caller applies the [ad handoff](../../contracts/ad-prompt-handoff.md#preview-and-final-selection)
+for review, approval and verified previews. Exact legacy native bindings require
+`resolution: "480p"` and boolean `draft: true` in both review modes.
+
 Creative approval does not substantiate a claim.
 Return source or claim gaps, representation route, ledger, shot/source plan,
 complete prompts, edit/audio/graphics handoff and observable QA.

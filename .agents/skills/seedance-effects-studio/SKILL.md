@@ -1,17 +1,6 @@
 ---
 name: seedance-effects-studio
-description: >-
-  Orchestrator. Offer a menu of 45 named video effects (street colossus, incline,
-  clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and
-  grab and more), let the user pick one, inspect their photo or clip, write that
-  effect's Seedance 2.5 prompt from its recipe, run prompt-review, submit a 480p
-  draft through ark-mcp, save and QA the take, then promote under the project
-  approval mode. Sequences seedance-prompt, prompt-review, ark-mcp,
-  seed-genjutsu (restyle) (video-to-video effects), the Studio project and the post tools
-  named in each recipe. Use when the user wants a named visual effect applied to
-  their own photo, product or clip, or asks what effects are available. Not for
-  free-form prompts (seedance-prompt), whole-clip restyles that are not on the
-  menu (seed-genjutsu (restyle)), or multi-scene films (film-production).
+description: Orchestrate a named Seedance 2.5 effect on a photo, product or clip. Offer the 45-effect menu when requested. Use for effect recipes and authorized execution, excluding free-form edits and full films.
 ---
 
 # Seedance Effects Studio
@@ -137,8 +126,15 @@ Recipes: [effects-product-and-spectacle.md](references/effects-product-and-spect
 
 ## Procedure
 
-Run the stages in order. A stage that cannot be satisfied stops the run and
-states what is missing.
+**Prompt only.** Select the recipe, use the supplied details and return the
+step 5 prompt, ordered references and parameters in chat. Mark any missing
+asset or start frame as pending. Stop there. Skip provider discovery,
+generation, project setup, file writes and registration.
+
+**Authorized production.** Follow [project setup](references/generation-flow.md#project)
+before registering the first operation, including a generated start frame.
+Initialize Studio for a new project and sync after a take exists. Stop at an
+unmet requirement and state what is missing.
 
 1. **Pick.** Resolve one effect id. One effect per run; a second effect is a new
    run. Read only that effect's section from its recipe file.
@@ -150,10 +146,9 @@ states what is missing.
    (`seedream_generate_image` with the user's photo as an identity reference, per
    the recipe) or ask for a better asset. A generated start frame is a provider
    operation like the video: prompt snapshot, review, registry entry, local copy
-   and an approval record before it is used. One sample is enough for a start
-   frame; record that choice and offer three samples when the user wants
-   alternatives. Never fill
-   a slot with a guess about something the photo does not show.
+   and an approval record before it is used. Honor the requested count.
+   Otherwise use one sample in default mode and three in strict mode.
+   Never guess details the photo does not show.
 4. **Fill slots.** Read every `{slot}` from the asset or take the recipe default.
    Count people, objects and copies that the recipe states by number. Name hands
    by anatomy and frame side. Describe unlabeled props positively with no
@@ -165,13 +160,15 @@ states what is missing.
    recipe's **Route** and **Parameters**.
 6. **Hash and review.** Save the prompt beside its intended output, resolve
    current capability evidence, and compute the request hash with
-   `prepare_request.py` without `--write` or `--register`. Run `prompt-review`
+   `prepare_request.py` without `--write` or `--register`. Check intent,
+   reference bindings and submission approval inline by default.
+   In strict mode or for explicit review, run `prompt-review`
    bound to that hash (Seedance 2.5 generate; plus Seedream for a generated start
    frame). Review inline by default; use a sub-agent only when the user
    explicitly requests sub-agent prompt review for the project or specific
    generation. Resolve CRITICAL and MAJOR findings; a changed prompt byte changes the
    hash and needs a new review.
-7. **Freeze and register.** Re-run `prepare_request.py` with the review and
+7. **Freeze and register.** Re-run `prepare_request.py` with any required review and
    capability files and `--write --register` so the prepared operation is in the
    project `task_ids.json` before any submission. Read
    [generation flow](references/generation-flow.md) for the exact calls.
@@ -188,12 +185,6 @@ states what is missing.
     Report available estimates or unknown; costs never gate promotion.
     Apply requested **Post** steps (overlay text, split-screen stack, fisheye)
     after picture acceptance. Audio additions require explicit scope.
-
-A project folder is required for any submission: `projects/<name>/` with
-`project.md`, `task_ids.json` and, once a take exists, the Studio project
-(`studio_project.py sync`), as in the production policy. For a prompt-only
-request (the user only wants the prompt) stop after step 6 and return the prompt
-package; no files, no submission.
 
 ## Routes
 

@@ -235,17 +235,10 @@ own observed audio QA; never substitute that route silently.
 
 ## 7. Return and check
 
-For a full package, return:
-
-1. Proposition, treatment and assumptions, including the reality boundary.
-2. Ordered reference roles, identity anchors and missing evidence.
-3. Shot sequence and source-segment plan with reveal and finishing moments.
-4. Complete per-segment prompts, without unresolved generation bindings.
-5. Edit/sound handoff, exact-graphics split and separate request intent.
-6. Observable acceptance criteria and unresolved decisions.
-
-For a single prompt or scoped revision, return only what is needed. Preserve
-approved direction and change the smallest affected span.
+Use the [ad handoff](../../contracts/ad-prompt-handoff.md#returned-package)
+for the full package. Include the treatment and reality boundary, reveal
+and finishing moments, transition records and exact-graphics split. For a
+scoped revision, preserve approved direction outside the affected span.
 
 Check the plan for recognition, purposeful variety, coherent screen direction,
 plausible physics or explicit CGI exceptions, feasible transition endpoints,

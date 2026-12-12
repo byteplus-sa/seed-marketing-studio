@@ -5,14 +5,18 @@ clip of the presenter is enough to carry timbre, accent and pacing.
 
 ## Isolate the voice
 
-1. `media_upload` the reference video (`media_type: video`, TTL ≥ 3600s; VOD
-   fetches asynchronously).
-2. `ark_job_submit` → `vod_separate_audio` with `video_url`, `scene: "Audio"`,
-   `output_format: "wav"`.
-3. Poll by submitting `vod_get_audio_separation` through `ark_job_submit`
-   (`persist_output: true` needs background execution), then read it with
-   `ark_job_get`. Download the `voice` track to
-   `references/ref_voice-isolated.wav` and check that its SHA-256 matches
+Check that the selected connection supports upload and VOD separation.
+If unavailable, use an authorized isolated clip or report the missing
+capability. Do not assume that a generation connection includes VOD.
+
+1. Where available, use `media_upload` with `media_type: video` and TTL
+   of at least 3600s for asynchronous fetching.
+2. Call `vod_separate_audio` with `video_url`, `scene: "Audio"` and
+   `output_format: "wav"`. Save the returned task ID immediately.
+3. Poll `vod_get_audio_separation` by that ID. Use a legacy
+   `ark_job_submit` / `ark_job_get` wrapper only where the connected
+   schema offers it and requires it for persistence. Download the `voice`
+   track to `references/ref_voice-isolated.wav` and check SHA-256 against
    the persisted artifact.
 
 ## Cut the clip
@@ -36,9 +40,10 @@ ffmpeg -n -i references/ref_voice-isolated.wav -ss "${START_S:?}" -t "${DURATION
 ```
 
 Also keep a ~15s alternate (`refs/ref_voice-timbre-long.wav`) for a retake if
-resemblance is weak. Upload the clip with `media_upload` (`media_type: audio`,
-7-day TTL). Keep signed URLs in transient requests, not durable briefs; persist
-the artifact identifier and local content hash in the owning manifest.
+resemblance is weak. Supply an approved HTTPS reference or another input
+supported by the chosen operation. Use `media_upload` only when offered
+and authorized. Record the content hash and any durable identifier in
+the manifest. Keep signed URLs transient.
 
 ## Binding
 
@@ -51,7 +56,8 @@ Put the full new script in the `{}` dialogue block and state the language
 
 ## QA
 
-- Run `speech_to_text` on the generated take and diff it against the script.
+- Compare the take with the approved script. Use authorized ASR when
+  available and verify by listening. Report unresolved words.
   No words from the reference clip may appear.
 - Compare median pitch as a rough check (e.g. with a `librosa`/`parselmouth`
   one-off). A human listen is still required, so record it in the current take's review.

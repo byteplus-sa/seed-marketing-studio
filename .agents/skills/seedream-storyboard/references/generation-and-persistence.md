@@ -11,7 +11,7 @@ mode selection and caller responsibilities.
 ### 10. Generate variants when requested or authorized
 
 For authorized image creation, the caller submits `seedream_generate_image`
-through `ark_job_submit` after selected-model and tool verification:
+after verifying the selected model and connected tool. Follow these rules.
 
 - use one image for a single panel or a whole grid;
 - use `variations` for independent samples (separate calls, not native batch);
@@ -20,7 +20,7 @@ through `ark_job_submit` after selected-model and tool verification:
   to obtain them or combine native batches with `variations` above one;
 - for corrections, put the source first in `images` and use structured `point`
   or `bbox` integer coordinates in 0-999, without raw tags in the prompt;
-- set `persist: true`;
+- choose persistence for the selected transport as described below;
 - use the lowest suitable size for the requested target; default mode has no
   automatic draft-first pass;
 - set `watermark: false` unless the user requires a visible watermark;
@@ -84,23 +84,23 @@ panel numbers.
 
 ### Downloading artifacts
 
-For background jobs, submit through `ark_job_submit` with `persist: true`.
-Do not pass `output_path` or `output_dir` through `ark_job_submit`. Record the
-job ID, poll `ark_job_get` to a terminal state, and inspect the actual
-`ArtifactRef` and `persistence_error` before claiming storage succeeded.
-Export the durable artifact separately with `seed_media_export_artifact` to
-the intended project file, then verify file existence, bytes, and hash.
+For hosted Seed MCP, call `seedream_generate_image` directly in the
+foreground with `persist: false`. Check every item and error, then download
+successful outputs before their temporary URLs expire. Keep signed URLs
+out of manifests.
 
-Only a client with confirmed native task augmentation may call the tool
-directly with an allowed absolute `output_path` (or `output_dir` where its
-schema supports it). Inspect terminal task and persistence state, then verify
-the reported local file; negotiation is not proof it was written.
+For a legacy connection offering `ark_job_submit`, use its job envelope
+with `persist: true` where supported. Do not pass `output_path` or `output_dir`
+through the wrapper. Record the job ID and poll `ark_job_get` to a terminal
+state. Inspect the actual `ArtifactRef` and `persistence_error`. Export
+stored results with `seed_media_export_artifact` if available. Only a client
+with confirmed native task augmentation and an allowed output root may use
+a direct absolute output path where the schema permits it.
 
-If persistence failed but a provider URL exists, report the failure and recover
-that result promptly without regenerating. A failed export is an export retry,
-not a generation retry. If submission state is unknown, reconcile it before any
-resubmission or transport change. Never hand-decode large Base64 tool output,
-which may be truncated.
+Verify local existence, bytes and hash in every mode. Recover a failed
+download, persistence step or export without regenerating. Reconcile
+ambiguous acceptance before retrying or changing transport. Never hand-decode large Base64
+responses that may have been truncated.
 
 ### Manifest and metadata
 

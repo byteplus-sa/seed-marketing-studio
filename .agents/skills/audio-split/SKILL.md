@@ -58,7 +58,9 @@ Quote paths in the calling shell. Files are passed as literal process arguments 
 
 ## Subtitle boundaries
 
-For explicit/count cuts, a cut inside a subtitle moves to the nearest safe cue edge. Overlapping cues are treated together so snapping cannot cut a second overlapping speaker. Collapsed, reordered, or out-of-range cuts fail clearly.
+Use UTF-8 SRT with a blank line between cues. Convert VTT first. Keep the
+subtitle path separate from the output clips and `manifest.txt`. For explicit
+or count-based cuts, a boundary inside a subtitle moves to the nearest safe cue edge. Overlapping cues are treated together so snapping cannot cut a second overlapping speaker. Collapsed, reordered, or out-of-range cuts fail clearly.
 
 For automatic max-duration splitting, choose the latest safe cue edge that fits the budget. An overlap start inside a cue moves earlier to preserve the full cue; that extra overlap must still fit the cap. If a cue cannot fit with the requested overlap and codec padding, reduce overlap or revise the source/subtitle segmentation. Do not silently cut a line or exceed the limit.
 

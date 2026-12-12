@@ -1,25 +1,12 @@
 ---
 name: ad-captions
-description: >-
-  Write per-language ad captions (SRT, WebVTT) named
-  <master-stem>.<language-code>.srt from the locked ad script and measured
-  speech timing, and optionally a HyperFrames caption layer placed inside a
-  placement's safe zone in brand typography for sound-off viewing. Caption text
-  follows the locked script, never the heard words. Wraps by grapheme cluster
-  so CJK, Indic, Thai with word breaks and right-to-left scripts are never
-  split inside a word; enforces line length, reading speed and cue duration;
-  resolves overlaps; refuses to invent margins for unpublished safe zones. Use
-  for any market or language after speech QA on the cut. Does not translate,
-  transcribe, generate media or render the master.
+description: Create multilingual SRT or WebVTT captions and optional safe-zone HyperFrames layers after speech QA. Use locked ad copy and measured timing. Translation and transcription are separate.
 ---
 
 # Ad Captions
 
-Turn the locked script plus measured timing into one caption file per language,
-and, when the ad needs open captions, a deterministic HyperFrames layer that
-Studio burns into each placement's cut. **Most viewers meet a feed ad with the
-sound off**, so captions carry the spoken message; supers, price and CTA are a
-separate layer and are not captions.
+Captions carry the approved spoken message during sound-off viewing.
+Keep supers, price and CTA on separate layers.
 
 ## Input and output
 
@@ -46,7 +33,7 @@ with cue counts, SHA-256 per file, host snippets and every warning.
 4. **One file per language.** Codes are lowercase BCP 47 tags (`en`, `pt-br`,
    `zh-hans`). Existing files are not overwritten unless `--overwrite` is
    passed on purpose.
-5. **Never split a word or grapheme cluster.** Breaks fall at spaces, U+200B
+5. **Wrap at word boundaries and preserve grapheme clusters.** Breaks fall at spaces, U+200B
    and between CJK characters (not before closing or after opening
    punctuation). Scripts written without spaces, such as Thai, need U+200B at
    word boundaries in the locked text; otherwise an overlong run is split and
@@ -65,13 +52,13 @@ with cue counts, SHA-256 per file, host snippets and every warning.
    re-verify before paid delivery). For a placement whose safe zone is
    unpublished, the script refuses until a rectangle measured from the
    platform's own template is passed with `--safe-rect`.
-The burn-in helper measures each cue’s padded box after font loading in an
+   The burn-in helper measures each cue’s padded box after font loading in an
    available Chromium browser. When measurements are unavailable, it flags
    the layout for a Studio playback check.
 9. **Warnings are defects to look at.** Reading speed over the limit, a cue
    below the minimum, a trimmed overlap, a split run and an estimated line wider
-   than the safe rectangle are reported. Fix the text, timing, line limit or
-   font size rather than silencing them.
+   than the safe rectangle are reported. Adjust timing, line limits or font size within scope.
+   Text changes require an updated approved script.
 
 ## Sound-off readability
 
@@ -101,7 +88,7 @@ uv run python .agents/skills/ad-captions/scripts/make_captions.py \
   --font-family "Brand Sans" --font-src assets/fonts/brand-sans.woff2
 ```
 
-4. Read the report. Add each host snippet to the Studio `index.html` timeline as
+4. Read the report. For burn-in, add each host snippet to the Studio `index.html` timeline as
    a graphics clip, then snapshot and play at least one cue per language,
    including every right-to-left or CJK language.
 5. Deliver sidecars beside the master and record their hashes; the burn-in
@@ -129,7 +116,9 @@ the Studio project, the parent of `--composition-dir`),
 invalid input, missing or blank language text, a line id repeated across
 inputs, a line too short to give each cue any time, a cue past the master duration,
 an unpublished safe zone without `--safe-rect`, a missing composition folder, a
-missing, symlinked or out-of-project font file, or an existing target.
+missing, symlinked or out-of-project font file, duplicate placement IDs,
+invalid safe-zone fractions or a symlinked output. Existing regular outputs
+require `--overwrite`. Reading limits must be finite and positive.
 
 ## Boundaries
 

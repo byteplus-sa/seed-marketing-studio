@@ -80,10 +80,12 @@ Skills v0.10.15 do not upgrade renderer 0.8.141. Verify new commands,
 attributes, fonts and helper semantics on an isolated fixture through the
 pinned entrypoints before use; unsupported behavior stays a capability gap.
 Prompt-only and fully deterministic work require no Seedance generation.
-Every new retained native 2.5 generation requires `resolution: "480p"` and boolean
-`draft: true` in both review modes. Promote only selected native Drafts.
-Surface source-count conflicts before generation; never bypass drafts or
-silently expand scope. Review depth follows the selected review mode.
+For authorized generated inserts follow the
+[execution profile](../../contracts/seedance-execution-profiles.md).
+Exact legacy native bindings require `resolution: "480p"` and boolean
+`draft: true` in both review modes. Promote only selected, eligible native
+Drafts. Resolve count conflicts before generation. Keep required previews
+and review independent of creative scope.
 Neither mode supplies rights, extra generation scope or a paid-ad disclosure decision.
 
 ## 1. Plan the explanation

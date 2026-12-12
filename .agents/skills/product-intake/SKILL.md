@@ -1,14 +1,6 @@
 ---
 name: product-intake
-description: >-
-  Turn a product page URL or user-supplied product images into a reusable,
-  sourced product card under elements/<product-id>/: an element.md
-  manifest, facts.json with every claim's source URL, verbatim quote, retrieval
-  time and status (supported, needs-substantiation, perishable), and acquired
-  reference images with SHA-256. Use before writing ad scripts, prop sheets,
-  packshots or supers for a real product. Falls back to user-supplied material
-  when a page cannot be read; never invents facts or images. Does not generate
-  media or write copy.
+description: Build a sourced product card from a URL or supplied material before ad copy or packshots. Record quotes, freshness and acquired image hashes. No copywriting or media generation.
 ---
 
 # Product Intake
@@ -23,24 +15,17 @@ prints.
 **Rules that never bend:**
 
 1. **Every fact has a verbatim quote and a source.** No quote, no fact.
-2. **Only `supported` facts reach copy.** `needs-substantiation` facts stay out
-   of scripts, supers, captions and spoken lines until evidence is supplied.
-3. **Price, availability and offers are `perishable`** with a retrieval time;
-   they are re-verified before any deliverable that shows them.
-4. **Parse failure falls back to the user**, not to memory or a model. A page
-   that cannot be read yields a card built from user-supplied images and
-   statements, or an honest partial card.
-5. **Images are acquired, not generated.** Download from the brand's product
-   page or take user files; record source and SHA-256.
-
-**Rule `facts.supported_only`:** scripts, supers and captions use only
-`supported` facts, or `perishable` facts re-verified within the freshness
-window.
-
-**Freshness window:** 24 hours from `retrieved_at` unless the brief records
-another window. Record the window used in the deliverable's manifest (for
-example a static batch spec's `perishable_max_age_hours`) or in `element.md`;
-other skills point here rather than restating a default.
+2. **`facts.supported_only`** allows `supported` facts in scripts, supers and
+   captions. Re-verify `perishable` prices, availability and offers at the
+   source before delivery. Withhold `needs-substantiation` facts. Claims of
+   performance or comparison require evidence even when time-limited.
+3. **Freshness window** is 24 hours from `retrieved_at` unless the brief
+   records another window. Record the window in `element.md` or the
+   deliverable manifest, such as a static batch's `perishable_max_age_hours`.
+4. **Unreadable pages** yield a partial card or a card built from user-supplied
+   evidence. Never infer missing facts.
+5. **Acquire product images** from the brand page or user files. Keep the
+   original bytes, source and SHA-256. Never generate evidence.
 
 ## Card location and contents
 
@@ -110,9 +95,13 @@ field-by-field examples and status rules are in
 
 ## Script reference
 
+Use the workspace runtime with `jsonschema` and the shared
+`.agents/scripts/marketing_claims.py` checks. The CLI omits perishable
+facts unless given a positive, finite `--max-age-hours` window.
+
 | Command | Prints | Exit 1 when |
 | --- | --- | --- |
-| `validate <facts.json>` | `{"ok", "findings"}`; warnings such as a dropped qualifier do not fail | Schema error, missing source, price/availability/offer not perishable, supported performance or comparison claim without substantiation, a fact or image retrieval time that is unparseable, offset-less or in the future, duplicate IDs, image missing, outside the card, or hash mismatch, product_id not matching its directory |
+| `validate <facts.json>` | `{"ok", "findings"}`; warnings such as a dropped qualifier do not fail | Schema error, missing source, price/availability/offer not perishable, performance or comparison claim eligible for copy without substantiation, a fact or image retrieval time that is unparseable, offset-less or in the future, duplicate IDs, image missing, outside the card, or hash mismatch, product_id not matching its directory |
 | `supported <facts.json> [--max-age-hours H]` | `claims` usable in copy, with quote, conditions and source, and `blocked`: otherwise usable facts withheld because the claim drops a qualifier its quote carries, each with `fact_id`, `rule_id` and `reason` | The file is invalid (no claims are printed from an invalid record) |
 
 Rule IDs: `facts.schema`, `facts.source`, `facts.perishable`,

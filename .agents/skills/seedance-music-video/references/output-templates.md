@@ -68,7 +68,7 @@ Audio: <selected timing binding, native brackets, or silent picture for post>.
 For native audio: <(music)> <{sung lines}> <sound effects>.
 For rap or fast vocals,
        use verified per-line timing when available, otherwise ordered cues: <[X-Ys] { line }> per line with a
-       "no line skipped" mandate (see section 3b).
+       "no line skipped" mandate (see [lyric timing](lyric-timing.md)).
 
 [Shot Plan] or [Stage Plan]
 Shot 1 (<verified time range or event cue>): <size>, <angle>, <lens intent>; <camera move or motivated hold>. <critical ordered actions, reveals or sustained state, their intent, and the visible end state>. Light: <named source, key side>.
