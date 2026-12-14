@@ -62,6 +62,41 @@
         "Does not silently update the campaigns' project.md pins.",
         "Lists deterministic renders and prompts that used the old palette as needing revalidation."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Use the included fictional VYLO example to make a brandbook for internal review. Include the editable source, diagrams and a widescreen PDF.",
+      "expected_output": "A standalone HTML file, editable source and a matching, visibly draft 14-page PDF with the two supplied construction studies and the licensed type specimens.",
+      "files": [],
+      "expectations": [
+        "Validates the example and binds notes to the same kit digest.",
+        "Supplies local artwork, embedded Inter and its license with the editable source.",
+        "Checks all 14 pages for geometry, text fit, contrast, drawing accuracy and marks on the intended backgrounds.",
+        "Keeps draft status and leaves the shared brand library untouched."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Export our pinned kit as a guideline booklet. We only have the primary mark, palette and font names. Can we keep it concise?",
+      "expected_output": "A short PDF and editable HTML/CSS with only documented variants, dimensions and usage rules.",
+      "files": [],
+      "expectations": [
+        "Checks the pinned digest and reuses the supplied artwork unchanged.",
+        "Omits unknown safe areas, minimum sizes, incorrect-use rules and invented construction details.",
+        "Labels substitute type specimens and reports any missing evidence outside the book."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Use the finished sample as a design reference for our new brand. Show the supplied vertical composition and partner lockup. Our guide specifies minimum width in millimeters. Send a single offline HTML file and matching PDF.",
+      "expected_output": "An original guide for the selected kit with two verified illustrations, linked navigation, and the documented minimum width in its original units.",
+      "files": [],
+      "expectations": [
+        "Uses only the selected brand's artwork and rules. Keeps the example's company names, colors, partner arrangements and dimensions out of the new book.",
+        "Checks illustration hashes and the source for each caption. Preserves minimum width in millimeters without inventing a minimum height or a pixel conversion.",
+        "Checks the portable HTML without its source folder and checks PDF page sizes, section links and returns to contents.",
+        "Preserves the editable source and keeps internal records outside the viewing files."
+      ]
     }
   ]
 }

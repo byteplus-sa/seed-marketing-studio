@@ -62,7 +62,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brand-kit/SKILL.md",
-      "computedHash": "2c9ac6b1fa8ad9b95afbb4e9ebbc01413206521076cd3e870f763c9364df8c7b"
+      "computedHash": "182ce9520d3def94ec468610d2be3d191a256d11f544df0e1fdac64aa3b2f126"
     },
     "brief-intake": {
       "source": "./local",
@@ -471,7 +471,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-fashion-ads/SKILL.md",
-      "computedHash": "4b4137ff2bb02c205b45237fb9d3bc4f65503c42dce3ba9d601d1546b33703f5"
+      "computedHash": "b68691564cbb0825f9550050661ca73fa54079401d708bfdda845cbf10b7e950"
     },
     "seedance-pov-ads": {
       "source": "./local",

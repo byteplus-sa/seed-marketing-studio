@@ -84,8 +84,8 @@
     },
     "brand-kit": {
       "kind": "leaf",
-      "description": "Build, validate and pin a machine-readable brand kit (logos, palette, typography, voice, copy rules, CTA style, imagery sentence, disclosure text) from the brand's own website, user-supplied files or manual input, stored once in the shared library and pinned by SHA-256 per campaign. Never invents a value: unknowns stay null and listed. Use when a campaign needs brand identity, a kit is created or updated, or a kit must be checked before use. Does not generate media, write ad copy or approve rights.",
-      "readme_summary": "Build, validate and pin a sourced brand kit (logos, palette, fonts, voice, copy rules) in the shared library; unknown values stay null and listed, never invented.",
+      "description": "Build, validate or pin a sourced brand kit. Export a brand book (brandbook) or identity guide as standalone HTML, editable HTML/CSS and PDF. Use for logos, color, type, applications, voice and copy rules.",
+      "readme_summary": "Build, validate and pin a sourced brand kit. Export logo studies, colors, type and illustrated applications as standalone HTML, editable HTML/CSS and PDF.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -669,8 +669,8 @@
     },
     "seedance-fashion-ads": {
       "kind": "leaf",
-      "description": "Write Seedance editorial fashion film ad prompts with garment-led movement and continuity. Use for fashion campaigns, not sizing advice, wardrobe swaps in footage or generic camera presets.",
-      "readme_summary": "Design editorial fashion ads with garment-led coverage, silhouette and fit continuity, material movement and identity constraints.",
+      "description": "Write Seedance fashion ad prompts for runway films, designer campaigns, moving lookbooks and multi-model collections. Direct casting, garment motion, styling continuity and branding. Excludes sizing advice, garment design and wardrobe swaps in footage.",
+      "readme_summary": "Write runway, moving lookbook and collection film prompts with cast blocking, garment motion, styling continuity and brand placement.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

@@ -1,0 +1,145 @@
+<template id="page">
+<section class="page $layout" id="$anchor" style="$surface" aria-label="$label">
+  $content
+  <footer>$status<span>$number</span></footer>
+</section>
+</template>
+
+<template id="cover">
+  <h1 class="check">Brand guide $edition</h1>
+  <div class="cover-symbol">$symbol</div>
+  <div class="cover-name">$wordmark</div>
+</template>
+
+<template id="contents">
+  <h2 class="check">$principles</h2>
+  <p class="check">$intro</p>
+  <nav>$links</nav>
+</template>
+
+<template id="identity">
+  <h2>Logo</h2>
+  <figure>$primary</figure>
+  <div class="captions">$captions</div>
+</template>
+
+<template id="variants">
+  <div class="tiles" style="--columns:$columns">$tiles</div>
+</template>
+
+<template id="construction">
+  <figure style="$board">$drawing</figure>
+  <div class="copy check">
+    <h2>$title_text</h2>
+    <p>$description</p>
+    <dl>$facts</dl>
+  </div>
+</template>
+
+<template id="grid">
+  <div class="copy check">
+    <h2>$title_text</h2>
+    <p>$description</p>
+    <dl>$facts</dl>
+  </div>
+  <figure style="$board">$drawing</figure>
+</template>
+
+<template id="letters">
+  <figure style="$board">$drawing</figure>
+  <div class="copy check">
+    <h2>Wordmark</h2>
+    <p>$description</p>
+    <dl>$facts</dl>
+  </div>
+</template>
+
+<template id="lockups">
+  <div class="copy check">
+    <h2>Lockups</h2>
+    <p>$description</p>
+    <dl>$facts</dl>
+  </div>
+  <div class="arrangements">$tiles</div>
+</template>
+
+<template id="palette">
+  <h2 style="color:$ink">Color</h2>
+  <div class="swatches">$swatches</div>
+</template>
+
+<template id="type">
+  <div class="specimen check">
+    <div class="display">Aa</div>
+    <h3>$sample</h3>
+    <p>$sentence</p>
+    <small>$name</small>
+  </div>
+  <div class="copy check" style="$paper">
+    <h2>Typefaces</h2>
+    <p>$description</p>
+    <dl>$facts</dl>
+  </div>
+</template>
+
+<template id="application">
+  <div class="copy check">
+    <h2>$title_text</h2>
+    <p>$description</p>
+    <dl>$facts</dl>
+  </div>
+  <figure><img src="$drawing" alt="$title_text"></figure>
+</template>
+
+<template id="space">
+  <figure>$drawing</figure>
+  <div class="copy check" style="$paper">
+    <h2>Clear space</h2>
+    <p>$description</p>
+    <div class="sizes">
+      <h3>Minimum height</h3>
+      <dl>$facts</dl>
+    </div>
+  </div>
+</template>
+
+<template id="backgrounds">
+  <div class="tiles" style="--columns:$columns">$tiles</div>
+</template>
+
+<template id="misuse">
+  <div class="mistakes" style="--columns:$columns">$tiles</div>
+</template>
+
+<template id="closing">
+  <div class="closing-symbol">$symbol</div>
+  <h2 class="check">$signoff</h2>
+</template>
+
+<template id="tile">
+  <article class="tile check" style="$surface">
+    <header class="check">
+      <h3>$title</h3>
+      <p>$subtitle</p>
+    </header>
+    <figure>$drawing</figure>
+  </article>
+</template>
+
+<template id="swatch">
+  <article class="check" style="$surface">
+    <h3>$title</h3>
+    <b>$hex</b>
+    <b>RGB $rgb</b>
+    <p>$role</p>
+    <p>$contrast</p>
+  </article>
+</template>
+
+<template id="mistake">
+  <article class="check">
+    <span aria-hidden="true">×</span>
+    <figure class="$effect">$primary</figure>
+    <h3>$rule</h3>
+  </article>
+</template>

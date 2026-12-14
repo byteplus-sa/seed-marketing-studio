@@ -1,0 +1,109 @@
+{
+  "brand_id": "vylo",
+  "kit_sha256": "3604bf0bee15736a5e86c80043bbb9192aaca06da8bd67f65080d4e8e90d658c",
+  "edition": "2026",
+  "signoff": "Fin.",
+  "principles": "Air.\nMotion.\nRhythm.",
+  "intro": "VYLO makes running gear for the coast. Two sweeps of ink trace the wind off the water. The lettering leans into it.",
+  "logos": [
+    {
+      "label": "Horizontal",
+      "usage": "The primary signature for wide spaces."
+    },
+    {
+      "label": "Stacked",
+      "usage": "Square labels and race bibs."
+    },
+    {
+      "label": "Badge",
+      "usage": "Small labels and woven patches."
+    },
+    {
+      "label": "Symbol",
+      "usage": "Two strokes for narrow sleeves and caps."
+    },
+    {
+      "label": "Wordmark",
+      "usage": "The name alone on a chest or collar."
+    },
+    {
+      "label": "Reverse",
+      "usage": "The light signature for dark fabric."
+    }
+  ],
+  "symbol": {
+    "description": "Two rising strokes share a direction. Each starts at a sharp point and widens into a blunt, diagonal cut.",
+    "drawing": {
+      "file": "assets/curve-study.svg",
+      "sha256": "3971bab53cf04d94021d2e630be5d7624e739bd423f9c803cbedb7e958c852a9"
+    },
+    "facts": {
+      "Outline": "Two closed paths",
+      "Curves": "Four cubic Bézier segments",
+      "Upper tip": "0, 78",
+      "Lower tip": "22, 112",
+      "Upper cut": "37 units left, 39 down",
+      "Lower cut": "41 units left, 42 down",
+      "Solid dots": "Anchors",
+      "Open dots": "Control points"
+    }
+  },
+  "grid": {
+    "description": "The upper stroke starts on the left edge. The lower stroke begins 22 units farther in, leaving a wedge of open space between them.",
+    "facts": {
+      "Width": "204 units",
+      "Height": "112 units",
+      "Proportion": "1.82 to 1",
+      "Vertical offset": "50 units at the top edge"
+    }
+  },
+  "letters": {
+    "description": "The four letters start on one baseline. The top edge moves forward by 26 units while the base stays fixed.",
+    "drawing": {
+      "file": "assets/letter-study.svg",
+      "sha256": "36ad2575241940ac85168baa3eb45afa2f939434d32c419ea2774e25b985468f"
+    },
+    "facts": {
+      "Cap height": "100 units",
+      "Original width": "520 units",
+      "Final frame": "546 units",
+      "Slant": "14.6° from vertical",
+      "Stem of L": "51 units",
+      "Foot of L": "34 units",
+      "Counter of O": "42 units high"
+    }
+  },
+  "lockups": {
+    "description": "Keep the symbol and the name together as drawn. Choose the layout that fits the available space.",
+    "facts": {
+      "Horizontal": "Center both pieces on the same axis.",
+      "Stacked": "The symbol measures 306 units across.",
+      "Badge": "Allow 32 units above and below the name."
+    }
+  },
+  "type": {
+    "description": "Set headlines tightly in bold. Give longer text a regular weight and room between lines. Keep the wordmark as artwork.",
+    "facts": {
+      "Headlines": "Sentence case",
+      "Labels": "Short, direct phrases"
+    }
+  },
+  "sample": "Coast run\nDaybreak",
+  "sentence": "Meet at the pier before sunrise.\nTake the long way home.",
+  "misuse": [
+    "stretch",
+    "compress",
+    "mirror",
+    "skew",
+    "fade",
+    "rotate",
+    "blur",
+    "shadow"
+  ],
+  "font_notices": [
+    {
+      "file": "assets/OFL-inter.txt",
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    }
+  ]
+}

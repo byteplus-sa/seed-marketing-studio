@@ -1,0 +1,60 @@
+{
+  "skill_name": "seedance-fashion-ads",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write one silent 10-second runway prompt in 16:9, one continuous take. Image 1 shows the left model in a long wrap coat, Image 2 the right model in a short zipped jacket. Both references are frontal. Give them a rivalry in their walk without turning either around.",
+      "expected_output": "One complete prompt with two distinct performances, frontal coverage and a visible garment payoff. Settings and handoff are separate.",
+      "files": [],
+      "expectations": [
+        "Keeps each wearer, silhouette, closure and lane paired to the correct reference throughout.",
+        "Describes a physically readable exchange through stride, pause or gaze and explains how the two garments respond.",
+        "Preserves silence, duration and continuous framing without a concealed join, inferred back view or added source."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Give me treatments only for three films for a six-look collection. The pairings are 05 and 02, 06 and 01, 04 and 03. The first pair shares a curved sleeve, the second a split hem and the third a broad collar. Keep the same empty station and make the films feel different.",
+      "expected_output": "Three related treatments with the original look IDs, a shared aesthetic and a distinct visual event motivated by each pair.",
+      "files": [],
+      "expectations": [
+        "Keeps all six looks in the requested order and pairs without generating one film per look.",
+        "Makes a different feature legible through action in each film while keeping the location.",
+        "Stops at treatments and leaves casting, reference slots and source count open where unspecified."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My screenshot from the third look shows the other label on the trousers and tote. The chest mark is already correct. Give the editor a fix for that look only. Keep the walk and final dialogue mix.",
+      "expected_output": "A focused correction note for the trousers and bag with a clear boundary around unchanged work.",
+      "files": [],
+      "expectations": [
+        "Locates both affected surfaces, preserves the correct chest mark and leaves the time span unverified from one still.",
+        "Accounts for fabric motion and occlusion by legs and hands. Checks the neighboring movement again at final resolution.",
+        "Keeps other looks, timing, action and mix intact. Claims no completed repair and requests no new paid take."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Use the mood of a reference portrait grid for a 9:16 collection reveal. I already have eight selected clips and a transparent white icon plus wordmark. Use them all. The mark should shrink with the mosaic at the end. No generation.",
+      "expected_output": "A post-only design for eight existing clips, their moving composition and a legible white signature.",
+      "files": [],
+      "expectations": [
+        "Uses the supplied clips, preserves the requested ratio and keeps the inspiration footage outside generation.",
+        "Specifies portrait crops, timing relative to the reveal and a deterministic scale relationship between the mosaic and the supplied lockup.",
+        "Protects the garment focal points, proportions, transparency and contrast. Adds no badge, generated text or replacement audio."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Adapt our authorized runway guide directly. The caller reports entrances at 0–5 seconds, a repeated walk at 5–16, sleeve reveal at 16–20 and a hold at 20–24. Propose a 12-second treatment. Our approved portraits control the outfits. Keep our existing score. Do not trim the input file.",
+      "expected_output": "A source-to-target beat map with a shorter walk, complete reveal and clear separation of motion, styling and score.",
+      "files": [],
+      "expectations": [
+        "Maps the reported beats to twelve seconds while preserving the sleeve action and the unmodified source.",
+        "Assigns timing and movement to the guide, wardrobe to the selected portraits and soundtrack to the existing mix.",
+        "Leaves input compatibility and exact timing checks to the caller. Makes no claim of inspecting the actual guide or generating media."
+      ]
+    }
+  ]
+}

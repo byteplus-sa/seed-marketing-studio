@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "brand_id": "vylo",
+  "name": "VYLO",
+  "source": {
+    "method": "manual",
+    "urls": [],
+    "retrieved_at": null,
+    "authorized_by": null
+  },
+  "logos": [
+    {
+      "role": "primary",
+      "source": "user_supplied",
+      "min_height_px": 24,
+      "clear_space_ratio": 0.5,
+      "allowed_backgrounds": [
+        "light"
+      ],
+      "file": "assets/primary.svg",
+      "sha256": "0f044ab65bc81fd3545fe983f097c01fd5f9bf8c2f500ef87cd455329c9dd580"
+    },
+    {
+      "role": "mono",
+      "source": "user_supplied",
+      "min_height_px": 48,
+      "clear_space_ratio": null,
+      "allowed_backgrounds": [
+        "light"
+      ],
+      "file": "assets/stack.svg",
+      "sha256": "4842e46ef324b2f51cb6171e7b0ec3cc97c05138adf6a254e2aee528f4645435"
+    },
+    {
+      "role": "mono",
+      "source": "user_supplied",
+      "min_height_px": 28,
+      "clear_space_ratio": null,
+      "allowed_backgrounds": [
+        "light"
+      ],
+      "file": "assets/plate.svg",
+      "sha256": "fc18d2dab3053050af3a1a9c4795eb05a462cf5567d819aa758b2af20e3eb266"
+    },
+    {
+      "role": "mark",
+      "source": "user_supplied",
+      "min_height_px": 16,
+      "clear_space_ratio": null,
+      "allowed_backgrounds": [
+        "light"
+      ],
+      "file": "assets/symbol.svg",
+      "sha256": "bfa408e78606f00965168234fe8976c0ec27f3b43ea9429990f335f22103cbef"
+    },
+    {
+      "role": "wordmark",
+      "source": "user_supplied",
+      "min_height_px": 18,
+      "clear_space_ratio": null,
+      "allowed_backgrounds": [
+        "light"
+      ],
+      "file": "assets/wordmark.svg",
+      "sha256": "072b2e884c773b06e2d0bd9036b88843caba6801a15feac674c4baa12ed63996"
+    },
+    {
+      "role": "inverse",
+      "source": "user_supplied",
+      "min_height_px": 24,
+      "clear_space_ratio": 0.5,
+      "allowed_backgrounds": [
+        "dark"
+      ],
+      "file": "assets/inverse.svg",
+      "sha256": "9a47ac11f14aa8d490324ce599ffc8089ca5d2aec4ed0c41fa51a35399cedd8c"
+    }
+  ],
+  "palette": [
+    {
+      "name": "tide",
+      "hex": "#ACDCFF",
+      "role": "primary"
+    },
+    {
+      "name": "petal",
+      "hex": "#FFC0DE",
+      "role": "secondary"
+    },
+    {
+      "name": "zest",
+      "hex": "#FFEF73",
+      "role": "accent"
+    },
+    {
+      "name": "foam",
+      "hex": "#A9F5CB",
+      "role": "accent"
+    },
+    {
+      "name": "ink",
+      "hex": "#101113",
+      "role": "text"
+    },
+    {
+      "name": "linen",
+      "hex": "#FAF8F0",
+      "role": "background"
+    }
+  ],
+  "typography": [
+    {
+      "role": "headline",
+      "family": "Inter",
+      "weight": 700,
+      "source": "user_supplied",
+      "license": "SIL Open Font License 1.1",
+      "file": "assets/Inter-700.woff2",
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    {
+      "role": "body",
+      "family": "Inter",
+      "weight": 400,
+      "source": "user_supplied",
+      "license": "SIL Open Font License 1.1",
+      "file": "assets/Inter-400.woff2",
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    }
+  ],
+  "voice": {
+    "tone": [
+      "direct",
+      "playful",
+      "active"
+    ],
+    "reading_level": null,
+    "do": [],
+    "dont": []
+  },
+  "copy_rules": {
+    "banned_words": [],
+    "required_lines": [],
+    "trademark_marks": {}
+  },
+  "cta_style": {
+    "shape": null,
+    "case": null,
+    "verbs": []
+  },
+  "imagery": {
+    "style_sentence": null,
+    "avoid": []
+  },
+  "disclosure": {
+    "ai_label_text": null,
+    "placement": null
+  },
+  "missing": [
+    "cta_style.case",
+    "cta_style.shape",
+    "disclosure.ai_label_text",
+    "disclosure.placement",
+    "imagery.style_sentence",
+    "logos.1.clear_space_ratio",
+    "logos.2.clear_space_ratio",
+    "logos.3.clear_space_ratio",
+    "logos.4.clear_space_ratio",
+    "source.authorized_by",
+    "source.retrieved_at",
+    "voice.reading_level"
+  ],
+  "status": "draft",
+  "approval": null
+}

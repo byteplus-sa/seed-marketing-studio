@@ -61,7 +61,8 @@ implicit. Slash-command discovery depends on the host agent.
 | Original short stories around any product | `seedance-drama-ads` |
 | Authorized testimonials and customer stories | `seedance-testimonial-ads` |
 | Deadpan sketches and fictional mockumentary ads | `seedance-deadpan-ads` |
-| Editorial fashion films and first-person ads | `seedance-fashion-ads`, `seedance-pov-ads` |
+| Runway films, moving lookbooks and collection campaigns | [`seedance-fashion-ads`](.agents/skills/seedance-fashion-ads/SKILL.md) · [Runway example](.agents/skills/seedance-fashion-ads/references/runway-example.md) |
+| First-person ads | `seedance-pov-ads` |
 | Handcrafted animation and practical-illusion ads | `seedance-handcrafted-ads`, `seedance-practical-illusion-ads` |
 | Match-cut transformations and connected product worlds | `seedance-match-cut-ads` |
 | Cinematic TVCs and brand films | `brief-intake`, `film-production`. Use `seedance-shot-design` for requested or difficult coverage. |
@@ -81,6 +82,7 @@ implicit. Slash-command discovery depends on the host agent.
 | Musical and product-sound-led ads | `seedance-musical-ads` |
 | Song-led music videos | `seedance-music-video` |
 | Brand kit and product card from a URL | `brand-kit`, `product-intake` |
+| Illustrated brand book in standalone HTML, editable HTML/CSS and widescreen PDF | [`brand-kit` export](.agents/skills/brand-kit/references/brand-book.md) · [BytePlus sample](.agents/skills/brand-kit/assets/example/byteplus/README.md) |
 | Hook, angle, talent, language, market and ratio test variants | `ad-variant-matrix`, `seedance-ugc-ads` (hooks, settings, script formulas) |
 | Static ad grids and marketplace product shots | `static-ad-batch`, `seedream-product-shot` |
 | Per-placement cuts, captions and pre-spend QA | `ad-delivery-formats`, `ad-captions`, `ad-creative-check` |
@@ -283,7 +285,7 @@ The workspace ships **81 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **brand-kit** | Build, validate and pin a sourced brand kit (logos, palette, fonts, voice, copy rules) in the shared library; unknown values stay null and listed, never invented. |
+| **brand-kit** | Build, validate and pin a sourced brand kit. Export logo studies, colors, type and illustrated applications as standalone HTML, editable HTML/CSS and PDF. |
 | **product-intake** | Turn a product URL or images into a sourced product card: facts with verbatim quotes and statuses plus hashed acquired images; only supported claims reach copy. |
 | **ad-delivery-formats** | Turn one approved ad master into per-placement cuts: regenerate or reframe per ratio, lay out text inside dated safe zones, and check with overlay contact sheets. |
 | **ad-captions** | Write per-language SRT/WebVTT ad captions from the locked script and measured timing, with an optional HyperFrames burn-in layer inside the placement safe zone. |
@@ -301,7 +303,7 @@ The workspace ships **81 skills** locally. Leaf skills are independent; declared
 | **seedance-testimonial-ads** | Adapt supplied customer testimony into ads while preserving exact quotations, qualifiers and the distinction between evidence and illustration. |
 | **seedance-musical-ads** | Design musical and sound-led ads around a sonic product motif, authorized soundtrack, cue map and picture/audio handoff. |
 | **seedance-match-cut-ads** | Design match-cut ad sequences with paired endpoints, explicit cut versus morph intent, source handles and deterministic edit timing. |
-| **seedance-fashion-ads** | Design editorial fashion ads with garment-led coverage, silhouette and fit continuity, material movement and identity constraints. |
+| **seedance-fashion-ads** | Write runway, moving lookbook and collection film prompts with cast blocking, garment motion, styling continuity and brand placement. |
 | **seedance-pov-ads** | Design first-person ads with a declared viewpoint, camera and hand geometry, product interaction and spatial continuity. |
 | **seedance-deadpan-ads** | Write understated comedy and fictional mockumentary ads with sincere objectives, documentary camera logic and controlled reaction timing. |
 | **seedance-handcrafted-ads** | Design material-led stop-motion-look ads with coherent construction, pose cadence, product fidelity and finishing instructions. |

@@ -1,6 +1,6 @@
 ---
 name: seedance-fashion-ads
-description: Write Seedance editorial fashion film ad prompts with garment-led movement and continuity. Use for fashion campaigns, not sizing advice, wardrobe swaps in footage or generic camera presets.
+description: Write Seedance fashion ad prompts for runway films, designer campaigns, moving lookbooks and multi-model collections. Direct casting, garment motion, styling continuity and branding. Excludes sizing advice, garment design and wardrobe swaps in footage.
 ---
 
 # Seedance Fashion Ads
@@ -10,13 +10,28 @@ Own the fashion treatment, coverage contract, complete prompt and post handoff.
 Remain a prompt-only leaf. Do not generate, acquire assets, invoke or load
 sibling skills, render, approve production results or publish.
 
+## Match the request
+
+- **One film** — develop the requested idea and give one paste-ready prompt
+  per requested source. List ordered inputs, settings and finishing notes
+  separately. In each prompt, identify what the indexed references control
+  and how the wearer and garment move.
+- **A collection or series** — give the shared direction once, then map each
+  requested film to its looks, cast and sources. Each source prompt must
+  still work on its own. A list of garments alone sets no film count.
+- **Treatments only** — give distinct creative choices at the requested depth.
+  A direction can be useful before final casting or reference selection.
+- **One correction** — return the replacement passage or a scoped post note.
+  Keep the rest of the concept, selected takes, framing, timing and mix intact.
+  A request to fix existing footage grants no new generation scope.
+
 ## Inputs and Scope
 
-Resolve these from the brief and selected references:
+Resolve the relevant details from the brief and selected references.
 
 - Garment identity, visible views, construction, colour and styling locks.
 - Selected wearer reference or invented cast.
-- Intended reaction, supported product facts, audience and one requested action.
+- Intended reaction, supported product facts, audience and any requested action.
 - Runtime, ratio, placement, recognition deadline and exact approved copy.
 - Source generation count, native cuts versus continuous take, and post latitude.
 - Setting, movement restrictions, audio route and confirmed directorial axes.
@@ -34,9 +49,14 @@ campaign concept. Source-preserving wardrobe replacement is a different task.
 
 ## Reference Loading
 
-- Read [worked example](references/worked-example.md) for a complete package.
+- Read [campaign direction](references/campaign-direction.md) for treatment
+  options, runway staging, ensemble casting, reference adaptation or brand repair.
+- Read the [single-look example](references/worked-example.md) for one jacket
+  with native cuts or the [runway example](references/runway-example.md) for
+  two wearers in one continuous take and a scoped revision.
 - Read [evaluation cases](references/evaluation-cases.md) when testing or
-  modifying the method, especially garment continuity and scoped repairs.
+  modifying the method. Use the [campaign cases](evals/evals.json) to test
+  casting, film counts, mark placement and reference boundaries offline.
 
 These hypothetical references establish no real campaign, asset approval,
 performance evidence or default brand, cast, market or colour.
@@ -91,6 +111,27 @@ Constrain the turn to evidenced views or request additional evidence. A
 different colourway or styling state is a separate proposal, not continuity.
 Preserve the selected person’s appearance across the requested views.
 
+### Cast and style a collection
+
+When more than one look or wearer appears, map each pairing once. Use the
+brief's stable IDs even if the presentation order changes.
+
+| Film / source / beat | Wearer and evidence | Look and evidence | Visible state | Next appearance |
+| --- | --- | --- | --- | --- |
+| ID or time span | Identity, hair, stance, lane | Garment ID, view, ordered reference | Layers, closures, mark, carried pieces | Same state or specified change |
+
+Record which wearer owns each bag, layer and accessory. An item-only image
+can establish construction. An on-body view can establish styling and drape.
+Neither establishes an unseen side. A later companion portrait has no role
+in an earlier source unless it was actually bound. When references conflict,
+identify the disputed detail and preserve the selected version.
+
+For a series, choose what makes the films belong together and give each an
+individual event. Compare first images, body actions, garment reveals and
+final poses side by side. If swapping two look IDs leaves both ideas intact,
+tie the action more closely to what makes each piece different. Preserve
+intentional repetition, such as the same walk across several colorways.
+
 ## 3. Choreograph Cloth Through the Body
 
 Choose a movement that reveals the garment without changing it:
@@ -109,6 +150,12 @@ Avoid using wind to excuse random fabric expansion. If wind is requested,
 state direction, affected loose sections and what remains fastened. Preserve
 layer order and prevent a hand from passing through cloth during a gesture.
 Do not make the wearer tug the garment to imply a fit result without evidence.
+
+On a runway, place each wearer at entry, at the point of closest approach
+and at the finish. State the order of steps or pauses that changes who draws
+attention. Give crossing bodies distinct paths and name what the viewer can
+still see during overlap. Re-establish each silhouette after separation.
+Resolve screen direction from the actual camera position.
 
 ## 4. Design Coverage Around Construction
 
@@ -152,7 +199,8 @@ by role; planning boards are not identity references.
 Separate request intent from prompt prose: source count, duration, ratio,
 requested supported target and audio behavior. The caller verifies live model
 capabilities. For silence or post-only audio, specify `generate_audio: false`
-when supported; an authorized route returning audio must discard or mute it.
+when supported. If the selected route returns sound, confirm mute or discard
+scope before changing it. Preserve native audio by default.
 Requested native sound needs actual listening later, not imagined approval.
 
 Keep generated footage free of added overlay text, logos, CTA and captions.
@@ -162,6 +210,12 @@ reference; conditioning does not guarantee lettering or pattern fidelity.
 When exact garment imagery is mandatory, propose approved photography or
 compositing with adequate views and cloth occlusion, not a fidelity guarantee.
 Do not silently erase canonical branding to make a defect disappear.
+
+For each visible mark, distinguish an acquired garment detail, a requested
+post layer and branding carried over from a guide. Specify the approved
+variant, surface and timing. Keep typography and free-standing artwork out
+of generation. A tracked print must follow folds and occlusion. A screen
+signature needs a clean reading area and separate placement instructions.
 
 Give post the intended cuts, matching garment states, handles, sound ownership,
 closing hold and verified placement safe-zone source. Unknown margins remain
@@ -193,6 +247,12 @@ body/cloth causality, visible construction, supported claims and readable finish
 Playback is required for continuity; stills cannot prove cloth motion. Report
 missing evidence as untested. Never invent testimonials or efficacy evidence,
 claim real capture, or predict sales, conversion or platform acceptance.
+
+For a wardrobe or logo concern, identify the affected look, surface and
+reported span. Ask the caller to check adjacent frames, the complete movement
+and the finishing resolution against the selected artwork. Keep the original
+soundtrack on a picture-only repair. A revised prompt describes intent and
+cannot establish that an existing clip has been corrected.
 
 ## Composition Hints
 

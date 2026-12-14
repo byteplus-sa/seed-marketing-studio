@@ -1,22 +1,29 @@
 ---
 name: brand-kit
-description: >-
-  Build, validate and pin a machine-readable brand kit (logos, palette,
-  typography, voice, copy rules, CTA style, imagery sentence, disclosure text)
-  from the brand's own website, user-supplied files or manual input, stored once
-  in the shared library and pinned by SHA-256 per campaign. Never invents a
-  value: unknowns stay null and listed. Use when a campaign needs brand
-  identity, a kit is created or updated, or a kit must be checked before use.
-  Does not generate media, write ad copy or approve rights.
+description: Build, validate or pin a sourced brand kit. Export a brand book (brandbook) or identity guide as standalone HTML, editable HTML/CSS and PDF. Use for logos, color, type, applications, voice and copy rules.
 ---
 
 # Brand Kit
 
-One brand record that every prompt, graphic and review step reads. This leaf
-skill extracts, records and validates; it does not write prompts, render
-graphics or generate media. Compose with `html-graphic-render`, HyperFrames
+One brand record supplies the facts for the visual guide, prompts, graphics
+and review. This skill extracts and validates brand data and typesets its own
+guide. Copywriting, media generation and rights approval stay outside its scope.
+Compose with `html-graphic-render`, HyperFrames
 compositions, Seedream/Seedance prompt skills and `prompt-review`, which read
 the kit as described in [consumers](references/consumers.md).
+
+**For a brand book, guidelines PDF or visual identity manual**, follow
+[Brand book export](references/brand-book.md). Reuse a validated kit or build
+one below. Deliver a standalone HTML book, editable source and matching PDF.
+Review each page and keep draft labels visible. Simple kit, validation and
+pin requests need no book export.
+
+**Examples** · For a completed editorial reference, open the BytePlus sample
+[HTML](assets/example/byteplus/BytePlus-Brand-Book.html) or
+[PDF](assets/example/byteplus/BytePlus-Brand-Book.pdf). Its
+[source notes](assets/example/byteplus/README.md) explain the custom pages.
+Use the [fictional kit](assets/example/vylo/brand.json) to test the exporter.
+Keep each example's artwork, copy, measurements and colors within that example.
 
 **Three non-negotiables:**
 

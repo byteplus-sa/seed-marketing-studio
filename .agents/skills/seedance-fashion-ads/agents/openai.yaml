@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance Fashion Ads"
+  short_description: "Direct runway films, moving lookbooks and fashion ads"
+  default_prompt: "Use $seedance-fashion-ads to turn my brief into a fashion film treatment and paste-ready Seedance prompts. Preserve the selected cast, garment details and source count. Separate reference roles, settings and post instructions."

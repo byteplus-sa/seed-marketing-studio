@@ -112,7 +112,8 @@ No generated dialogue or soundtrack.
 Request intent: one ten-second 4:5 source, requested supported delivery target,
 `generate_audio: false` where supported. Duration/target support is caller-verified;
 an unsupported combination requires a decision, not extra sources.
-An explicitly authorized route returning sound must have that track muted.
+If the selected route returns sound, confirm mute or discard scope before
+changing it. Preserve the original recording.
 
 The hypothetical project uses default review with approve-for-me for later
 inspected selections. New Seedance 2.5 production uses `resolution: "480p"` and
