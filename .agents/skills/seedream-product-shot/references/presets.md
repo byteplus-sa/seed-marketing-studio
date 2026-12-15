@@ -5,20 +5,48 @@ Read [the entrypoint](../SKILL.md) first for routes, inputs and QA.
 
 Placeholders in square brackets come from the approved product descriptor, the
 brand kit or the brief. `[product descriptor]` is the approved descriptor copied
-word for word. Every preset shares this References block and Constraints tail:
+word for word. Every preset shares this References block:
 
 ```text
 References:
 @Image 1: approved product reference — shape, proportions, materials, colors, label layout
+```
 
-Constraints (shared tail):
-Use the exact shape, proportions, materials, colors and label layout of the product in @Image 1. One product only. No added text, letters, numbers or logos beyond the product's own label, no watermark, no duplicate products, no cropped product edges.
+The Constraints tail matches the preset's actual output. Pick the tail for what
+the selected route draws:
+
+**Empty plate** (plate + composite route; the generation draws no product),
+`plate tail`:
+
+```text
+Constraints (empty plate, zero products):
+Leave the product slot and shadow area empty; do not draw the product, its shape, label or branding. Use @Image 1 only for the product's size and the light direction. No added text, letters, numbers or logos, no watermark, no second product or prop shaped like one.
+```
+
+**Whole product** (packshot or generated I2I showing the complete product),
+`whole-product tail`:
+
+```text
+Constraints (whole product):
+Use the exact shape, proportions, materials, colors and label layout of the product in @Image 1. One product only, shown whole inside the frame with the preset's margin; no duplicate products, no cropped product edges. No added text, letters, numbers or logos beyond the product's own label, no watermark.
+```
+
+**Macro detail** (deliberate close-up crop), `macro-detail tail`:
+
+```text
+Constraints (macro detail):
+Preserve the bound material, texture and detail from @Image 1; the crop is deliberate, not an accidental cut-off. One product, framed at the bound detail; a partial label is allowed, kept soft or out of focus, never re-lettered. No added text, letters, numbers or logos, no watermark, no second product.
 ```
 
 For a **plate** (plate + composite route), replace the Subject with the plate
 Subject shown in the preset, drop `@Image 1` from the shape binding and keep it
 only as a scale and light reference: "Use @Image 1 only for the product's size
 and the light direction; do not draw the product."
+
+A mixed preset lists both a plate Subject and a generated Subject. Pair the plate
+Subject with the plate tail (plate + composite route) and the generated Subject
+with the whole-product tail (generated I2I route); do not apply one preset-wide
+tail to both forms.
 
 - [studio-white](#studio-white)
 - [color-pop](#color-pop)
@@ -46,7 +74,7 @@ Setting: Isolated on a pure white seamless background, one flat even field of pu
 Style: Photorealistic e-commerce packshot, true material texture, accurate color.
 Lighting: Soft, even, shadowless high-key studio light, neutral white balance, controlled highlights on [gloss/metal/glass].
 Composition: The product fills most of the frame with an even margin on every side, nothing touching the edges, deep focus across the product.
-Constraints: shared tail; no props, no hands, no reflections of other objects, no contact shadow band.
+Constraints: whole-product tail; no props, no hands, no reflections of other objects, no contact shadow band.
 ```
 
 QA extra: white-background check with the target marketplace's tolerance.
@@ -64,7 +92,7 @@ Setting: A saturated [color name] seamless backdrop and floor, hex [#RRGGBB from
 Style: Bold commercial product photography, clean graphic shapes, [brand imagery sentence].
 Lighting: One hard key light from [upper left], a defined shadow cast to the [right], gentle fill so the product's own colors stay true.
 Composition: Product centered in the lower two thirds, [upper third left clear for copy], generous margin.
-Constraints: shared tail; backdrop is one flat color with no texture or gradient.
+Constraints: plate tail for the plate Subject; whole-product tail for the generated Subject; backdrop is one flat color with no texture or gradient.
 ```
 
 QA extra: measure the backdrop with `--target '#RRGGBB'`; confirm product colors
@@ -82,7 +110,7 @@ Setting: [neutral tabletop or shelf from the brief], muted [palette words], soft
 Style: Editorial still-life photography, considered negative space, [brand imagery sentence].
 Lighting: Directional soft window light from [side], long gentle shadows, natural falloff.
 Composition: Product on the [left/right] third, companions secondary and partly out of focus, 50mm-equivalent perspective.
-Constraints: shared tail; companion objects plain, no readable text or logos on them.
+Constraints: whole-product tail; companion objects plain, no readable text or logos on them.
 ```
 
 ## macro-detail
@@ -97,7 +125,7 @@ Setting: Out-of-focus continuation of the product, no other objects.
 Style: Macro product photography, true micro-texture, crisp focal plane.
 Lighting: Gentle raking light from [side] to reveal texture, controlled specular highlight.
 Composition: The detail sharp across a thin focal plane, soft falloff, [any partial label area out of focus].
-Constraints: shared tail; partial label areas soft, not re-lettered.
+Constraints: macro-detail tail; partial label areas soft, not re-lettered.
 ```
 
 ## in-use
@@ -112,7 +140,7 @@ Setting: [real use context from the brief], tidy and plausible.
 Style: Natural commercial photography, believable materials, [brand imagery sentence].
 Lighting: [named practical or window source], soft and realistic.
 Composition: The product and the operated part sharp and unobstructed, the person secondary, [ratio-appropriate framing].
-Constraints: shared tail; anatomically correct hands with five fingers each, no exaggerated result effects.
+Constraints: whole-product tail; anatomically correct hands with five fingers each, no exaggerated result effects.
 ```
 
 ## faceless-hands
@@ -126,7 +154,7 @@ Setting: [plain backdrop or soft context from the brief].
 Style: Clean commercial photography, [brand imagery sentence].
 Lighting: Soft frontal key with gentle fill, neutral white balance.
 Composition: Hands and product centered, the product's front facing camera and unobstructed by fingers, [copy space if needed].
-Constraints: shared tail; exactly two hands, five fingers each, natural grip, no rings or jewellery unless the brief asks.
+Constraints: whole-product tail; exactly two hands, five fingers each, natural grip, no rings or jewellery unless the brief asks.
 ```
 
 ## flat-lay
@@ -142,7 +170,7 @@ Setting: [surface from the brief or brand palette color, hex if used].
 Style: Overhead flat-lay photography, orderly spacing, [brand imagery sentence].
 Lighting: Soft, even overhead light, short soft shadows.
 Composition: Straight-down camera, product at center, companions balanced with consistent spacing, nothing touching the frame edge.
-Constraints: shared tail; companions plain, nothing printed on them.
+Constraints: plate tail for the plate Subject; whole-product tail for the generated Subject; companions plain, nothing printed on them.
 ```
 
 ## lifestyle
@@ -157,7 +185,7 @@ Setting: [setting details from the brief], lived-in but uncluttered, no visible 
 Style: Lifestyle photography, natural color, [brand imagery sentence].
 Lighting: [time of day and named source from the brief].
 Composition: Product in the foreground [third], sharp, setting softly out of focus, [copy space if needed].
-Constraints: shared tail; no other products with logos, no readable signage.
+Constraints: whole-product tail; no other products with logos, no readable signage.
 ```
 
 ## hero-plinth
@@ -172,7 +200,7 @@ Setting: [backdrop color from the brand kit, hex] with a soft gradient falloff b
 Style: Premium product hero photography, sculpted forms, [brand imagery sentence].
 Lighting: Soft key from [front left], a clean rim light outlining the product's edge, gentle falloff into the background.
 Composition: Plinth centered low, product top-center, [copy area above or beside], generous margin.
-Constraints: shared tail; plinth plain with nothing printed.
+Constraints: plate tail for the plate Subject; whole-product tail for the generated Subject; plinth plain with nothing printed.
 ```
 
 ## marketplace-dark
@@ -187,7 +215,7 @@ Setting: A deep charcoal seamless background, hex [#1C1C1E or brand dark], one c
 Style: Low-key product photography, rich blacks without crushed detail.
 Lighting: Two soft rim lights from behind left and right, a low frontal fill so the label face stays readable.
 Composition: Product centered with an even margin.
-Constraints: shared tail; no fog, sparks or particles.
+Constraints: plate tail; no fog, sparks or particles.
 ```
 
 QA extra: `--target` set to the dark hex; check that the product's dark parts
@@ -204,7 +232,7 @@ Setting: A soft pastel [color name] seamless background, hex [#RRGGBB from the b
 Style: Light, airy product photography, gentle saturation.
 Lighting: Large soft frontal light, very soft shadow directly beneath the product.
 Composition: Product centered with an even margin.
-Constraints: shared tail; no gradient, texture or props.
+Constraints: plate tail; no gradient, texture or props.
 ```
 
 ## marketplace-surreal-3d
@@ -220,5 +248,5 @@ Setting: A minimal surreal 3D set, matte clay-like surfaces, soft infinite backd
 Style: Clean 3D render look, soft global illumination, [brand imagery sentence].
 Lighting: Soft area light from above, gentle ambient occlusion in the contact areas.
 Composition: Product centered or on the [left] third, shapes framing it without overlapping its front face.
-Constraints: shared tail; shapes plain, no text or symbols on any surface.
+Constraints: whole-product tail; shapes plain, no text or symbols on any surface.
 ```
