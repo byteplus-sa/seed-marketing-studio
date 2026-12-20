@@ -6,7 +6,7 @@
       "before_lines": 1336,
       "after_lines": 200,
       "before_bytes": 62913,
-      "entry_bytes": 11578,
+      "entry_bytes": 11528,
       "references": [
         ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
         ".agents/skills/seedance-prompt/references/keyframes-storyboards-blockouts.md",
@@ -30,7 +30,7 @@
           ".agents/skills/seedance-prompt/SKILL.md",
           ".agents/skills/seedance-prompt/references/scene-action.md"
         ],
-        "loaded_bytes": 22709,
+        "loaded_bytes": 22659,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
@@ -210,9 +210,9 @@
     {
       "skill": "seedance-music-video",
       "before_lines": 510,
-      "after_lines": 487,
+      "after_lines": 485,
       "before_bytes": 23387,
-      "entry_bytes": 25139,
+      "entry_bytes": 25068,
       "references": [
         ".agents/skills/seedance-music-video/references/music-repairs.md",
         ".agents/skills/seedance-music-video/references/music-video-recipes.md",
@@ -227,7 +227,7 @@
         "files": [
           ".agents/skills/seedance-music-video/SKILL.md"
         ],
-        "loaded_bytes": 25139,
+        "loaded_bytes": 25068,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     }

@@ -242,7 +242,7 @@ approval_mode: approve_for_me
 
 Missing fields use these defaults for new actions only; invalid values fail.
 Default review means minimal preflight and final sanity, one image and
-draft-first video. Strict review retains detailed checks and three-image
+the verified video stage. Strict review retains detailed checks and three-image
 sampling. Retained native bindings require explicit `resolution: "480p"` and boolean `draft: true` on every new generation. Other models follow their verified native, ordinary or optional absent preview profile. Keep unknown controls unresolved.
 Do not load strict checklists or request a prompt
 review report in default mode unless explicitly requested or required by

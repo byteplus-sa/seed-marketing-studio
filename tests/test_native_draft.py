@@ -121,7 +121,7 @@ class NativeDraftTests(unittest.TestCase):
         self.assertIs(request["params"]["draft"], True)
 
     def test_other_models_use_plain_480p_without_invented_draft(self):
-        for model in ("seedance-2-0-fast", "seedance-2-50", "other-video-model"):
+        for model in ("seedance-2-0-fast", "other-video-model"):
             self.caps["model"] = model
             request = self.request({"resolution": "480p"})
             self.assertEqual(
@@ -252,6 +252,7 @@ class NativeDraftTests(unittest.TestCase):
             approval_mode=request.get("approval_mode"),
             project_sha256=request.get("project_sha256"),
             execution_profile=validate_request.execution_profile(request),
+            execution_stage=validate_request.execution_stage(request),
         )
 
     def final_request(self, source):

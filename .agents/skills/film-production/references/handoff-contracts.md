@@ -66,19 +66,26 @@ uses explicit `resolution: "480p"` and boolean `draft: true`; a delivery target
 alone does not bypass it. Resolve schema or transport conflicts, never silently
 fall back to non-draft 2.5.
 
-Pass the selected 480p draft paths and hashes, its provider task ID, passing
+Use the [execution profile](../../../contracts/seedance-execution-profiles.md)
+to determine whether the final needs a selected source. For an authorized
+direct final with no required preview, pass the reviewed final request
+without a source ID. Never add a paid preview by default.
+
+For a required preview, pass its paths and hashes, provider task ID, passing
 review and selection records, exact prompt snapshot, ordered approved reference
 hashes, requested audio behavior and delivery resolution. For multi-shot work,
 include the reviewed draft assembly and picture/audio decisions. Record verified
 promotion constraints; retained native bindings cannot skip native Draft.
 
-- A native Draft (`draft: true`) is promoted by its `draft_task_id` with only
-  the output settings (`resolution`, `watermark`, optional chaining fields);
-  the provider reuses its prompt, references, seed, duration and audio. Any
-  input change means a new Draft, not a promotion.
-- For other bindings, use the verified ordinary preview resolution when the operation requires one. An evidenced optional absent preview is valid. An ordinary preview cannot be promoted. Its separately registered final may change picture, timing and audio.
+- Promote only a selected successful native Draft with verified promotion
+  support. Keep the original prompt, references, seed, duration and audio.
+  Send the eligible `draft_task_id` with supported output controls. Any
+  creative change requires a new take at the required stage.
+- An ordinary preview is separately authorized, paid and non-promotable.
+  Use a fresh final with matching creative inputs and the selected source
+  decision. Omit both Draft fields. The picture, timing and audio may vary.
 
-Either way, register and run mode-appropriate preflight on the final request as a new operation, then
+For every route, register and run mode-appropriate preflight on the final request as a new operation, then
 inspect its output again (playback, speech-to-text, listening) and select it
 before updating placed takes.
 

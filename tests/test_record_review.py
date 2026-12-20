@@ -232,7 +232,9 @@ class PreparedRequestReviewTests(unittest.TestCase):
             ]
         elif kind == "preview":
             fixture.caps = test_seedance_capability_profiles.profile()
+            fixture.caps["model"] = "fixture-seedance-future"
             arguments = fixture.argv({"resolution": "720p"}, fixture.caps["model"])
+            arguments += ["--execution-stage", "ordinary_preview"]
         else:
             arguments = fixture.argv({"resolution": "480p", "draft": True})
         if kind != "legacy":

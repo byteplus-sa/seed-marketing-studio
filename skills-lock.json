@@ -68,7 +68,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "7b2aec50359fddf7f8574818b9130e4a9c5aa3a34ace341cac999d004f5a54ac",
+      "computedHash": "286784734a87235d163fef2a63da1b9c003feebbb0fd02ae3a925eaef2f55e60",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "color-grade-palettes": {
@@ -100,7 +100,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "76de3fdf9197b77e4d429787aff01d182760b1bc52c3573cbdba417b98ce2fcb",
+      "computedHash": "1c512b4de79acede2ffa9cb90a80acc2205fe112c0f5ee98212bd92a4eb39a37",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "html-graphic-render": {
@@ -204,7 +204,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-ai-avatar/SKILL.md",
-      "computedHash": "dec68171439a6d94df5807035a32b5c0410b6f78c55681915c31c844a1e99b6b"
+      "computedHash": "2b50c294967741abba7db2b524d263dd50a0c52b5d902106d58802f921f89b73"
     },
     "seedance-animation-styles": {
       "source": "./local",
@@ -222,7 +222,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-camera-presets/SKILL.md",
-      "computedHash": "460d29253fbb5ecca82d348385f1791fec4480be9480c7508f6cc9789144f681"
+      "computedHash": "5b4a8fe179d91b498a2231f9cbe43d3e414778994b02d2e597cff0790637449f"
     },
     "seedance-cgi-advertising": {
       "source": "./local",
@@ -241,13 +241,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-effects-studio/SKILL.md",
-      "computedHash": "ebd920aeb551500e798e68f13ad5f530490dee9f00dcfbaaeef7a7411c54d178"
+      "computedHash": "801886a957208ba3e31c84e85bfcded3a338621b1da36d7d5daa65f182da8e79"
     },
     "seedance-frame-break": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-frame-break/SKILL.md",
-      "computedHash": "2bcba768b2e239741d8a04120fe7153067fb9d688dc97622e601d3b8bce430b0"
+      "computedHash": "6a8f48ac0e42523a5df994a48b7f79feb837281529351a61e2215685d9bcf19c"
     },
     "seedance-cinematic-broll-ads": {
       "source": "./local",
@@ -265,7 +265,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lens-presets/SKILL.md",
-      "computedHash": "55a1322ed337baafbf14e06164e4cfa05f358b6adfc80eae8af25dd52beb103f",
+      "computedHash": "952acc2617b826e4e00d463e146548f423b3c012f1992bcfd675e0b11ca7e369",
       "sourceNotes": "Selective Cinema PR #7 adoption from byteplus-sa/seed-cinema-studio at e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e has the identical tree). Marketing overlays preserve exact copy, CTA, claims, product identity, pins, budgets, localization levels, native drafts and independent review modes. No original third-party archive or external archive hash imported."
     },
     "seedance-lighting-presets": {
@@ -296,20 +296,20 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt/SKILL.md",
-      "computedHash": "2e9567796403e4688dd4f01af77d9376923704204e6424673bc42389f546b1d4",
+      "computedHash": "24afa48cf160b57c8694178d1415ccbaae9fe0a0ece0c3ceab9ea7532666cbda",
       "sourceNotes": "Consolidated project-authored Seedance prompt leaf with 2.5-based references and useful 2.0 practices; imported ark-mcp, model defaults and runtime execution profiles unchanged."
     },
     "seedance-prompt-25-dialogue": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt-25-dialogue/SKILL.md",
-      "computedHash": "ad21290fa88d364a2d45262a9c48e71099a7f1a4eb36c13243993a0b6f1e0598"
+      "computedHash": "4a5b395e2e8044f84b48022fb7d52ffce7319092d1bd3197704255a3ea11c88c"
     },
     "seedance-restoration": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-restoration/SKILL.md",
-      "computedHash": "d7ae5e9f79e3c11c6006da40f68bd5ca72317b52131212cbee942f0ea419c225"
+      "computedHash": "c0638e7d227302ac2144031766663a87dfc068d54eebd78c8c2d727700f7fafa"
     },
     "seedance-shot-design": {
       "source": "./local",

@@ -1,26 +1,15 @@
 ---
 name: seedance-effects-studio
-description: >-
-  Orchestrator. Offer a menu of 45 named video effects (street colossus, incline,
-  clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and
-  grab and more), let the user pick one, inspect their photo or clip, write that
-  effect's Seedance 2.5 prompt from its recipe, run prompt-review, submit a 480p
-  draft through ark-mcp, save and QA the take, then promote under the project
-  approval mode. Sequences seedance-prompt, prompt-review, ark-mcp,
-  seed-genjutsu (restyle) (video-to-video effects), the Studio project and the post tools
-  named in each recipe. Use when the user wants a named visual effect applied to
-  their own photo, product or clip, or asks what effects are available. Not for
-  free-form prompts (seedance-prompt), whole-clip restyles that are not on the
-  menu (seed-genjutsu (restyle)), or multi-scene films (film-production).
+description: Orchestrate a named Seedance effect on a photo, product or clip. Offer the 45-effect menu when requested. Use for effect recipes and authorized execution, excluding free-form edits and full films.
 ---
 
 # Seedance Effects Studio
 
 **Declared orchestrator.** This skill owns the sequence pick effect → intake →
-slot fill → prompt → review → freeze → draft → QA → decision. It is exempt from
+slot fill → prompt → review → freeze → generate → QA → decision. It is exempt from
 the leaf-skill rule that a skill never loads another; the specialists it loads
-stay independent and usable alone. It never calls the Ark REST API: submission
-goes through `ark-mcp`.
+stay independent and usable alone. Use the verified project transport for
+submission. Never call the Ark REST API directly.
 
 ## Origin and scope
 
@@ -166,7 +155,7 @@ states what is missing.
 6. **Hash and review.** Save the prompt beside its intended output, resolve
    current capability evidence, and compute the request hash with
    `prepare_request.py` without `--write` or `--register`. Run `prompt-review`
-   bound to that hash (Seedance 2.5 generate; plus Seedream for a generated start
+   bound to that hash (selected Seedance operation plus Seedream for a generated start
    frame). Review inline by default; use a sub-agent only when the user
    explicitly requests sub-agent prompt review for the project or specific
    generation. Resolve CRITICAL and MAJOR findings; a changed prompt byte changes the
@@ -175,17 +164,20 @@ states what is missing.
    capability files and `--write --register` so the prepared operation is in the
    project `task_ids.json` before any submission. Read
    [generation flow](references/generation-flow.md) for the exact calls.
-8. **Draft.** Submit every new retained native 2.5 generation through `ark-mcp` with explicit `resolution: "480p"` and boolean `draft: true` in both review modes, including video-to-video effects. Resolve schema or transport conflicts without dropping the flag. Save the
+8. **Generate.** Check the exact operation and authorized stage. Retained
+   regular 2.5 and covered Premium routes require `resolution: "480p"` and
+   boolean `draft: true` first in both review modes, including edits. Stop on
+   missing required controls. Other profiles use their verified settings.
+   Ordinary previews and direct finals omit Draft controls. Save the
    provider task ID as soon as it is acknowledged. Poll the same task; never
    resubmit after a timeout.
 9. **Persist and QA.** Save the video locally, record bytes, SHA-256 and actual
    media properties, inspect it by playback or frame sampling against the
    recipe's **QA** list, and write down what passed and failed.
-10. **Decide.** Show the draft and the QA result. Offer: accept, revise the prompt
-    (one named change, new review, new draft), or promote to a final with the
-    draft task ID. Promotion follows the project approval mode and existing
-    generation scope, with its own registered operation (see the generation flow).
-    Report available estimates or unknown; costs never gate promotion.
+10. **Decide.** Show the take and QA result. Follow project approval and
+    scope for selection, revision, promotion or a fresh final. Register each
+    new operation and review changed creative inputs again. Report available
+    estimates or unknown. Costs never gate promotion.
     Apply requested **Post** steps (overlay text, split-screen stack, fisheye)
     after picture acceptance. Audio additions require explicit scope.
 
@@ -205,17 +197,18 @@ package; no files, no submission.
 | `v2v-restyle` | Selected source with its soundtrack | Delegate to `seed-genjutsu` (restyle); its rules replace this table. |
 | `composite` | Generated clip plus a deterministic step | FFmpeg stack, HyperFrames overlay or `html-graphic-render` layout named in the recipe |
 
-A first-frame image cannot be combined with reference images. Parameters that the
-live tool does not expose (there is no `camera_fixed` and no seed field) are
-expressed in prose or omitted.
+Verify each role and combination on the selected operation. The paired-frame
+recipe needs both endpoints. Keep unsupported creative suggestions in prose.
+Stop if the route cannot preserve a required input or setting.
 
 Provider rules (details and wording in
 [generation flow](references/generation-flow.md#provider-rules), confidence in
 [evidence status](references/evidence-status.md)):
 
-- A `last_frame` without a `first_frame` is rejected.
+- Check whether `last_frame` requires `first_frame` for this operation.
 - Review generated audio against the requested sound design on the current take.
-- Resolve missing edit-route native Draft support in the schema or transport before submission; do not omit `draft: true`.
+- Resolve edit-route control conflicts before submission, including any
+  required native Draft controls.
 - Check lettering, counts and cut timing against the brief on current outputs.
   Keep requested counts explicit; revise only from current-input evidence.
   Use the recipe's post steps for exact overlays, cuts and cadence.
@@ -228,13 +221,14 @@ Provider rules (details and wording in
    are added in post with HyperFrames or `html-graphic-render`.
 3. **Native generated audio is sufficient unchanged.** Verify supported
    controls and describe the brief's sound intent, including music or ambience.
-   Inspect the draft and final tracks; promotion need not preserve exact audio.
+   Inspect every take and final track. Sound may change between takes.
    Silence, exact-master attachment and post beds require explicit scope.
    Report sound defects instead of silently muting, normalizing or repairing.
 4. **Counts are explicit** at every timestamp, copies share one face and one
    outfit, and the reported count is the one found on a full-size frame.
-5. **Always a draft first.** 480p native draft, inspect, then select and
-   promote under the project approval mode.
+5. **Respect the stage.** Select and inspect any required preview. Promote
+   only a selected eligible native Draft on a verified route. An ordinary
+   preview needs a fresh authorized final. Verify final picture and sound.
    Never submit the same paid generation twice or through two transports; an
    ambiguous timeout is reconciled, not retried.
 6. **Identity references are labelled.** A reference image gets "use only for the

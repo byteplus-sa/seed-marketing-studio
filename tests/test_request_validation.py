@@ -1,6 +1,5 @@
 import copy
 import hashlib
-import importlib.util
 import json
 import sys
 import tempfile
@@ -8,12 +7,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location(
-    "request_validation", ROOT / ".agents/scripts/validate_request.py"
-)
-validation = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = validation
-SPEC.loader.exec_module(validation)
+sys.path.insert(0, str(ROOT / ".agents/scripts"))
+import validate_request as validation
 
 
 class RequestValidationTests(unittest.TestCase):

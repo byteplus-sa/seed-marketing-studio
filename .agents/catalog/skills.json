@@ -336,7 +336,7 @@
     },
     "seedance-effects-studio": {
       "kind": "orchestrator",
-      "description": "Orchestrator. Offer a menu of 45 named video effects (street colossus, incline, clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and grab and more), let the user pick one, inspect their photo or clip, write that effect's Seedance 2.5 prompt from its recipe, run prompt-review, submit a 480p draft through ark-mcp, save and QA the take, then promote under the project approval mode. Sequences seedance-prompt, prompt-review, ark-mcp, seed-genjutsu (restyle) (video-to-video effects), the Studio project and the post tools named in each recipe. Use when the user wants a named visual effect applied to their own photo, product or clip, or asks what effects are available. Not for free-form prompts (seedance-prompt), whole-clip restyles that are not on the menu (seed-genjutsu (restyle)), or multi-scene films (film-production).",
+      "description": "Orchestrate a named Seedance effect on a photo, product or clip. Offer the 45-effect menu when requested. Use for effect recipes and authorized execution, excluding free-form edits and full films.",
       "readme_summary": "Select a named effect recipe for the current source, preserve observed identity and wardrobe, and validate supported generation in the owning project's workflow.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -345,8 +345,8 @@
     },
     "seedance-frame-break": {
       "kind": "leaf",
-      "description": "Write and QA Seedance 2.5 prompts for the frame-break pop-out effect (3D billboard look): two solid black bars at the top and bottom of a 16:9 frame with the subject's nearest limbs or clothing drawn in front of the bars in full colour, so the subject bursts toward the viewer. Covers the three-layer prompt contract, four timed stages with observable End states, a fixed camera, scenic backdrops, a product-hero variant, failure repairs and a frame-based pixel check of bar thickness and overlap. Use for pop-out, frame-break, 3D billboard, a character bursting out of black bars, or a product hero ad whose product breaks the frame. Not for ordinary cinematic letterbox, general camera moves (seedance-camera-presets), the base prompt grammar (seedance-prompt), edits to existing footage, or task submission.",
-      "readme_summary": "Write and QA Seedance 2.5 frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap.",
+      "description": "Write and QA Seedance prompts for the frame-break pop-out effect (3D billboard look): two solid black bars at the top and bottom of a 16:9 frame with the subject's nearest limbs or clothing drawn in front of the bars in full colour, so the subject bursts toward the viewer. Covers the three-layer prompt contract, four timed stages with observable End states, a fixed camera, scenic backdrops, a product-hero variant, failure repairs and a frame-based pixel check of bar thickness and overlap. Use for pop-out, frame-break, 3D billboard, a character bursting out of black bars, or a product hero ad whose product breaks the frame. Not for ordinary cinematic letterbox, general camera moves (seedance-camera-presets), the base prompt grammar (seedance-prompt), edits to existing footage, or task submission.",
+      "readme_summary": "Write and QA Seedance frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -418,7 +418,7 @@
     "seedance-prompt": {
       "kind": "leaf",
       "description": "Write and refine Seedance video prompts, including reference, edit and extension briefs. Use for any Seedance model. Do not use for image prompts, media execution or account setup.",
-      "readme_summary": "Compose Seedance prompts, edits and extensions with flexible 2.5-based guidance, ordered references and source locks; preserve exact models and verify executable controls separately.",
+      "readme_summary": "Seedance prompt composition, ordered references, source-preserving edits and extensions for any selected model. Keep source locks and verify execution settings separately.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

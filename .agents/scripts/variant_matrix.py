@@ -12,7 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from prepare_request import ordinary_final_binding, parse_params
+from prepare_request import default_operation_id, ordinary_final_binding, parse_params
 from ruamel.yaml.error import YAMLError
 from validate_request import (
     Finding,
@@ -23,6 +23,7 @@ from validate_request import (
     preview_params,
     profile_findings,
     project_review_mode,
+    requires_video_profile,
     schema_findings,
 )
 
@@ -49,7 +50,6 @@ HOOK_MIN_DURATION_S = 4
 DRAFT_RESOLUTION = "480p"
 PLACEHOLDER = re.compile(r"\{([a-z]+)\}")
 TAKE = re.compile(r"^t\d{2}$")
-RESOLUTION = re.compile(r"^\d{3,4}p$")
 STEP_SKILLS = {
     "object-swap": ["seed-genjutsu"],
     "motion-recast": ["seed-genjutsu"],
@@ -686,6 +686,17 @@ def staged_steps(row: dict[str, Any], stage: str) -> list[dict[str, Any]]:
     return [step for step in owned_steps(row) if staged(step, stage)]
 
 
+def video_execution_stage(options: argparse.Namespace, selected: bool) -> str | None:
+    if not requires_video_profile(options.video_model):
+        return None
+    if options.stage == "draft":
+        kind = options.execution_profile["evidence"]["preview"]["kind"]
+        if kind == "none":
+            raise ValueError("No verified preview is available. Select an authorized final stage explicitly.")
+        return "native_draft" if kind == "native_draft" else "ordinary_preview"
+    return "ordinary_final" if selected else "direct_final"
+
+
 def operation_commands(
     project: str, row: dict[str, Any], options: argparse.Namespace
 ) -> list[dict[str, Any]]:
@@ -734,7 +745,7 @@ def operation_commands(
             options.audio_model if audio else options.video_model,
             "--operation",
             options.audio_operation if audio else options.video_operation,
-            *operation_binding_flags(options, audio),
+            *operation_binding_flags(options, audio, selected is not None),
             *(
                 ["--ordinary-final-source", selected["intent"]["source_operation_id"],
                  "--ordinary-final-decision", selected["intent"]["decision_path"],
@@ -877,7 +888,7 @@ def unresolved(value: str | None) -> bool:
     return not value or not value.strip() or "<" in value or ">" in value
 
 
-def operation_binding_flags(options: argparse.Namespace, audio: bool) -> list[str]:
+def operation_binding_flags(options: argparse.Namespace, audio: bool, selected: bool = False) -> list[str]:
     capabilities = options.audio_capabilities or options.capabilities if audio else options.capabilities
     provider = options.audio_expected_provider or options.expected_provider if audio else options.expected_provider
     revision = options.audio_expected_tool_schema_revision or options.expected_tool_schema_revision if audio else options.expected_tool_schema_revision
@@ -885,6 +896,8 @@ def operation_binding_flags(options: argparse.Namespace, audio: bool) -> list[st
     binding = getattr(options, "audio_execution_profile" if audio else "execution_profile", None)
     if binding is not None:
         flags += ["--expected-provider", provider, "--expected-tool-schema-revision", revision]
+    if not audio and (stage := video_execution_stage(options, selected)):
+        flags += ["--execution-stage", stage]
     return flags
 
 
@@ -928,7 +941,7 @@ def option_findings(
         findings.append(
             Finding(
                 "seedance.draft_promotion",
-                "Seedance 2.5 starts with --stage draft in both review modes. "
+                "Native previews start with --stage draft in both review modes. "
                 "For finals, prepare each selected native draft_task_id with only "
                 "supported output settings; this matrix has no per-row draft task "
                 "selection and cannot emit native promotions. A delivery target "
@@ -939,20 +952,12 @@ def option_findings(
     if (
         routes - AUDIO_ROUTES - DELIVERY_ROUTES
         and options.stage != "draft"
-        and (
-            not options.final_resolution
-            or not RESOLUTION.fullmatch(options.final_resolution)
-            or (
-                options.stage == "final"
-                and options.final_resolution == DRAFT_RESOLUTION
-            )
-        )
+        and unresolved(options.final_resolution)
     ):
         findings.append(
             Finding(
                 "register.final_resolution",
-                "Production/final video needs --final-resolution at the delivery "
-                "target; --stage final at 480p reuses the selected draft instead",
+                "Production/final video needs a verified --final-resolution at the delivery target",
                 "--final-resolution",
             )
         )
@@ -1022,7 +1027,13 @@ def matrix_profile_findings(rows: list[dict[str, Any]], options: argparse.Namesp
             if not separator or not colon or not row_name or not source_id or not decision or row_name in selections:
                 raise ValueError("Expected unique --ordinary-final-selection <row>=<source-operation>:<decision-path>")
             selections[row_name] = (source_id, decision)
-        executable_rows = {row["name"] for row in rows if staged_steps(row, options.stage)}
+        if selections and (options.stage == "draft" or evidence["preview"]["kind"] != "ordinary"):
+            raise ValueError("Ordinary-final selections require an ordinary final stage")
+        executable_rows = {
+            row["name"] for row in rows if any(
+                step["route"] not in AUDIO_ROUTES | DELIVERY_ROUTES for step in staged_steps(row, options.stage)
+            )
+        }
         if set(selections) - executable_rows:
             raise ValueError("Ordinary-final selection names no executable row")
         for row in rows:
@@ -1030,15 +1041,27 @@ def matrix_profile_findings(rows: list[dict[str, Any]], options: argparse.Namesp
                 route = step["route"]
                 if route in AUDIO_ROUTES | DELIVERY_ROUTES:
                     continue
-                candidate = {**request, "params": parse_params(step_params(route, options)), "references": []}
+                extensions: dict[str, Any] = {"execution_profile": binding}
+                stage = video_execution_stage(options, row["name"] in selections)
+                if stage:
+                    extensions["execution_stage"] = stage
+                candidate = {
+                    **request, "params": parse_params(step_params(route, options)),
+                    "references": [], "extensions": extensions,
+                }
                 if options.stage != "draft" and evidence["preview"]["kind"] == "ordinary":
                     if row["name"] in selections:
                         intent, source = ordinary_final_binding(options.project, *selections[row["name"]])
                         options.ordinary_final_sources[row["name"]] = {"intent": intent, "source": source}
+                        extensions["execution_profile"] = {**binding, "ordinary_final": intent}
+                        if stage:
+                            asset = f"{row['name']}_{options.take}_{options.stage}"
+                            candidate["operation_id"] = default_operation_id(options.video_model, asset)
+                            candidate["asset_id"] = asset
+                            extensions["expected_output"] = f"{row['studio']['directory']}/{asset}{STEP_OUTPUT_SUFFIX.get(route, '.mp4')}"
                         candidate = {
-                            **source, **request,
+                            **source, **candidate, "references": source["references"],
                             "params": parse_params(final_params(source, options)),
-                            "extensions": {"execution_profile": {**binding, "ordinary_final": intent}},
                         }
                         findings.extend(ordinary_final_findings(options.project, candidate))
                     elif evidence["workspace_policy"]["preview_required"]:
@@ -1166,7 +1189,7 @@ def parser() -> argparse.ArgumentParser:
     register.add_argument("--ordinary-final-selection", action="append", default=[])
     register.add_argument("--expected-provider")
     register.add_argument("--expected-tool-schema-revision")
-    register.add_argument("--transport", choices=("ark-mcp", "arkcli", "curl"), default="ark-mcp")
+    register.add_argument("--transport", choices=("ark-mcp", "arkcli", "curl", "seed-mcp"), default="ark-mcp")
     register.add_argument("--stage", choices=("production", "draft", "final"))
     register.add_argument("--final-resolution")
     register.add_argument("--take", default="t01")

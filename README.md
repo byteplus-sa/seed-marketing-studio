@@ -92,11 +92,21 @@ implicit. Slash-command discovery depends on the host agent.
 
 ## Model catalog
 
+**Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+`dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+`draft` entirely, including false, and never use `draft_task_id`. Verify
+the exact operation, output and access on the chosen route. Flash needs
+project-specific access evidence beyond discovery. Keep explicit pins and
+the existing unpinned default. Future Draft and promotion support must each
+be verified separately.
+See [execution profiles](.agents/contracts/seedance-execution-profiles.md) for
+verified stages and [model restrictions](.agents/contracts/seedance-constraints.json) for release limits.
+
 Credentials are resolved from the environment at runtime: `BYTEPLUS_MODELARK_API_KEY` for Seedream and Seedance, and `BYTEPLUS_SEED_AUDIO_API_KEY` for Seed Audio.
 
 | Family | Model(s) | Modality | Key capabilities |
 |---|---|---|---|
-| Seedance | **Seedance 2.5** (default), up to 30 s per pass, 1080p, multimodal references. Seedance 2.0 for 4K, Fast or Mini. | Video | Text-to-video, first/last frame, multimodal references, editing, extension, native audio |
+| Seedance | **Regular Seedance 2.5** (default), 2.6, Flash and other explicit pins | Video | Verify duration, output, input roles, edit, extension and sound per operation. Keep 4K and promotion support separate. |
 | Seedream | Seedream 5.0 Pro and configured Lite bindings | Image | Text-to-image, reference editing, multi-reference fusion, sequential output |
 | OmniHuman | OmniHuman 2.0 (BytePlus Vision AI) | Video | Audio-driven lip-sync from one image and a 4 to 300 s track |
 | Seed Audio | Seed Audio 1.0 | Audio | Voice, music, SFX and ambience in one pass; voice references; cross-lingual generation |
@@ -133,7 +143,7 @@ flowchart LR
 - **Brief first.** `brief-intake` records the intended audience reaction, the central visual idea, the product facts and the CTA, plus any cited reference ads.
 - **Canon before shots.** Real logos and packshots are acquired from the brand, never regenerated. Exact copy, prices, CTAs and end cards are rendered with `html-graphic-render`; Seedream is for invented photography and illustration.
 - **Text stays out of generated video.** Captions, taglines, CTAs and end cards are added in post (HyperFrames or FFmpeg).
-- **Review depth is explicit.** Default uses one image, minimal preflight and final sanity. Strict retains detailed checks and three-image sampling. Both modes use draft-first video.
+- **Review depth is explicit.** Default uses one image, minimal preflight and final sanity. Strict retains detailed checks and three-image sampling. Both modes use the verified video stage.
 - **Performance before coverage.** Character work uses a source-bound acting plan before shot design and cue encoding. Intentional stillness and regular timing are valid; moves, turns and standout images are not quotas.
 - **Compliance is recorded, not assumed.** Claims, testimonials and AI disclosure for paid ads follow the [ad compliance contract](.agents/contracts/ad-compliance.md); placement specs live in the dated [ad platforms contract](.agents/contracts/ad-platforms.md).
 - **Studio is the final authority.** HyperFrames Studio holds the locked assets and renders the delivery file.
@@ -196,17 +206,18 @@ approval_mode: approve_for_me
 ```
 
 `default` means minimal preflight and actual final sanity, one generated image
-per requested asset, and draft-first video.
+per requested asset, and the verified video stage.
 No full prompt-review checklist/report is mandatory.
 Set `review_mode: strict` for the existing detailed checks, three-image
-sampling and the same draft-first workflow. Explicit image counts win;
+sampling and the same video stage policy. Explicit image counts win;
 three-panel sheet and storyboard layouts are unchanged.
 
-Every new Seedance 2.5 request, including edits and variants, explicitly sets
+Every new regular Seedance 2.5 or covered Premium request, including edits and variants, explicitly sets
 `resolution: "480p"` and boolean `draft: true`. A delivery target alone is not
 a bypass; new 2.5 generations have no skip-draft exception. Resolve tool-schema or transport mismatches without
-dropping the flag or silently using non-draft 2.5. Other models without native
-Draft use a plain 480p test; promote only selected native Drafts.
+dropping the flag or silently using non-draft 2.5. Other models use the
+verified preview settings or an authorized direct final. Only eligible selected
+native Drafts can be promoted.
 
 Studio runs the expensive HyperFrames check at delivery in both modes. Strict
 also runs it at shot-generation and assembly-review; default skips those
@@ -220,7 +231,7 @@ candidate/final sanity evidence, never a fake checklist pass or user quote.
 Missing mode fields use the defaults for new actions only; invalid values fail.
 
 For ordinary default requests, omit `--review` from both commands. Add
-`--param resolution=480p --param draft=true` when preparing Seedance 2.5:
+`--param resolution=480p --param draft=true` when preparing regular Seedance 2.5:
 
 ```bash
 uv run python .agents/scripts/prepare_request.py --project projects/<p> --asset <asset> --prompt <prompt.md> --model <model> --operation <operation> --expected-output <output> --write --register --capabilities <capabilities.json>
@@ -240,10 +251,11 @@ focused compliance records in a real request-bound report:
 `library.pin_current`. Missing evidence stays blocked, not filled with fake
 passes. New character hooks also require `acting.plan_bound` in both modes,
 including static-camera formats; source-preserving edits inherit performance.
-Both modes default variant registration to `--stage draft`, emitting
-`resolution=480p` and, for Seedance 2.5, `draft=true`. The generic final pass is
-for other models; prepare 2.5 promotions individually from selected
-`draft_task_id` values and supported output settings.
+Matrix `--stage draft` uses the verified preview type. Retained regular
+2.5 and Premium require `resolution=480p` and `draft=true`. Ordinary
+previews have their own settings. Use `--stage final` with the matching
+per-row selections where required. Register native promotions individually
+from eligible selected `draft_task_id` values and supported output settings.
 Rights, capabilities, reference locks, registry and duplicate safety
 remain. Paid-ad disclosure decisions need your actual words, platform-required
 disclosures remain required, and L3-L5 localization still needs explicit native
@@ -313,14 +325,14 @@ The workspace ships **81 skills** locally. Leaf skills are independent; declared
 | **seedance-cinematic-broll-ads** | Design cinematic B-roll ads through product detail, lifestyle, craft or voiceover-led coverage, with complete source prompts and edit/sound handoffs. |
 | **seedance-kinetic-ads** | Design generalized kinetic ads with cinematic realism, CGI or hybrid treatments, varied coverage, product continuity, and explicit edit/sound handoffs. |
 | **seedance-effects-studio** | Select a named effect recipe for the current source, preserve observed identity and wardrobe, and validate supported generation in the owning project's workflow. |
-| **seedance-frame-break** | Write and QA Seedance 2.5 frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap. |
+| **seedance-frame-break** | Write and QA Seedance frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap. |
 | **reference-edit-rebuild** | Plans a reference edit rebuilt with your own characters, products or clothing: measured edit list, beat grid and motion inventory, varied generated shots for people-led formats or animated asset layers for product formats, a code-built type-and-effects layer, optional cost forecasts and per-segment refinement. |
 
 ### Seedance video prompting
 
 | Skill | Summary |
 |---|---|
-| **seedance-prompt** | Compose Seedance prompts, edits and extensions with flexible 2.5-based guidance, ordered references and source locks; preserve exact models and verify executable controls separately. |
+| **seedance-prompt** | Seedance prompt composition, ordered references, source-preserving edits and extensions for any selected model. Keep source locks and verify execution settings separately. |
 | **seedance-character-sheet** | Write video turnaround and performance-card prompts from selected character designs, with separate appearance, performance and voice roles; state studies are explicit and experimental. |
 | **seedance-prompt-25-dialogue** | Direct spoken dialogue for Seedance in any language: native-language check, register and accent, code-switching, and explicitly scoped repairs. |
 | **seedance-animation-styles** | Writes Seedance animation prompts for claymation, needle felt, wood puppets, toy miniatures, vintage rubber hose, painterly 2D, cubist ink, stylized 3D, silicone creatures, wax crayon, and custom animation media. Preserves handcrafted texture and material-specific motion. |
@@ -452,7 +464,7 @@ gates remain unchanged; `media-use` is not installed.
 
 - **Secrets** come from environment variables or a gitignored `.env`. Never hard-code or commit credentials or signed URLs.
 - **Watermark** is off by default where the tool supports the parameter.
-- **Cost:** lowest suitable cost within the requested target; default uses one image, strict uses three samples, and both use selected 480p video drafts before final generation (native `draft: true` for Seedance 2.5).
+- **Cost:** lowest suitable cost within the requested target; default uses one image, strict uses three samples, and both follow verified video preview requirements.
 - **No monetary gates:** budgets, known prices and spending approvals are not prerequisites. Legacy budget fields are inert; missing forecasts stay unknown. Variant-count guards and provider limits remain.
 - **Reproducibility:** every element, scene and shot has a manifest with the prompt snapshot, references, model, parameters, task IDs, hashes and cost.
 - **Portrait inputs:** use the supplied image or clip in the supported role. See [video-to-video inputs](.agents/contracts/video-to-video-inputs.md).

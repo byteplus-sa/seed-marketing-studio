@@ -13,6 +13,13 @@ RETIRED_TOKEN = re.compile(r"seedance-prompt-(?:20|25)(?![a-z0-9-])")
 
 
 class SeedancePromptConsolidationTests(unittest.TestCase):
+    def test_prompt_cases_distinguish_pinned_models_and_future_limits(self):
+        cases = json.loads((PROMPT / "evals/evals.json").read_text())["evals"]
+        for model in ("dreamina-seedance-2-6-261215", "dreamina-seedance-2-6-flash-261215",
+                      "fixture-seedance-future-v1"):
+            with self.subTest(model=model):
+                self.assertTrue(any(model in case["prompt"] and case["expectations"] for case in cases))
+
     def test_only_generic_entrypoint_and_resolving_alias_remain(self):
         self.assertTrue((PROMPT / "SKILL.md").is_file())
         alias = ROOT / ".claude/skills/seedance-prompt"
@@ -170,9 +177,11 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
         interface = YAML(typ="safe").load(
             (PROMPT / "agents/openai.yaml").read_text()
         )["interface"]
+        self.assertIn("selected", interface["default_prompt"])
+        self.assertIn("model", interface["default_prompt"])
         for text in (summary, interface["short_description"], interface["default_prompt"]):
             with self.subTest(text=text):
-                for phrase in ("2.5-based", "reference", "edit", "extension"):
+                for phrase in ("reference", "edit", "extension"):
                     self.assertIn(phrase, text.lower())
         self.assertIn(f"| **seedance-prompt** | {summary} |", (ROOT / "README.md").read_text())
         for path in (PROMPT / "evals").glob("*.json"):

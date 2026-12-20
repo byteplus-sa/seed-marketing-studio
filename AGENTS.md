@@ -301,10 +301,10 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
 - Read `review_mode: default|strict` independently of `approval_mode` from
   `project.md` YAML. Missing fields use `default` and `approve_for_me` for new
   actions only; invalid values fail. In `default`, use minimal preflight and
-  actual final sanity and one image unless a count is requested. Video remains
-  draft-first in both modes. Do not load strict checklists or require prompt-review
+  actual final sanity and one image unless a count is requested. Video follows the
+  selected execution profile in both modes. Do not load strict checklists or require prompt-review
   reports. In `strict`, retain detailed prompt and output checks, three-image
-  sampling and Seedance draft-first. This mode policy governs older skill
+  sampling and the same video stage policy. This mode policy governs older skill
   recipes that state those defaults unconditionally.
 - Auto-approve in-scope creative production under `approve_for_me` after actual
   inspection, recording an agent decision rather than pretending the user
@@ -466,6 +466,15 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   variation. Deterministic renders produce one exact version per specification.
   Explicit requested count or creative alternatives override the generative
   default. Default review mode generates one image.
+- **Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+  `dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+  `draft` entirely, including false, and never use `draft_task_id`. Verify
+  the exact operation, output and access on the chosen route. Flash needs
+  project-specific access evidence beyond discovery. Keep explicit pins and
+  the existing unpinned default. Future Draft and promotion support must each
+  be verified separately.
+  Bind fresh nonlegacy Seedance execution to verified v2 evidence and an
+  explicit stage. Require a selected source when policy calls for preview.
 - In both review modes, every new video generation on the exact legacy native
   bindings listed in the execution-profile contract uses explicit
   `resolution: "480p"` and boolean `draft: true` before final-resolution generation.

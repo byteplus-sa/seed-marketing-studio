@@ -131,8 +131,8 @@ locked timing, camera movement and no-cut intent without adding probes.
 | Change | Status | What to write |
 |---|---|---|
 | Face sharp, then focus left behind on the background (rack away from a face, focus loss during a move) | Reported failure in the scoped 2.5 T2V Draft sample; other bindings unknown | Preserve the requested starting/ending planes in creative text. Post defocus is an unselected alternative only within authorized scope |
-| Foreground object sharp, then focus pulls onto a face behind it | Unverified hypothesis; check a 480p draft | `Rack focus: focus starts on <foreground object>, sharp, with <subject> soft behind it; at <N>s focus shifts smoothly to <subject>, the <foreground object> blurring as <subject>'s face turns sharp.` |
-| Between two objects with no face | Unverified hypothesis; check a 480p draft | The same template with both planes named as visible objects |
+| Foreground object sharp, then focus pulls onto a face behind it | Unverified hypothesis; check an authorized preview | `Rack focus: focus starts on <foreground object>, sharp, with <subject> soft behind it; at <N>s focus shifts smoothly to <subject>, the <foreground object> blurring as <subject>'s face turns sharp.` |
+| Between two objects with no face | Unverified hypothesis; check an authorized preview | The same template with both planes named as visible objects |
 
 If a current take fails, report the exact region and interval. Extra retries,
 probes, post work, cuts, movement and timing changes require scope; no

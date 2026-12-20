@@ -39,14 +39,14 @@ These are independent axes:
 
 | Review mode | Production behavior |
 | --- | --- |
-| `default` | Minimal preflight, one generated image per requested asset, draft-first video, and actual final sanity. No mandatory prompt-review checklist or report. |
-| `strict` | Existing detailed prompt-review and output checks, three-image sampling and the same draft-first video policy. |
+| `default` | Minimal preflight, one generated image per requested asset, verified video stage, and actual final sanity. No mandatory prompt-review checklist or report. |
+| `strict` | Existing detailed prompt-review and output checks, three-image sampling and the same video stage policy. |
 
 Absent fields (including a legacy brief without YAML) mean `default` and
 `approve_for_me` for new actions, not retroactive approval. Invalid YAML or mode
 values fail; never silently fall back. Read both modes on start/resume and
 before a new operation. Existing recipes' detailed review and sample defaults
-apply only in strict mode; draft-first applies in both modes. Do not load strict checklist
+apply only in strict mode; the selected video profile applies in both modes. Do not load strict checklist
 references in default mode merely because a prompt is generation-bound.
 
 In default mode, confirm scope, supported capabilities, exact prompt and input

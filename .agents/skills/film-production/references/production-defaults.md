@@ -5,19 +5,19 @@ stage flow, before the first paid video submission, at assembly, and whenever a
 take needs a fix. These defaults come from observed production runs; they are
 not provider guarantees. Explicit user instructions may override creative
 defaults, but not the native Draft requirement for new exact legacy native bindings.
-Exact tool parameters live in the `ark-mcp` Seedance reference; this file says
-when to use them.
+Verify controls against the live destination and the selected
+[execution profile](../../../contracts/seedance-execution-profiles.md).
 
 ## Review depth
 
 Read the independent `review_mode` and `approval_mode` in `project.md`.
 Default mode uses minimal preflight and actual final sanity, one generated
-image and draft-first video. Do not load strict checklists or create
+image and the verified video stage. Do not load strict checklists or create
 mandatory craft reports. The detailed review procedures below are strict-mode
 or explicitly requested guidance; preserve capability, hash, reference, rights,
 claims, disclosure, native-human and registry requirements in both.
 
-## 1. Draft first, then final
+## 1. Choose the authorized video stage
 
 Both modes start every new generation on exact legacy native bindings listed in
 the project execution-profile contract with explicit
@@ -52,7 +52,8 @@ review. Required preview selection and explicit ordinary-final lineage are
 hash-bound and rechecked at submitting; preserve source creative parameters,
 prompt and references. Changed creative inputs require another selected preview.
 Every final may change picture, timing or audio and needs actual inspection.
-Optional absent preview does not acquire a video prerequisite.
+Only prepare a direct final when the verified policy permits skipping a preview
+and the brief authorizes that final.
 
 ## 2. Choose the audio route at the brief
 

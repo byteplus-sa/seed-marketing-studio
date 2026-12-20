@@ -110,7 +110,7 @@ department workflow.
 Read [production defaults](references/production-defaults.md) before the first
 paid video submission and again at assembly. In short:
 
-1. **Mode-aware sampling, draft-first video.** Default produces one image;
+1. **Sampling and video stages.** Default produces one image;
    strict uses three; explicit image counts win. Both modes start every new
    generation on exact legacy native bindings listed in
    [Seedance execution profiles](../../contracts/seedance-execution-profiles.md)

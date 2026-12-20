@@ -14,6 +14,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
+from seedance_constraints import constraint_error
 
 SCHEMA_ROOT = Path(__file__).resolve().parents[1] / "contracts/schemas"
 LEGACY_NATIVE_DRAFT_MODELS = frozenset({
@@ -23,6 +24,13 @@ LEGACY_NATIVE_DRAFT_MODELS = frozenset({
     "byteplus-seedance-2-5-premium-261001",
     "dreamina-seedance-2-5-premium-261001",
 })
+LEGACY_ORDINARY_MODELS = frozenset({
+    "dreamina-seedance-2-0-260128",
+    "dreamina-seedance-2-0-fast-260128",
+    "dreamina-seedance-2-0-mini-260615",
+    "seedance-2-0-fast",
+})
+EXECUTION_STAGES = ("ordinary_preview", "ordinary_final", "direct_final", "native_draft", "promotion")
 DESTINATION_FIELDS = ("model", "provider", "operation", "transport", "tool_schema_revision")
 INSPECTION_MODEL_ROLES = {
     "dola-seed-evolving": frozenset({"reference_image", "reference_video"}),
@@ -85,6 +93,7 @@ def compute_request_hash(
     approval_mode: str | None = None,
     project_sha256: str | None = None,
     execution_profile: dict[str, Any] | None = None,
+    execution_stage: str | None = None,
 ) -> str:
     body: dict[str, Any] = {
         "prompt_sha256": hashlib.sha256(prompt_bytes).hexdigest(),
@@ -113,6 +122,8 @@ def compute_request_hash(
                 bound["inspection_evidence"] = reference["inspection_evidence"]
     if execution_profile is not None:
         body["execution_profile"] = execution_profile
+    if execution_stage is not None:
+        body["execution_stage"] = execution_stage
     return hashlib.sha256(
         json.dumps(
             body,
@@ -672,16 +683,32 @@ def is_seedance_25(model: str) -> bool:
     return model in LEGACY_NATIVE_DRAFT_MODELS
 
 
+def requires_video_profile(model: str | None) -> bool:
+    return (
+        isinstance(model, str) and "seedance" in model.lower() and not is_seedance_25(model)
+        and model not in LEGACY_ORDINARY_MODELS
+    )
+
+
+def execution_stage(request: dict[str, Any]) -> str | None:
+    stage: str | None = request.get("extensions", {}).get("execution_stage")
+    return stage
+
+
 def execution_profile(request: dict[str, Any]) -> Any:
     return request.get("extensions", {}).get("execution_profile")
 
 
-def profile_findings(request: dict[str, Any], evidence: Any) -> list[Finding]:
+def profile_findings(
+    request: dict[str, Any], evidence: Any, *, existing_submission: bool = False
+) -> list[Finding]:
     malformed = schema_findings(evidence, "capability-evidence.schema.json")
     if malformed:
         return [Finding("model.supported_mode", f.message) for f in malformed]
     if evidence.get("schema_version", 1) != 2:
-        if execution_profile(request) is not None:
+        if execution_profile(request) is not None or (
+            not existing_submission and requires_video_profile(request["model"])
+        ):
             return [Finding("model.supported_mode", "A bound profile requires version 2 evidence")]
         return []
     binding = execution_profile(request)
@@ -697,6 +724,10 @@ def profile_findings(request: dict[str, Any], evidence: Any) -> list[Finding]:
             findings.append(Finding("model.supported_mode", f"Request destination mismatch: {field}"))
     if binding.get("evidence") != evidence:
         findings.append(Finding("model.supported_mode", "Capability evidence differs from the frozen profile"))
+    if evidence["operations"] != [evidence["operation"]]:
+        findings.append(Finding("model.supported_mode", "Version 2 profiles cover exactly one operation"))
+    if existing_submission:
+        return findings
     try:
         start = datetime.fromisoformat(evidence["verified_at"])
         end = datetime.fromisoformat(evidence["valid_until"])
@@ -706,8 +737,6 @@ def profile_findings(request: dict[str, Any], evidence: Any) -> list[Finding]:
         findings.append(Finding("model.supported_mode", str(error)))
     if evidence["support"] != "verified":
         findings.append(Finding("model.supported_mode", "Operation support is unsupported or unknown"))
-    if evidence["operations"] != [evidence["operation"]]:
-        findings.append(Finding("model.supported_mode", "Version 2 profiles cover exactly one operation"))
     preview = evidence["preview"]
     absent_preview = (
         not evidence["workspace_policy"]["preview_required"]
@@ -758,17 +787,68 @@ def preview_params(request: dict[str, Any], evidence: Any = None) -> dict[str, A
     return {}
 
 
+def video_stage_findings(request: dict[str, Any], evidence: dict[str, Any]) -> list[Finding]:
+    stage = execution_stage(request)
+    params = request["params"]
+    preview = evidence["preview"]
+    native = preview["kind"] == "native_draft"
+    promotable = evidence["promotion"]["support"] == "verified"
+    for controls in (params, preview["params"]):
+        conflict = constraint_error(
+            request["model"], request["operation"], controls, evidence,
+            native=native, promotion=promotable,
+        )
+        if conflict:
+            return [Finding("model.supported_mode", conflict)]
+    if "duration" in params and evidence["duration"]["support"] != "verified":
+        return [Finding("model.supported_mode", "Requested duration lacks verified operation support")]
+    if stage not in EXECUTION_STAGES:
+        return [Finding("model.supported_mode", "Select an explicit Seedance execution stage")]
+    binding = execution_profile(request)
+    if not isinstance(binding, dict) or ("ordinary_final" in binding) != (stage == "ordinary_final"):
+        return [Finding("model.supported_mode", "Only an ordinary final needs its selected preview decision")]
+    if promotable and not native:
+        return [Finding("model.supported_mode", "Only verified native previews can support promotion")]
+    if (stage == "promotion") != ("draft_task_id" in params):
+        return [Finding("seedance.draft_promotion", "Only promotion takes a native draft_task_id")]
+    if stage == "direct_final":
+        if evidence["workspace_policy"]["preview_required"] or native:
+            return [Finding("model.supported_mode", "Direct final needs an optional ordinary preview policy")]
+        try:
+            preview_params(request, evidence)
+        except ValueError as error:
+            return [Finding("model.supported_mode", str(error))]
+    elif stage in ("ordinary_preview", "ordinary_final"):
+        if preview["kind"] != "ordinary":
+            return [Finding("model.supported_mode", "This stage needs a verified ordinary preview")]
+    elif not native:
+        return [Finding("model.supported_mode", "This stage needs a verified native preview")]
+    return []
+
+
 def native_draft_findings(request: dict[str, Any], evidence: Any = None) -> list[Finding]:
     binding = execution_profile(request)
     if evidence is None and isinstance(binding, dict):
         evidence = binding.get("evidence")
     legacy = is_seedance_25(request["model"])
+    staged = requires_video_profile(request["model"])
+    stage = execution_stage(request)
+    if not staged and stage is not None:
+        expected_stage = "promotion" if "draft_task_id" in request["params"] else "native_draft"
+        if not legacy or stage != expected_stage:
+            return [Finding("model.supported_mode", "Unexpected execution stage for this operation")]
     if not legacy and not (isinstance(evidence, dict) and evidence.get("schema_version") == 2):
+        if staged:
+            return [Finding("model.supported_mode", "Fresh Seedance requests require a bound version 2 profile")]
         return []
     if isinstance(evidence, dict) and evidence.get("schema_version") == 2:
         malformed = schema_findings(evidence, "capability-evidence.schema.json")
         if malformed:
             return [Finding("model.supported_mode", f.message) for f in malformed]
+        if staged:
+            issues = video_stage_findings(request, evidence)
+            if issues:
+                return issues
         if not legacy and evidence["preview"]["kind"] in ("ordinary", "none"):
             if "draft" in request["params"] or "draft_task_id" in request["params"]:
                 return [Finding("seedance.draft_promotion", "Ordinary or absent previews cannot carry Draft controls")]
@@ -783,7 +863,9 @@ def native_draft_findings(request: dict[str, Any], evidence: Any = None) -> list
                 ):
                     return [Finding("seedance.draft_promotion", "Invalid ordinary-final intent")]
                 return []
-        if not legacy and not evidence["workspace_policy"]["preview_required"] and "draft_task_id" not in request["params"]:
+        if not legacy and not evidence["workspace_policy"]["preview_required"] and (
+            stage == "direct_final" or (not staged and "draft_task_id" not in request["params"])
+        ):
             return []
     try:
         expected = preview_params(request, evidence)
@@ -857,6 +939,11 @@ def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Findin
             age = (datetime.now(UTC) - completed).total_seconds()
             if completed.tzinfo is None or not 0 <= age < binding["evidence"]["promotion"]["max_age_seconds"]:
                 raise ValueError("Native Draft source is expired")
+        if requires_video_profile(request["model"]) and (
+            execution_stage(source) != "native_draft"
+            or capability_findings(source, source_binding["evidence"])
+        ):
+            raise ValueError("Promotion needs a verified native source with current controls")
         native_controls = preview_params(source) if source_binding is not None else {"resolution": "480p", "draft": True}
         if (
             source["model"] != request["model"]
@@ -885,6 +972,7 @@ def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Findin
                 approval_mode=source.get("approval_mode"),
                 project_sha256=source.get("project_sha256"),
                 execution_profile=execution_profile(source),
+                execution_stage=execution_stage(source),
             )
         ):
             raise ValueError(
@@ -955,6 +1043,22 @@ def ordinary_final_findings(root: Path, request: dict[str, Any]) -> list[Finding
             or source["references"] != request["references"]
         ):
             raise ValueError("Ordinary final must retain the successful preview identity, profile and creative inputs")
+        if requires_video_profile(request["model"]):
+            if execution_stage(source) != "ordinary_preview":
+                raise ValueError("Selected source must be an ordinary preview")
+            output = request["extensions"].get("expected_output")
+            original = source["extensions"].get("expected_output")
+            if not isinstance(output, str) or not output.strip():
+                raise ValueError("Ordinary final needs a project-relative output")
+            target = (root / output).resolve()
+            if (
+                Path(output).is_absolute() or ".." in Path(output).parts
+                or not target.is_relative_to(root.resolve())
+                or (target.exists() and target.samefile(contained_path(root, original)))
+                or source["asset_id"] == request["asset_id"]
+                or source["operation_id"] == request["operation_id"]
+            ):
+                raise ValueError("Ordinary final needs distinct operation, asset and output identities")
         if capability_findings(source, source_binding["evidence"]):
             raise ValueError("Ordinary-preview source controls or profile are invalid")
         controls = preview_params(source)
@@ -977,6 +1081,7 @@ def ordinary_final_findings(root: Path, request: dict[str, Any]) -> list[Finding
                 prompt, source["references"], source["model"], source["operation"], source["params"],
                 approval_mode=source.get("approval_mode"), project_sha256=source.get("project_sha256"),
                 execution_profile=source_binding,
+                execution_stage=execution_stage(source),
             ) != source["request_sha256"]
         ):
             raise ValueError("Ordinary-preview source hash changed")
@@ -1000,7 +1105,9 @@ def ordinary_final_findings(root: Path, request: dict[str, Any]) -> list[Finding
         return [Finding("seedance.draft_promotion", str(error), "task_ids.json")]
 
 
-def capability_findings(request: dict[str, Any], evidence: Any) -> list[Finding]:
+def capability_findings(
+    request: dict[str, Any], evidence: Any, *, existing_submission: bool = False
+) -> list[Finding]:
     malformed = schema_findings(evidence, "capability-evidence.schema.json")
     if malformed:
         return [
@@ -1013,8 +1120,8 @@ def capability_findings(request: dict[str, Any], evidence: Any) -> list[Finding]
                 "Capability schemas must be self-contained; remote references are not loaded",
             )
         ]
-    findings: list[Finding] = profile_findings(request, evidence)
-    if evidence.get("schema_version") == 2:
+    findings = profile_findings(request, evidence, existing_submission=existing_submission)
+    if not existing_submission and evidence.get("schema_version") == 2:
         findings.extend(native_draft_findings(request, evidence))
     if evidence.get("model") != request["model"] or request[
         "operation"
@@ -1135,7 +1242,8 @@ def prepared_evidence_findings(
                 findings.append(Finding("model.supported_mode", "Invalid persisted execution profile"))
             else:
                 findings.extend(capability_findings(request, binding["evidence"]))
-        findings.extend(native_draft_findings(request))
+        else:
+            findings.extend(native_draft_findings(request))
     root = Path(project_root).resolve()
     if not existing_submission and not findings:
         findings.extend(ordinary_final_findings(root, request))
@@ -1169,6 +1277,7 @@ def prepared_evidence_findings(
             approval_mode=request.get("approval_mode"),
             project_sha256=request.get("project_sha256"),
             execution_profile=execution_profile(request),
+            execution_stage=execution_stage(request),
         )
         if digest != request["request_sha256"]:
             findings.append(
@@ -1212,7 +1321,7 @@ def validate_request(
     )
     if schema_findings(request, "generation-request.schema.json"):
         return findings
-    findings.extend(capability_findings(request, capability_evidence))
+    findings.extend(capability_findings(request, capability_evidence, existing_submission=existing_submission))
     return findings
 
 

@@ -83,9 +83,10 @@ class CapabilityProfileTests(unittest.TestCase):
             "dreamina-seedance-2-5-unknown",
             "x-seedance-2-5-premium-y",
         ):
-            self.assertEqual(validate_request.native_draft_findings(
+            findings = validate_request.native_draft_findings(
                 {"model": model, "params": {"resolution": "480p"}}
-            ), [])
+            )
+            self.assertEqual({f.rule_id for f in findings}, {"model.supported_mode"})
 
     def test_valid_profile_is_persisted_and_hash_bound(self):
         request = self.request()

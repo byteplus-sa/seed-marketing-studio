@@ -19,6 +19,7 @@ from operation_store import (
 )
 from ruamel.yaml.error import YAMLError
 from validate_request import (
+    EXECUTION_STAGES,
     Finding,
     compute_request_hash,
     contained_path,
@@ -27,6 +28,7 @@ from validate_request import (
     prepared_evidence_findings,
     project_mode_snapshot,
     request_review_findings,
+    requires_video_profile,
     schema_findings,
     validate_request,
 )
@@ -220,6 +222,10 @@ def model_family(model: str) -> str:
     return tokens[0] + "".join(tokens[1:])
 
 
+def default_operation_id(model: str, asset: str) -> str:
+    return "-".join((model_family(model), asset.replace("_", "-"), datetime.now(UTC).strftime("%Y%m%d")))
+
+
 def ordinary_final_binding(root: Path, source_id: str, decision: str) -> tuple[dict[str, Any], dict[str, Any]]:
     registry = read_registry(contained_path(root, "task_ids.json"))
     sources = [source for source in registry["tasks"] if source["operation_id"] == source_id]
@@ -266,13 +272,7 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
                 )
         approval_mode, project_sha256 = project_mode_snapshot(root)
         mode = {"approval_mode": approval_mode, "project_sha256": project_sha256}
-    operation_id = args.operation_id or "-".join(
-        (
-            model_family(args.model),
-            args.asset.replace("_", "-"),
-            datetime.now(UTC).strftime("%Y%m%d"),
-        )
-    )
+    operation_id = args.operation_id or default_operation_id(args.model, args.asset)
     extensions: dict[str, Any] = {"expected_output": relative_path(args.expected_output)}
     if args.capabilities:
         evidence = load_json(root, args.capabilities)
@@ -298,6 +298,16 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
             raise ValueError("Ordinary final requires a profile, source operation and selection decision")
         intent, _ = ordinary_final_binding(root, args.ordinary_final_source, args.ordinary_final_decision)
         extensions["execution_profile"]["ordinary_final"] = intent
+    stage = args.execution_stage
+    if requires_video_profile(args.model) and not args.adopt_provider_task_id:
+        if "execution_profile" not in extensions:
+            raise ValueError("Fresh Seedance video requires version 2 operation evidence")
+        if not stage and args.ordinary_final_source:
+            stage = "ordinary_final"
+        if not stage:
+            raise ValueError("Choose --execution-stage for this Seedance binding")
+    if stage:
+        extensions["execution_stage"] = stage
     return {
         "schema_version": version,
         "operation_id": operation_id,
@@ -309,7 +319,7 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
         "prompt_sha256": hashlib.sha256(prompt_bytes).hexdigest(),
         "request_sha256": compute_request_hash(
             prompt_bytes, references, args.model, args.operation, params,
-            execution_profile=extensions.get("execution_profile"), **mode
+            execution_profile=extensions.get("execution_profile"), execution_stage=stage, **mode
         ),
         "references": references,
         "params": params,
@@ -368,8 +378,16 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], list[Finding]]:
     root = args.project.resolve()
     if not root.is_dir():
         raise ValueError("Project directory does not exist")
-    request = build_request(root, args)
-    adopting = bool(args.adopt_provider_task_id)
+    adopting = args.adopt_provider_task_id is not None
+    if adopting and not (
+        args.register and args.write and args.capabilities and args.adopt_provider_task_id.strip()
+        and (args.adopt_provider_status is None or args.adopt_provider_status.strip())
+    ):
+        raise ValueError("Adoption requires a provider task ID and registration of an existing submission")
+    try:
+        request = build_request(root, args)
+    except ValueError as error:
+        return {}, [Finding("input.readable", str(error))]
     findings = schema_findings(request, "generation-request.schema.json")
     if not findings:
         findings = prepared_evidence_findings(
@@ -449,7 +467,7 @@ def parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--expected-output", required=True)
     parser.add_argument(
-        "--transport", choices=("ark-mcp", "arkcli", "curl"), default="ark-mcp"
+        "--transport", choices=("ark-mcp", "arkcli", "curl", "seed-mcp"), default="ark-mcp"
     )
     parser.add_argument("--operation-id")
     parser.add_argument("--schema-version", type=int, choices=(1, 2))
@@ -460,6 +478,7 @@ def parser() -> argparse.ArgumentParser:
     parser.add_argument("--capabilities")
     parser.add_argument("--expected-provider")
     parser.add_argument("--expected-tool-schema-revision")
+    parser.add_argument("--execution-stage", choices=EXECUTION_STAGES)
     parser.add_argument("--ordinary-final-source")
     parser.add_argument("--ordinary-final-decision")
     parser.add_argument("--required-rule", action="append", default=[])

@@ -20,7 +20,7 @@ manifests.
 Read independent `review_mode` and `approval_mode` from `project.md` at
 start/resume and before each operation or stage decision. Missing means default
 and approve_for_me for new actions; invalid values fail. Default uses minimal
-preflight and final sanity, draft-first video, and no mandatory
+preflight and final sanity, the verified video stage, and no mandatory
 prompt-review craft reports or strict checklist loading. The detailed QA below
 applies in strict mode or when requested; retain actual compliance, rights,
 reference locks, capabilities, hashes and registry safety in both.

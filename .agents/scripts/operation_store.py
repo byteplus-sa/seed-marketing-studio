@@ -20,7 +20,6 @@ from ruamel.yaml.error import YAMLError
 from validate_request import (
     parse_frontmatter,
     prepared_evidence_findings,
-    project_mode_findings,
     request_review_findings,
     schema_findings,
     studio_project,
@@ -173,23 +172,27 @@ def prepare_operation(
     capabilities: dict[str, Any],
     review: dict[str, Any] | None,
     required_rule_ids: list[str],
-    *,
-    existing_submission: bool = False,
 ) -> None:
-    findings = validate_request(
-        root, request, capabilities, existing_submission=existing_submission
-    )
-    findings.extend(request_review_findings(root, request, review, required_rule_ids))
-    if findings:
-        raise ValueError("; ".join(finding.message for finding in findings))
+    _register_operation(root, request, capabilities, review, required_rule_ids)
+
+
+def _register_operation(
+    root: Path,
+    request: dict[str, Any],
+    capabilities: dict[str, Any],
+    review: dict[str, Any] | None,
+    required_rule_ids: list[str],
+    *,
+    adoption: tuple[str, str, bool] | None = None,
+) -> None:
     with selection_lock(root), registry_lock(root) as path:
-        require_current_approval_contract(root, request)
-        mode_findings = project_mode_findings(root, request)
-        mode_findings.extend(
-            request_review_findings(root, request, review, required_rule_ids)
+        findings = validate_request(
+            root, request, capabilities, existing_submission=adoption is not None
         )
-        if mode_findings:
-            raise ValueError("; ".join(finding.message for finding in mode_findings))
+        findings.extend(request_review_findings(root, request, review, required_rule_ids))
+        if findings:
+            raise ValueError("; ".join(finding.message for finding in findings))
+        require_current_approval_contract(root, request)
         registry = read_registry(path)
         if any(
             record["operation_id"] == request["operation_id"]
@@ -199,7 +202,19 @@ def prepare_operation(
             raise ValueError(
                 "Operation or asset identity already exists; reconcile or use an explicitly authorized new take"
             )
-        registry["tasks"].append(deepcopy(request))
+        record = deepcopy(request)
+        if adoption is not None:
+            task_id, status, terminal = adoption
+            if any(item["provider_task_id"] == task_id for item in registry["tasks"]):
+                raise ValueError("Provider task identity is already registered; reconcile its original operation")
+            record.update(
+                submission_status="terminal" if terminal else "acknowledged",
+                provider_task_id=task_id,
+                provider_status=status,
+            )
+            if schema_findings(record, "generation-request.schema.json"):
+                raise ValueError("Adoption requires a valid provider acknowledgment")
+        registry["tasks"].append(record)
         replace_registry(path, registry)
 
 
@@ -217,41 +232,10 @@ def adopt_submitted_operation(
         raise ValueError(
             "Adopting a submitted job needs its provider task ID and status"
         )
-    prepare_operation(
-        root,
-        request,
-        capabilities,
-        review,
-        required_rule_ids,
-        existing_submission=True,
+    _register_operation(
+        root, request, capabilities, review, required_rule_ids,
+        adoption=(provider_task_id, provider_status, terminal),
     )
-    operation_id = request["operation_id"]
-    try:
-        transition_operation(
-            root, operation_id, "prepared", "submitting", existing_submission=True
-        )
-        transition_operation(
-            root,
-            operation_id,
-            "submitting",
-            "acknowledged",
-            provider_task_id=provider_task_id,
-            provider_status=provider_status,
-        )
-        if terminal:
-            transition_operation(
-                root,
-                operation_id,
-                "acknowledged",
-                "terminal",
-                provider_status=provider_status,
-            )
-    except ValueError as error:
-        raise ValueError(
-            f"{operation_id} is registered but adoption stopped part-way ({error}); "
-            "inspect task_ids.json and finish the transitions for the known "
-            f"provider task {provider_task_id}, never resubmit"
-        ) from error
 
 
 def record_provider_completion(record: dict[str, Any], value: str) -> None:
@@ -285,7 +269,6 @@ def transition_operation(
     provider_task_id: str | None = None,
     provider_status: str | None = None,
     *,
-    existing_submission: bool = False,
     provider_completed_at: str | None = None,
     max_in_flight: int | None = None,
 ) -> None:
@@ -295,7 +278,7 @@ def transition_operation(
         raise ValueError("Provider task identity must be a nonblank string")
     if max_in_flight is not None and (
         type(max_in_flight) is not int or max_in_flight < 1
-        or (expected_status, new_status) != ("prepared", "submitting") or existing_submission
+        or (expected_status, new_status) != ("prepared", "submitting")
     ):
         raise ValueError("A positive max_in_flight is valid only when claiming a new submission")
     reconciling_completion = (
@@ -328,9 +311,7 @@ def transition_operation(
                              for item in registry["tasks"])
                 if active >= max_in_flight:
                     raise CapacityUnavailable("Project submission capacity is occupied; reconcile active operations")
-            evidence_findings = prepared_evidence_findings(
-                root, record, existing_submission=existing_submission
-            )
+            evidence_findings = prepared_evidence_findings(root, record)
             if evidence_findings:
                 raise ValueError(
                     "; ".join(finding.message for finding in evidence_findings)

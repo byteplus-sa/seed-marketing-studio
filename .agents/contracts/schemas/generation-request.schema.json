@@ -37,7 +37,8 @@
           "enum": [
             "ark-mcp",
             "arkcli",
-            "curl"
+            "curl",
+            "seed-mcp"
           ]
         },
         "model": {
@@ -208,7 +209,12 @@
           "additionalProperties": false
         },
         "extensions": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "execution_stage": {
+              "enum": ["ordinary_preview", "ordinary_final", "direct_final", "native_draft", "promotion"]
+            }
+          }
         }
       },
       "additionalProperties": false,
@@ -270,7 +276,8 @@
           "enum": [
             "ark-mcp",
             "arkcli",
-            "curl"
+            "curl",
+            "seed-mcp"
           ]
         },
         "model": {
@@ -521,7 +528,12 @@
           "additionalProperties": false
         },
         "extensions": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "execution_stage": {
+              "enum": ["ordinary_preview", "ordinary_final", "direct_final", "native_draft", "promotion"]
+            }
+          }
         },
         "approval_mode": {
           "enum": [

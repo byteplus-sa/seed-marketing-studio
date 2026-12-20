@@ -287,6 +287,38 @@ class VariantMatrixTests(unittest.TestCase):
         _, operation = self.hook_operation(result)
         self.assertEqual(operation["params"], ["duration=4"])
 
+    def test_seed_mcp_matrix_emits_profile_bound_stages_and_4k_only_when_supported(self):
+        path = self.project / "capabilities/video.json"
+        model = "dreamina-seedance-2-6-261215"
+        evidence = json.loads(path.read_text())
+        evidence.update(
+            model=model, provider="modelark", transport="seed-mcp", operation="generate",
+            operations=["generate"], preview={"support": "verified", "kind": "ordinary", "params": {"resolution": "720p"}},
+        )
+        flags = [
+            "--video-model", model, "--video-operation", "generate",
+            "--transport", "seed-mcp", "--capabilities", "capabilities/video.json",
+            "--expected-provider", "modelark", "--expected-tool-schema-revision", "fixture-r1",
+        ]
+        matrix = base_matrix(axes={"hook": ["hook-callout"]})
+        target = ["--stage", "final", "--final-resolution", "4k"]
+        path.write_text(json.dumps(evidence))
+        self.assertEqual(self.register(matrix, *flags, *target)[0], 1)
+        evidence["parameters"]["resolution"]["enum"].append("4k")
+        for stage, params in (("ordinary_preview", []), ("direct_final", target)):
+            if stage == "direct_final":
+                evidence["preview"] = {"support": "unsupported", "kind": "none", "params": {}}
+            path.write_text(json.dumps(evidence))
+            code, result = self.register(matrix, *flags, *params)
+            self.assertEqual(code, 0, result)
+            _, operation = self.hook_operation(result)
+            for command in (operation["hash_command"], operation["register_command"]):
+                self.assertEqual(option_values(command, "--execution-stage"), [stage])
+                self.assertEqual(option_values(command, "--transport"), ["seed-mcp"])
+                self.assertEqual(prepare_request.parse_params(option_values(command, "--param")),
+                                 {"duration": 4, "resolution": "4k" if params else "720p"})
+        self.assertEqual(self.register(matrix, *flags, "--stage", "draft")[0], 1)
+
     def test_required_ordinary_matrix_final_runs_emitted_commands_and_blocks_stale_selection(self):
         fixture = test_native_draft.NativeDraftTests()
         fixture.setUp()
@@ -294,6 +326,11 @@ class VariantMatrixTests(unittest.TestCase):
         source = fixture.profiled_source(native=False)
         (fixture.root / "studio").mkdir()
         evidence = fixture.caps
+        model = "dreamina-seedance-2-6-261215"
+        source["extensions"]["execution_stage"] = "ordinary_preview"
+        source["model"] = model
+        source["extensions"]["execution_profile"]["destination"]["model"] = model
+        evidence["model"] = model
         evidence["parameters"]["duration"] = {"type": "number", "minimum": 2.5}
         evidence["reference_roles"] = ["first_frame"]
         evidence["max_references"] = 1
@@ -325,7 +362,7 @@ class VariantMatrixTests(unittest.TestCase):
         row = variant_matrix.expand(matrix)[1]
         flags = [
             "register", str(path), "--project", str(fixture.root),
-            "--video-model", "fixture-video", "--video-operation", "generate",
+            "--video-model", model, "--video-operation", "generate",
             "--capabilities", "caps.json", "--expected-provider", "fixture-provider",
             "--expected-tool-schema-revision", "fixture-r1", "--stage", "final",
             "--final-resolution", "1080p", "--hook-performance", "non-performance",
@@ -338,6 +375,7 @@ class VariantMatrixTests(unittest.TestCase):
         [operation] = result["operations"][row["name"]]
         command = operation["hash_command"]
         for command_key in ("hash_command", "register_command"):
+            self.assertEqual(option_values(operation[command_key], "--execution-stage"), ["ordinary_final"])
             self.assertEqual(
                 option_values(operation[command_key], "--ref"),
                 ["frame.png:first_frame:frame.md:selected_variant"],
