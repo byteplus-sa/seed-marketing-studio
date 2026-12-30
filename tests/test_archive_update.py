@@ -855,6 +855,15 @@ class ArchiveUpdateTests(unittest.TestCase):
         self.assertTrue(preserved.is_dir())
         self.assertTrue((self.root / ".agents/local/update.lock").is_file())
 
+    def test_local_zip_rejects_non_regular_inputs_even_when_staging_is_unavailable(self):
+        archive = self.area / "input.zip"
+        archive.symlink_to(self.archive({"README.md": "new"}))
+        with (
+            patch.object(updater, "external_directory", side_effect=OSError("No staging space")),
+            self.assertRaisesRegex(updater.UpdateError, "Not a regular file"),
+        ):
+            updater.preview(self.root, archive, REPOSITORY, "rev")
+
     def test_fifo_manifest_and_zip_inputs_fail_without_blocking(self):
         def assert_rejected(arguments):
             with tempfile.TemporaryFile(mode="w+t") as errors:

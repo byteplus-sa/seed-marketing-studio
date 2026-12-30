@@ -755,6 +755,8 @@ def preview(
     if source != REPOSITORY:
         raise UpdateError(f"User-provided source must identify {REPOSITORY}")
     validate_revision(revision)
+    if stage is None and not stat.S_ISREG(archive.stat(follow_symlinks=False).st_mode):
+        raise UpdateError(f"Not a regular file: {archive.name}")
     if (root / SOURCE_PATH).exists() or (root / SOURCE_PATH).is_symlink():
         read_source(root)
     state, base_snapshot = read_state(root)
