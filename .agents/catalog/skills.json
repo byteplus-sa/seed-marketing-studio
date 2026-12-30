@@ -332,7 +332,7 @@
       "dependencies": [],
       "source_revision": "e1eeb7424762187f48e8d82470b7aa21f9892413",
       "upstream_hash": null,
-      "overlay_notes": "Independently authored local adaptation of the public Higgsfield animated-character guide. Prompt-only, with caller-owned execution/review, exact-model Draft gates and no Studio video canon implementation. Seven-file bundle copied verbatim from byteplus-sa/seed-cinema-studio at verified source commit e1eeb7424762187f48e8d82470b7aa21f9892413. Marketing adds only routing and discoverability; existing skills and production gates remain unchanged."
+      "overlay_notes": "Prompt-only workflow from byteplus-sa/seed-cinema-studio at e1eeb7424762187f48e8d82470b7aa21f9892413. Marketing keeps the original attribution through a revision-pinned source note. The caller owns execution, exact-model Draft checks and review. No Studio video canon implementation."
     },
     "seedance-effects-studio": {
       "kind": "orchestrator",
