@@ -1,6 +1,6 @@
 ---
 name: brief-intake
-description: Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.
+description: Develop creative briefs and campaign bibles. Interview for material gaps, then map each cut into ordered beats. Keep stills and revisions scoped; hand off footage for inspection. No media generation.
 ---
 
 # Brief Intake
@@ -49,11 +49,28 @@ constraints; local-only tools and known cost estimates are not required. Audio n
 audio perception or human listening. Transcripts, scripts and article write-ups may note claims or dialogue
 but must not replace watching the video.
 
-An absent genre is not a blocker. If intent is clear, derive a proposal from it.
-Ask a focused question only when missing information materially changes the
-result. With no usable brief, ask what is being made, for whom, and the intended
-reaction; develop reversible suggestions while runtime or format is pending.
-Label assumptions instead of inventing audience research or product facts.
+### Ask first or draft now?
+
+Use the brief, script, evidence and earlier answers to decide what is still
+open. Would a different answer change who this is for, the promise, what can
+demonstrate it, the CTA, or which execution is needed? If a material choice
+has not been delegated, **ask before drafting**. Ask one to three short
+questions about the gaps that matter this turn, not every field in the table. A
+locked CTA needs no question; an unsupported benefit central to the requested
+demo needs a source or a different promise.
+
+Wait for the reply. Do not append a speculative treatment, options, bible or
+scene breakdown to the questions. Carry the answers forward; ask again only
+if a remaining gap would change the result. Honor an explicit request for an
+interview even under `approve_for_me`: authority to approve a direction is not
+an answer to an intake question.
+
+When there is enough to write the requested direction, proceed, even from one
+line, unless the user requested an interview first. An absent genre or an
+irrelevant production detail is not a blocker.
+Identify minor choices the user explicitly left to you as proposals, separate
+from supplied facts, approved copy and locks. Do not invent audience research
+or product evidence.
 
 For delegated creative authorship, invent in-scope fictional staging, actions,
 imagery, performance intentions and visual metaphors that serve the brief.
@@ -61,9 +78,8 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing product facts stay unresolved. For a usable one-line idea,
-draft a direction now. Choose the framing, staging and light the scene needs.
-Keep those choices open to revision.
+Missing product facts stay unresolved. Keep proposed framing, staging and
+light open to revision.
 Fiction and metaphor do not establish product efficacy, testimony or customer
 history; preserve campaign pins, exact copy and disclosure decisions.
 
@@ -81,19 +97,94 @@ the result:
   held in a library may suggest an improvised lab, not prove there are no computers). Propose one only
   when it serves the reaction.
 - **What is the bible?** When a source exists, list the lines, images and
-  details that must survive, and recheck them at script, generation, edit and
-  music. Fidelity to the source is a confirmed decision, not a style.
+  details that must survive, with their locators. Preserve their authority
+  through script, generation, edit and sound; a cited brand book is not a campaign pin
+  or evidence of a product claim.
 
 State the creative spine in one sentence: **For [audience/context], show
 [specific idea] so the viewer [intended reaction].** This is an aid to reasoning,
 not mandatory output syntax. A static asset can use a visual contrast rather
 than a narrative event; a sound-only brief can use a sonic idea.
 
+### Full multi-scene brief
+
+Once material choices are settled or delegated, return three compact sections
+for a full multi-scene brief. Respect a narrower request or supplied format.
+
+- **Creative Bible** — State the campaign promise, audience response,
+  product role and shared picture and sound direction.
+- **Scene Breakdown** — Show the ordered beats of each film or cutdown.
+  Connect each action or hold to its purpose, the state it leaves and a
+  visible or audible check.
+- **Project Rules** — Separate confirmed locks and prohibitions from proposed
+  choices. Identify allowed variation, local exceptions and the source or
+  approval for brand, proof and copy. Keep unresolved decisions explicit.
+
+For authorized project creation, save all three sections in `project.md`
+prose alongside the existing decision metadata. On revision, update only
+the affected material. Chat-only briefs stay inline.
+If a requested save has no clear, writable destination, return the prose
+inline and explain what is missing. Only report a save after verifying it.
+
+### Campaign bible or fast path?
+
+A single still needs one composition and a visible check, not invented scenes.
+A single prompt, audio spot or one-axis edit needs only the applicable locks
+and the requested direction. Even within a campaign, revise just the named
+beat or axis and its dependent cue; leave sibling executions and shared copy
+alone. Do not reopen intake to answer a settled prompt.
+
+Once the brief is clear, if scenes or deliverables must work as a family or
+the user asks for a bible, give the **campaign promise, rules that express it,
+and how each named execution makes it visible or audible**.
+The promise is what the audience should perceive, not a new claim
+or tagline. Extract only applicable rules from supplied canon; do not rewrite
+it. Distinguish what holds across cuts from what may change by beat or format:
+
+- **Brand:** cite the applicable kit field and the campaign's `project.md`
+  pin. Verify the canonical hash (`brand_kit.py pin --expect`) and that this
+  campaign's `acceptance_ref` accepts that hash under the [shared library
+  contract](../../contracts/shared-library.md). A draft, missing acceptance
+  or stale pin is not a verified lock; never silently re-pin.
+- **Product and copy** — Use only entries in `claims` from a successful
+  `product_facts.py supported` result. Exclude `blocked` entries even when
+  the command succeeds. Cite the `fact_id`, source quote, qualifiers and
+  market conditions. For perishable facts require reverification within
+  the applicable freshness window and pass that window as `--max-age-hours H`.
+  Carry approved wording and CTA verbatim from their locator. Omit unsupported
+  claims from staging as well as copy. If approved words conflict with evidence,
+  flag the conflict and withhold the affected use. Ask before drafting any
+  direction that depends on its resolution.
+
+### Break down each moving-image treatment
+
+Give each named execution its own **ordered scene or beat breakdown**, even
+for one film with no supplied scene names. Keep existing names; otherwise
+label beats by what happens. Follow the viewer from the opening through the
+demonstration or payoff, including the CTA where applicable. For each beat
+say what happens or holds, what it establishes or changes for the viewer,
+and what someone could see or hear to check that it reads. A short may enter
+later than its hero; show its actual progression, not "same but faster."
+
+Beats need not be separate shots. The script owns events and order. Tie the
+demonstration to qualified evidence; identify proposed staging separately.
+Give timing only when a runtime, source cue or requested pacing decision
+warrants it; distinguish proposed timing from measured timecodes.
+
+Keep this in chat unless project updates are authorized; then use existing
+`project.md` prose and the existing scene or variant notes. No separate bible
+file, shot list, approval round or generation is implied. Pass only the
+current beat's observable direction to the prompt
+writer; keep exact on-screen copy in deterministic post, and locators, rule
+IDs, rationale and acceptance cues in the handoff, not in the model prompt.
+Text review checks the instruction; judging the result needs actual inspection.
+
 ### Develop the ad before its coverage
 
-For a full ad treatment, establish a compact creative argument before lenses
-or continuity ledgers: **hook / viewer motivation / development / payoff /
-product connection**. Use concrete events, not headings filled with adjectives.
+For a full ad treatment, use the breakdown to establish a compact creative
+argument before lenses or continuity ledgers: **hook / viewer motivation /
+development / payoff / product connection**. Use concrete events, not headings
+filled with adjectives.
 State what becomes newly understood, desired, surprising or emotionally different
 after the opening. A sensory or contemplative ad can develop through texture,
 anticipation or sound; it need not acquire a plot or a fast cut.
@@ -123,7 +214,7 @@ intent. Delegated fictional performance intentions remain labeled proposals.
 ## 2. Settle the production-critical defaults early
 
 Three choices change how footage is generated, so record them in the first
-proposal for any moving-image brief instead of discovering them at assembly.
+proposal for a new moving-image treatment. For a scoped edit, inherit them.
 Each is a proposal with a reason until confirmed. When the brief already
 settles one (a "silent" spot is `silent`), record it in one line without a
 question; static images and sound-only briefs skip the ones that do not apply.
@@ -175,21 +266,21 @@ rights and spend authorization separate from this early intent.
 
 ## 3. Choose the appropriate depth
 
-- **Fast proposal (default):** give one compact treatment tied to the creative
-  spine and the axes needed to execute it. For a moving-image brief the
-  treatment can give the event and what must be seen or heard. Add a camera or light stance when it matters to the event. Do not
-  produce alternatives or a questionnaire merely because a project is new.
+- **Fast proposal (when ready):** give one compact treatment tied to the creative
+  spine and the axes needed to execute it. For a film, the ordered beats can
+  be the treatment. Add a camera or light stance when it matters to the event.
+  Do not produce alternatives or a questionnaire merely because a project is new.
   Resolve a missing premise compactly; scoped prompts inherit the settled idea
   and change only the requested axis.
 - **Exploration:** when the user asks for directions, alternatives, or help
-  choosing a concept, or materially different premises remain open, offer
+  choosing among ideas within a sufficiently clear brief, offer
   concise alternatives (normally two). Distinguish
   them by central idea, viewpoint, or emotional strategy, not a lens or palette
   swap. Each names its idea, key visible/sonic moment, rationale, and tradeoff.
   Do not generate either or treat a recommendation as selection.
-- **Full Q&A (opt-in):** walk applicable axes with rationale and alternatives
-  when the user requests it. Do not revisit already accepted choices unless
-  their prerequisites changed or the user wants a revision.
+- **Full Q&A (opt-in):** interview the user in turns when requested. Depth is
+  optional; clarifying an undelegated material gap is not. Do not revisit
+  accepted choices unless their prerequisites changed or the user wants a revision.
 
 For example, an invitation to feel welcome might use a subjective doorway view
 with people making room, or a still overhead table accumulating personal objects.
@@ -310,12 +401,14 @@ chat-only work, return the proposal without creating project files.
 
 ## Worked repairs and checks
 
-Read [worked repairs](references/worked-repairs.md) when a proposal feels generic,
+Read [worked repairs](references/worked-repairs.md) for an interview that leads
+to two ordered cuts, or when a proposal feels generic,
 a hybrid brief produces competing defaults, alternatives differ only in style,
-or an ad brief leaves its sound and shot structure to the edit.
+an ad brief leaves its sound and shot structure to the edit, or a cutdown needs
+to carry the hero's promise and proof with a different opening.
 These are hypothetical teaching cases, not measured generation outcomes.
 
-Before returning, check that the proposal serves the stated reaction, names a
+Before returning a treatment, check that it serves the stated reaction, names a
 specific idea, says where the feeling lives, respects constraints, accepted
 choices and any source bible, records the audio route and look for moving
 images, and omits irrelevant axes. Alternatives address genuinely open premises

@@ -93,8 +93,8 @@
     },
     "brief-intake": {
       "kind": "leaf",
-      "description": "Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.",
-      "readme_summary": "Shape intent-led briefs; hand off footage for native-first, capability-checked analysis while preserving confirmed decisions.",
+      "description": "Develop creative briefs and campaign bibles. Interview for material gaps, then map each cut into ordered beats. Keep stills and revisions scoped; hand off footage for inspection. No media generation.",
+      "readme_summary": "Develop briefs and campaign bibles. Ask about material gaps, then outline each cut in order with pinned brand direction, qualified proof and exact copy. Keep stills and edits scoped.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

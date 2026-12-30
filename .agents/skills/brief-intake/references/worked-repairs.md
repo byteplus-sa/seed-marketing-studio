@@ -98,3 +98,52 @@ judgments, not observed generated-media results.
   a deadpan concept through incongruity and a demo through a useful answer.
 - **Check:** Preserve shared brand identity where requested, but do not count
   different lenses, colors or format names as distinct concepts.
+
+## One print wallet, two openings
+
+**User:** "I need a 15-second Hero and a six-second Cutdown for our print
+wallet. Interview me first. The brand pin and end cards are settled."
+
+**Assistant:** "Who should recognize themselves in these cuts? What should
+they take away about the wallet? What can we show to support that idea?"
+
+**User:** "People browsing a print fair. Make it feel like a tiny exhibition
+you can take home. Show loose prints going into the wallet by hand; use the
+capacity spec below. You choose the tabletop staging. Keep both end cards."
+
+**Supplied authorities in this fictional case:**
+
+- **Brand:** the canonical hash for the approved kit matches
+  `project.md` → `library_pins.brands.folio`; this campaign's `acceptance_ref`
+  accepts that hash. `brand.json` → `imagery.style_sentence` says "Overhead on
+  warm white paper." The primary logo is allowed on light backgrounds only.
+- **Proof:** `elements/print-wallet/facts.json`, `f01`, in the `claims`
+  list from `supported`; source: supplied spec, "Capacity": "Holds up to six unsleeved A6
+  prints." Neither larger prints nor protection against damage is supported.
+- **Words:** the approved brief's "End card" specifies that exact capacity
+  sentence and the CTA "Explore the wallet." on both cuts. They belong in post.
+
+**Assistant:** "For a print-fair browser, connect a display they can browse
+with prints they can carry. I'd stage the display as a paper gallery; that's
+a proposed setting, not a product feature. Both cuts keep the pinned overhead
+view on warm white paper. Here's how each reads:"
+
+| Execution / beat in order | Action or hold and its purpose | What to look for |
+| --- | --- | --- |
+| Hero 1 / display | Lift a folded paper curtain over a row of prints to invite a closer look (proposed staging). | The row reads as a miniature exhibition before the wallet appears. |
+| Hero 2 / gather | Gather the displayed unsleeved A6 prints into the wallet by hand (`f01`); the display becomes something to take home. | The viewer can follow the same prints from the row into the wallet. |
+| Hero 3 / end card | Hold the approved capacity line and invitation in post to name what the demonstration showed. | "Holds up to six unsleeved A6 prints." and "Explore the wallet." are legible with the pinned logo on a light field. |
+| Cutdown 1 / opening | Start on an open wallet beside a fan of prints (proposed staging); connect display and carrier at a glance. | Prints and wallet share the first view; no curtain reveal uses up the opening. |
+| Cutdown 2 / gather | A hand slides the loose unsleeved A6 prints from the fan into the wallet (`f01`), answering why the two were together. | The hand, not the wallet, moves the prints. |
+| Cutdown 3 / end card | Hold the same approved post card so the shorter cut still qualifies the proof and invites action. | Both exact lines remain legible, including "up to" and "unsleeved A6"; the logo stays on light. |
+
+**Handoff for Cutdown / opening:** the picture prompt can say "Overhead on
+warm white paper. An open print wallet sits beside a fan of loose prints;
+a hand reaches for the top print." The pin, fact locator, copy instructions
+and review cue stay outside that prompt. These notes establish what to shoot;
+only playback of the finished cut can establish that the action and type read.
+
+**Local edit:** "Start the cutdown on a row, not a fan." Change *fan* to
+*row* in the opening and its check. In the next beat, gather the prints
+from that same row. Keep the hero's curtain, proof action, brand treatment
+and both end cards.

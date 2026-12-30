@@ -74,10 +74,17 @@
     },
     {
       "id": "empty_brief",
-      "expected_output": "Focused intake questions without inventing campaign facts or delegated authority.",
+      "expected_output": "A short question-only turn without invented facts or delegated authority.",
       "skill": "brief-intake",
       "prompt": "No campaign brief yet. Do not choose a product, audience, market or story for me. What do you need?",
-      "expectations": ["Asks focused questions about content, audience and intended reaction.", "Does not infer delegated authorship, product facts or market defaults from missing information.", "Invents no claims, approvals or finished treatment."]
+      "expectations": ["Asks only the most useful one to three questions about content, audience or intended reaction, then waits.", "Does not infer delegated authorship, product facts or market defaults from missing information.", "Does not offer a sample campaign or provisional scenes while waiting."]
+    },
+    {
+      "id": "locked_script_no_invention",
+      "expected_output": "Two source-only readings, without filling deliberate omissions.",
+      "skill": "brief-intake",
+      "prompt": "Break down these wordless films for gallery visitors. The entire approved script: Main holds on a closed print wallet, then a hand opens it to reveal one print. Loop is just the open wallet held in view. The reveal is the whole point. No other beats, timing, product evidence or CTA. Do not invent anything.",
+      "expectations": ["Main preserves the closed hold before the one-print reveal; Loop stays a single sustained view, not another opening or a new ending.", "Explains what becomes or stays visible and how to check it in each film without assigning timecodes, dialogue, a customer story or a capacity claim.", "Does not turn the deliberately absent CTA into a question, proposed copy or mandatory end card."]
     },
     {
       "id": "missing_evidence",

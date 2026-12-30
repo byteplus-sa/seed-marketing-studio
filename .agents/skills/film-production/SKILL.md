@@ -180,8 +180,10 @@ post, and, for ads and TVCs, coverage intent. Resolve a new vague brief's compac
 premise, attention and payoff; offer alternatives only for genuinely open ideas
 or requested exploration. Scoped specialist prompts do not gain a mandatory
 development workflow. Plan sound and editorial intent before generation,
-without requiring final audio assets early. Persist the
-mode-authorized confirmed set as a `locked` block in `project.md`.
+without requiring final audio assets early. Persist only confirmed project-wide decisions
+authorized by the approval mode in `project.md`'s `locked` block. Save the
+creative bible, ordered scene breakdown and project rules in the brief
+prose, keeping local exceptions with each cut.
 For a batch, compare the concepts before prompt expansion: hook, setting,
 performer intention, product role, development and sound should differ where
 the formats demand it. Preserve intentional campaign unity; do not accept

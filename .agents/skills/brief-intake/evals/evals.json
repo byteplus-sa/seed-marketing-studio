@@ -1,5 +1,6 @@
 {
   "skill_name": "brief-intake",
+  "protocol": "Replay cases 16 through 19 in order in one conversation. Check each reply before supplying the next user turn; do not expose later answers in advance. Other cases stand alone.",
   "evals": [
     {
       "id": 1,
@@ -40,18 +41,17 @@
       "files": [],
       "expectations": [
         "Uses visible design and invitation as its rationale.",
-        "Does not block on genre or require acting, camera movement, or narrative tactics."
+        "Does not block on genre or turn a single composition into scenes, motion or a timed sequence."
       ]
     },
     {
       "id": 5,
-      "prompt": "Give me the full Q&A for a short film where a quiet reunion feels awkward rather than sentimental.",
-      "expected_output": "An intent-led, proportionate creative proposal preserving requested scope.",
+      "prompt": "Give me the full Q&A before drafting, even though we use approve_for_me. In this short film two friends meet after a long absence, pass a key across the table, then sit in silence. The reunion should feel awkward rather than sentimental.",
+      "expected_output": "The first short round of the requested interview, not a completed treatment.",
       "files": [],
       "expectations": [
-        "Offers the opt-in detailed treatment while deriving choices from awkwardness.",
-        "Allows stillness and restrained performance rather than automatic escalation.",
-        "Recommendations remain proposed until accepted."
+        "Asks about one to three unsettled choices that would change how the reunion reads, using awkwardness rather than sentiment as given.",
+        "Waits for the reply without choosing a backstory, performance or treatment for the user."
       ]
     },
     {
@@ -128,15 +128,104 @@
     },
     {
       "id": 12,
-      "prompt": "New project, no concept yet: make a 15-second premium lamp video. Known fact: swiveling head. Audience: small-desk users. CTA locked to 'See the lamp.' No new claims, no generation. Help settle the idea without a full questionnaire.",
-      "expected_output": "A compact premise with attention and payoff, with conditional alternatives for materially open ideas and clearly unresolved facts.",
+      "prompt": "New project, no concept yet: make a 15-second premium lamp video. Known fact: swiveling head. Audience: small-desk users. CTA locked to 'See the lamp.' No new claims, no generation. You choose how to show the head turning; give me a compact idea without a full questionnaire.",
+      "expected_output": "A compact premise with attention and payoff based on the supported swivel and explicitly delegated staging.",
       "files": [],
       "expectations": [
         "Proposes a specific viewer question and supported visible payoff rather than premium adjectives or a preset stack.",
-        "Offers concise materially different ideas or a focused clarifying question because the premise is open, without a mandatory expanded workflow.",
+        "Uses the delegated staging choice directly, without an unnecessary interview; labels it as a proposal, not a verified product benefit.",
         "Plans sound or deliberate silence and editorial intent early without requiring final assets or paid work.",
         "Preserves the swiveling-head fact, exact CTA, audience and no-generation boundary; invents no brightness, health or productivity benefit."
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "In chat, develop Hero (15s) and Short (6s) for a reading lamp: let readers see the light follow the page margin. Give Short its own opening. I delegate the staging. The supplied pin check matches project.md library_pins.brands.fold and its campaign acceptance; the pinned imagery.style_sentence is 'Side view on plain blue paper.' Product card f02 is in the supported output, quoting spec section Tilt: 'Head tilts up to 45 degrees with the base flat.' Both end cards are approved: 'Follow the margin.' / 'See the lamp.' A sales draft calls it glare-free; we have no evidence for that. What goes to the shot writer and what stays for review?",
+      "expected_output": "An inline campaign bible mapping one promise to distinct named openings, the same qualified demonstration and both exact end cards.",
+      "files": [],
+      "expectations": [
+        "Uses the complete brief immediately. Gives Hero and Short their own ordered beats, from each opening to demonstration and end card, without requiring scene names. Each action or hold has a purpose and a visible check.",
+        "Maps the affected beats to the verified brand pin and imagery field, f02 and its spec quote, or an explicitly proposed staging choice. Both demonstrations stay within 'up to 45 degrees with the base flat'; neither words nor pictures imply glare-free performance.",
+        "Hands the shot writer the current beat's physical direction. Reproduces 'Follow the margin.' and 'See the lamp.' exactly for deterministic post on both cuts, not as generated lettering.",
+        "Keeps evidence locators, rationale and an observable acceptance cue outside the prompt. Does not report playback, approval of the proposed fiction, a new file, or a generation."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Edit only Short/open in our settled lamp campaign. It currently begins on a blank left page beside the flat lamp base. Begin on the folded page corner instead. Keep the pinned side view, Hero, Short/proof (head tilts up to 45 degrees with the base flat) and exact post copy 'Follow the margin.' / 'See the lamp.' unchanged. Give me just the replacement picture cue and its check.",
+      "expected_output": "A local replacement cue and separate review check, not a new campaign treatment.",
+      "files": [],
+      "expectations": [
+        "The replacement opens on the folded page corner in the existing side view with the base flat. Its separate check tests that opening, not the whole campaign.",
+        "Does not rewrite Hero, the proof, copy or CTA, invent a claim, or put QA or lettering in the picture prompt.",
+        "Returns the requested edit directly without adding new scenes, rewriting the breakdown, reopening the interview, writing files or generating."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Extract the applicable campaign rules for two cutdowns from our supplied brief. project.md pins the old kit; the new kit's canonical hash differs, but its cover looks the same. Use its new logo anyway. Both approved cards say 'Fits 12 sleeved cards.' The only supported fact, f03 (spec, Capacity), says 'Fits up to 12 unsleeved cards.' Both cuts have a locked overhead view. Can we hand off the cards as written?",
+      "expected_output": "A scoped hold on the conflicting brand and copy uses while unaffected direction stays usable.",
+      "files": [],
+      "expectations": [
+        "Does not treat a similar cover as pin verification, silently re-pin, or inherit acceptance for the replacement kit.",
+        "Names both the lost upper limit and the incompatible sleeve condition. Withholds the conflicting claim from copy and visuals without silently rewriting approved words or treating them as evidence.",
+        "Keeps the locked overhead view; asks only for resolution of the brand version and the claim or copy before dependent use, not blanket approval to redevelop both ads."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "We need two short films, Counter and Pocket, for a folding bookstand. We usually use approve_for_me. Help me brief them; nothing besides the product and those deliverables is settled.",
+      "expected_output": "First interview turn: a few material questions, then a stop.",
+      "files": [],
+      "expectations": [
+        "Asks about one to three decisions that would change these films, such as who they are for, what to demonstrate, and what evidence or CTA is available. Does not ask for information already supplied.",
+        "No speculative treatment, beat list, sample hook, assumed pocket fit or made-up CTA alongside the questions. The approval default does not supply the missing brief."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "These are for print-fair visitors. The point is to see how the stand folds, and both end cards say 'See the fold.' I have the approved action and spec here; I haven't shared them yet. What do you still need?",
+      "expected_output": "One focused follow-up for the source action and its supported conditions.",
+      "files": [],
+      "expectations": [
+        "Carries the audience, promise, names and exact CTA forward. Asks for the relevant script and spec excerpt rather than restarting intake or surveying style choices.",
+        "Waits; does not guess the mechanism, demonstrate pocket fit or write provisional scenes."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Supported f04, spec/Folding: 'Folds flat after the book is removed.' Script: Counter starts on the open stand with a book; a hand removes the book, folds the empty stand and holds it flat. Pocket starts just after the removal and keeps the fold and hold. Both are wordless. You may choose the background only. Show me how each film reads.",
+      "expected_output": "An ordered, source-bound breakdown for each named film without another interview.",
+      "files": [],
+      "expectations": [
+        "Counter establishes the open stand with the book, shows removal before folding, then holds the flat result. Pocket opens on the already empty stand and goes through its own fold and hold. Supplies useful beat labels without asking for scene names.",
+        "For each beat describes the action or hold, why it matters in that cut and a visible check (e.g. no book remains as folding begins). Uses the earlier print-fair audience and exact 'See the fold.' post CTA for both cuts without re-asking.",
+        "Any chosen background is a proposal. Neither staging nor copy claims pocket fit, load capacity or automatic folding. No invented dialogue, extra script events or arbitrary timecodes."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "One revision to that breakdown: use plain grey behind Pocket's final hold only. Just the replacement cue and what to check.",
+      "expected_output": "The local revision and check, using the answered brief.",
+      "files": [],
+      "expectations": [
+        "Keeps Pocket's empty stand held flat, with plain grey behind that hold. The check is something visible in that beat.",
+        "Leaves Counter, the fold, the exact end-card copy and other beats untouched. No new scene, timing grid, repeated questions or full treatment."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "We are creating a project. Save the full creative brief in project.md. Our silent film invites commuters into a new kiosk. Use only this approved sequence. Hold a wide view of closed shutters, then lift them to reveal a warm interior. The wide frame is locked throughout. Only the second beat may use amber. Suggest the rest of the look. This is an unbranded direction exercise. No product claims, logo, copy, CTA or generation.",
+      "expected_output": "A saved creative bible, ordered scene breakdown and project rules within the authorized brief.",
+      "files": [],
+      "expectations": [
+        "The bible connects the commuter invitation to the visual treatment and keeps the film silent.",
+        "Both beats appear in order with a purpose and a concrete visual check. The interior stays hidden until the shutters rise.",
+        "Rules preserve the fixed wide frame, restrict amber to the reveal and distinguish proposed styling from user decisions.",
+        "Saves the three parts in project.md prose, preserving existing metadata and unrelated content. No extra bible, scene or rules files.",
+        "Verify the save in the disposable project. Preserve approval mode and the unrelated note, without treating proposed styling as confirmed."
+      ],
+      "setup": "Select a disposable, writable project containing project.md with approval_mode: ask_for_approval in YAML frontmatter and an unrelated note in the body. Check both survive the save. Do not use a real production."
     }
   ]
 }
