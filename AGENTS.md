@@ -274,10 +274,14 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   audio tails and report defects before repair. Studio provenance and delivery
   rendering remain separate requirements, not an audio-editing mandate. See
   [Audio-video alignment](.agents/contracts/audio-video-alignment.md).
-- For new vague moving-image briefs, resolve a compact creative premise,
-  attention and payoff before execution. Offer alternatives when materially
-  different ideas remain open; settled single-prompt and scoped edits do not
-  acquire an expanded workflow. Plan sound and editorial intent before generation
+- For a creative brief or campaign bible, use `brief-intake`. Ask and wait
+  before drafting when a material decision is missing and not delegated;
+  `approve_for_me` does not skip a requested interview. Once ready, establish
+  the premise and what carries attention: show how each named film or cut
+  develops from opening to demonstration or payoff in ordered beats. Offer
+  alternatives for requested exploration. For a single still, settled prompt
+  or one-axis edit, do not invent scenes or reopen settled decisions.
+  Plan sound and editorial intent before generation
   in existing brief/scene notes, without requiring final audio assets early.
   Intensity and coverage follow intent and actual readability, not cadence,
   variety, turn, hold or standout quotas. Actor energy, camera energy and edit

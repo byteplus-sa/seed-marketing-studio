@@ -140,7 +140,7 @@ flowchart LR
 ```
 
 - **Brand and product facts first.** `brand-kit` keeps logos, palette, fonts, voice and copy rules in a shared library; `product-intake` turns a product page into sourced facts. Only `supported` facts reach a script, super or static ad.
-- **Brief first.** `brief-intake` records the intended audience reaction, the central visual idea, the product facts and the CTA, plus any cited reference ads.
+- **Brief first.** `brief-intake` asks about missing decisions that change the ad, then waits for your answers. With the audience, promise and proof clear, it shows how each named cut moves from opening to payoff. Approved copy, CTA and cited references stay with the brief.
 - **Canon before shots.** Real logos and packshots are acquired from the brand, never regenerated. Exact copy, prices, CTAs and end cards are rendered with `html-graphic-render`; Seedream is for invented photography and illustration.
 - **Text stays out of generated video.** Captions, taglines, CTAs and end cards are added in post (HyperFrames or FFmpeg).
 - **Review depth is explicit.** Default uses one image, minimal preflight and final sanity. Strict retains detailed checks and three-image sampling. Both modes use the verified video stage.
@@ -286,7 +286,7 @@ The workspace ships **81 skills** locally. Leaf skills are independent; declared
 
 | Skill | Summary |
 |---|---|
-| **brief-intake** | Shape intent-led briefs; hand off footage for native-first, capability-checked analysis while preserving confirmed decisions. |
+| **brief-intake** | Develop briefs and campaign bibles. Ask about material gaps, then outline each cut in order with pinned brand direction, qualified proof and exact copy. Keep stills and edits scoped. |
 | **film-production** | Orchestrates multi-scene, multi-modality production one stage at a time while keeping one HyperFrames Studio project synchronized for review and handoff. |
 | **template-factory** | Adapt authorized source footage directly by default or use an explicit storyboard; verify inputs before assets, preserve source evidence and review the requested result. |
 | **prompt-review** | Review prompts for strict mode, explicit review requests or required rules; routine default production skips full checklists. Sub-agent review requires an explicit request. |

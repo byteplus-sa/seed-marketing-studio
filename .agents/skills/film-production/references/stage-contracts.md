@@ -92,6 +92,12 @@ brief also records:
   to approved beats and generation scope, including purposeful holds. Standout images,
   timing contrast and turns are optional, not per-sequence requirements.
 
+For linked executions, keep the campaign promise and shared rules from
+`brief-intake` in the existing `project.md` prose. Preserve their source
+locators and decision status: campaign-accepted brand pin, qualified product
+fact, exact approved wording, or proposed fiction. A local exception belongs
+to its execution; it does not change the campaign's locks.
+
 The brief is the `brief-development` stage source; `stage complete` checks that
 `project.md` is a valid record.
 
@@ -130,6 +136,24 @@ assist; local-only tools are not required.
 
 Required output: scene list, cast, locations, props, dialogue, sound needs,
 continuity states, delivery assumptions, and scene-level acceptance criteria.
+
+For a campaign family, use the existing scene record or variant `shot.md`.
+For each affected beat, name what the audience should notice, the rule or
+source it comes from, the visible or audible action, and what to check.
+Trace brand direction to the current accepted pin and kit field, product
+proof to the supported fact ID with its qualifier and conditions, and copy
+or CTA to the approved line. Pictures must not imply more than the words
+support. Keep invented staging marked as proposed until confirmed. A cutdown
+may replace its opening without losing the promise or proof; revise only
+dependent beats and checks.
+
+The prompt writer gets the current action, relevant reference bindings and
+applicable direction. Post gets the exact approved on-screen copy and CTA.
+Keep source IDs, rationale and acceptance cues in the breakdown, outside the
+model prompt. Text review can confirm the cue is specified; only inspection
+of actual takes and the finished edit, with listening for sound cues, can
+confirm it landed. A missing source or an incompatible claim stays unresolved.
+
 For an ordinary shot, send the event and reference locks directly to the prompt writer. Include a shot plan when a particular technique, a difficult relationship, or an observed defect needs one. Ads and TVCs derive internal shots from their
 creative argument and source count. One generation may contain native cuts;
 an explicit continuous take may not. Coverage follows approved intent,

@@ -1,5 +1,8 @@
 # Tool and skill routing
 
+Standalone brief writing uses `brief-intake` without provider discovery.
+
+Production intake and media generation require a separate access check.
 Apply [Generation access](generation-access.md) before these routes or any
 production setup. No usable MCP means prompt handoff unless the user explicitly
 selects a usable alternative generation transport. Connection alone never
@@ -14,6 +17,7 @@ authorizes generation; older automatic fallback recipes do not apply.
 | User explicitly requests Ark CLI generation | Usable Ark CLI transport with the same authorization, review, registry, persistence and reconciliation gates; otherwise prompt handoff |
 | User explicitly requests direct HTTP/curl generation | Use the documented endpoint and exact API contract; resolve credentials from runtime configuration, record `curl` as the transport, and preserve the same review, registry, persistence and reconciliation gates |
 | Timeout after possible submission | Reconcile the existing operation; changing transport is not permission to submit twice |
+| Brief interview, creative treatment or campaign bible | `brief-intake`; ask about material gaps before drafting, then map each named execution in order. A single still or one-axis revision stays scoped |
 | Prompt composition only | Relevant independent prompt skill; no asset-generation or production-lock ceremony for a writing-only task |
 | Video character turnaround, animated identity reference or performance-card prompt | `seedance-character-sheet`; prompt-only from selected designs, separate from static `seedream-character-sheet` and portrait management. No generation, asset registration or Studio video canon support; existing execution gates remain unchanged |
 | Multi-scene production | `film-production`; declared orchestrators route specialist work |
@@ -63,8 +67,9 @@ Production requests retain the existing project, registry and review policy.
 
 Kinetic energy and CGI treatment can accompany these formats without replacing
 the message owner. None of these routes is a performance ranking. Do not load
-every ad skill for a generic request; resolve the primary job or offer distinct
-treatments first.
+every ad skill for a generic request. If the communication job is unclear and
+not delegated, use `brief-intake` to ask first; offer distinct treatments when
+the user wants to explore ways to do that job.
 
 ## Capability evidence
 

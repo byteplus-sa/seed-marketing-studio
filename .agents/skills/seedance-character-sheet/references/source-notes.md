@@ -1,8 +1,9 @@
 # Source Notes
 
-This is an independently authored local prompt-composition workflow informed by
-[How to Create Consistent AI Animated Characters](https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters),
-Higgsfield Studio, published December 4, 2026; consulted December 5, 2026.
+The original [source notes and article attribution](https://github.com/byteplus-sa/seed-cinema-studio/blob/e1eeb7424762187f48e8d82470b7aa21f9892413/.agents/skills/seedance-character-sheet/references/source-notes.md)
+identify the public guide *How to Create Consistent AI Animated Characters*
+(published December 4, 2026 and consulted December 5, 2026). This workspace
+uses independently written prompt instructions.
 
 Transferable methods include approved still design, continuous turnaround
 coverage, optional acting/voice auditions, explicitly assigned reference roles,
